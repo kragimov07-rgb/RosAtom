@@ -1,0 +1,15 @@
+# Отладочные выгрузки и логи разбора PDF/DOCX/XLSX
+_tools/*.txt
+
+# Промежуточные кропы и полосы, нарезанные из PDF
+_tools/crops/
+
+# Python
+__pycache__/
+*.pyc
+
+# Мусор ОС и офиса
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
