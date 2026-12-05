@@ -1,0 +1,110 @@
+{
+  "single": {
+    "wells": {
+      "7320": {
+        "known": 4,
+        "total": 12,
+        "matched": 9,
+        "joint": 2,
+        "extra": 3
+      },
+      "7351": {
+        "known": 7,
+        "total": 17,
+        "matched": 9,
+        "joint": 6,
+        "extra": 2
+      },
+      "7321": {
+        "known": 7,
+        "total": 18,
+        "matched": 15,
+        "joint": 7,
+        "extra": 2
+      },
+      "7350": {
+        "known": 3,
+        "total": 11,
+        "matched": 6,
+        "joint": 3,
+        "extra": 4
+      },
+      "7322": {
+        "known": 1,
+        "total": 10,
+        "matched": 4,
+        "joint": 1,
+        "extra": 3
+      },
+      "7323": {
+        "known": 2,
+        "total": 10,
+        "matched": 3,
+        "joint": 1,
+        "extra": 4
+      }
+    },
+    "total": {
+      "known": 24,
+      "total": 78,
+      "matched": 46,
+      "joint": 20,
+      "extra": 18
+    },
+    "seconds_with_refitting": 1.606
+  },
+  "bilateral": {
+    "wells": {
+      "7320": {
+        "known": 4,
+        "total": 12,
+        "matched": 9,
+        "joint": 1,
+        "extra": 3
+      },
+      "7351": {
+        "known": 3,
+        "total": 17,
+        "matched": 9,
+        "joint": 4,
+        "extra": 2
+      },
+      "7321": {
+        "known": 3,
+        "total": 18,
+        "matched": 15,
+        "joint": 5,
+        "extra": 2
+      },
+      "7350": {
+        "known": 3,
+        "total": 11,
+        "matched": 6,
+        "joint": 2,
+        "extra": 4
+      },
+      "7322": {
+        "known": 3,
+        "total": 10,
+        "matched": 4,
+        "joint": 1,
+        "extra": 3
+      },
+      "7323": {
+        "known": 2,
+        "total": 10,
+        "matched": 3,
+        "joint": 0,
+        "extra": 4
+      }
+    },
+    "total": {
+      "known": 18,
+      "total": 78,
+      "matched": 46,
+      "joint": 13,
+      "extra": 18
+    },
+    "seconds_with_refitting": 2.516
+  }
+}

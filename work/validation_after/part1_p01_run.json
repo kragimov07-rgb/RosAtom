@@ -1,0 +1,38 @@
+{
+  "file": "полная 1 папка .pdf",
+  "source_sha256": "48d31465e85f16b054a333c34145642100e926de5f00e4badd052c90d9e0585f",
+  "page": 1,
+  "image_size_px": [
+    4497,
+    3343
+  ],
+  "bounds_px": [
+    [
+      180,
+      85,
+      3100,
+      920
+    ],
+    [
+      130,
+      980,
+      4310,
+      1900
+    ],
+    [
+      240,
+      2100,
+      3430,
+      3120
+    ]
+  ],
+  "legend": "appendix10",
+  "manual_edits": 0,
+  "calibration": "automatic",
+  "implementation_sha256": "47cf719fe04007da34d3d016d052f270d53b5136d472abeb84e053bf85366801",
+  "wall_seconds": 64.543,
+  "onnx_threads": {
+    "intra": 2,
+    "inter": 1
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "sheet": "17905.pdf",
+  "page": 11,
+  "legend": "appendix30",
+  "profile_bounds_px": [
+    35,
+    45,
+    3835,
+    1100
+  ],
+  "tolerance_m": 0.25,
+  "reference_contacts": 4,
+  "reference_wells": 2,
+  "found_reference_wells": 2,
+  "workbook_layers": 61,
+  "wells_missing_depth": [
+    "7942"
+  ],
+  "scope": "Первые две подошвы в каждой из двух скважин. Остальная часть разреза в этом замере не размечена.",
+  "manual_vertical_reference_note": "При расчёте используются указанное вручную устье и высотная опора 1150 м.",
+  "automatic": {
+    "matched_floors": 4,
+    "contacts_with_elevation": 4,
+    "matched_floor_and_rock": 2,
+    "fraction": 0.5
+  },
+  "manual_vertical_reference": {
+    "matched_floors": 4,
+    "contacts_with_elevation": 4,
+    "matched_floor_and_rock": 2,
+    "fraction": 0.5
+  },
+  "contacts": [
+    {
+      "number": "7941",
+      "reference_y_px": 535,
+      "reference_elevation_m": 1164.322,
+      "reference_lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+      "recognized_depth_m": 51.6,
+      "scale_calibration": null,
+      "automatic": {
+        "matched_floor": true,
+        "matched_floor_and_rock": false,
+        "closest": {
+          "layer": 4,
+          "y_px": 543.3,
+          "elevation_m": 1164.2966,
+          "absolute_error_m": 0.0254,
+          "lithology": "Алевриты"
+        }
+      },
+      "manual_vertical_reference": {
+        "matched_floor": true,
+        "matched_floor_and_rock": false,
+        "closest": {
+          "layer": 3,
+          "y_px": 533.5,
+          "elevation_m": 1164.4492,
+          "absolute_error_m": 0.1271,
+          "lithology": "Коры выветривания пород кристаллического фундамента"
+        }
+      }
+    },
+    {
+      "number": "7941",
+      "reference_y_px": 717,
+      "reference_elevation_m": 1148.8983,
+      "reference_lithology": "Алевриты",
+      "recognized_depth_m": 51.6,
+      "scale_calibration": null,
+      "automatic": {
+        "matched_floor": true,
+        "matched_floor_and_rock": false,
+        "closest": {
+          "layer": 19,
+          "y_px": 733.8,
+          "elevation_m": 1148.9615,
+          "absolute_error_m": 0.0632,
+          "lithology": "Пески глинистые"
+        }
+      },
+      "manual_vertical_reference": {
+        "matched_floor": true,
+        "matched_floor_and_rock": false,
+        "closest": {
+          "layer": 17,
+          "y_px": 716.9,
+          "elevation_m": 1148.9068,
+          "absolute_error_m": 0.0085,
+          "lithology": "Пески алевритистые"
+        }
+      }
+    },
+    {
+      "number": "7942",
+      "reference_y_px": 550,
+      "reference_elevation_m": 1163.0186,
+      "reference_lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+      "recognized_depth_m": null,
+      "scale_calibration": {
+        "m_per_px": 0.08428730327314027,
+        "source": "По отметке устья и подписанной горизонтали",
+        "reference_wells": [
+          "7941"
+        ],
+        "reference_y_px": 704.4315075680612,
+        "reference_z_m": 1150.0,
+        "surface_y_px": 218,
+        "reference_label": "Fop.1150M"
+      },
+      "automatic": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 1,
+          "y_px": 547.6,
+          "elevation_m": 1163.2189,
+          "absolute_error_m": 0.2003,
+          "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+        }
+      },
+      "manual_vertical_reference": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 1,
+          "y_px": 547.6,
+          "elevation_m": 1163.2214,
+          "absolute_error_m": 0.2029,
+          "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+        }
+      }
+    },
+    {
+      "number": "7942",
+      "reference_y_px": 761,
+      "reference_elevation_m": 1145.1814,
+      "reference_lithology": "Алевриты",
+      "recognized_depth_m": null,
+      "scale_calibration": {
+        "m_per_px": 0.08428730327314027,
+        "source": "По отметке устья и подписанной горизонтали",
+        "reference_wells": [
+          "7941"
+        ],
+        "reference_y_px": 704.4315075680612,
+        "reference_z_m": 1150.0,
+        "surface_y_px": 218,
+        "reference_label": "Fop.1150M"
+      },
+      "automatic": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 16,
+          "y_px": 759.3,
+          "elevation_m": 1145.3753,
+          "absolute_error_m": 0.1939,
+          "lithology": "Алевриты"
+        }
+      },
+      "manual_vertical_reference": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 16,
+          "y_px": 759.3,
+          "elevation_m": 1145.3252,
+          "absolute_error_m": 0.1437,
+          "lithology": "Алевриты"
+        }
+      }
+    }
+  ]
+}

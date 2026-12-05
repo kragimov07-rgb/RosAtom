@@ -1,0 +1,26 @@
+{
+  "file": "папка 2.pdf",
+  "source_sha256": "6ef72442aa609e235017a84c7201bd4e983f2bba39ef9091238adcbb3f661add",
+  "page": 3,
+  "image_size_px": [
+    4200,
+    2556
+  ],
+  "bounds_px": [
+    [
+      60,
+      60,
+      4100,
+      1400
+    ]
+  ],
+  "legend": null,
+  "manual_edits": 0,
+  "calibration": "automatic",
+  "implementation_sha256": "a5911ce055d97cde23c674d2d9c8060c3643e957f367fa5e58f6a76ffe32b28c",
+  "wall_seconds": 124.419,
+  "onnx_threads": {
+    "intra": 2,
+    "inter": 1
+  }
+}

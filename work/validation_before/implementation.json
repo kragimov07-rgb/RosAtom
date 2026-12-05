@@ -1,0 +1,26 @@
+{
+  "sha256": "a5911ce055d97cde23c674d2d9c8060c3643e957f367fa5e58f6a76ffe32b28c",
+  "files": {
+    "axcore/__init__.py": "d76c0a69df1258adf9aec608ace949d230e14de64e0a911b9f9670d9fc8080f3",
+    "axcore/imaging.py": "c9ed42e9c15d8b5621928e7eb9c63c7736ba4d3d2470d58453db8fe4a6d2a68c",
+    "axcore/pdf.py": "7b85e272a0914f6d42f980d136aaf1d5f566717c204efd9080efe2780cdaad74",
+    "axcore/qa.py": "7d9161434b2ca9b5642c7551239a2e2c89425b0be24ccda1a1fa0e78d1115c3e",
+    "axcore/wells.py": "0410c18c98ff61e91e8cdd92196599bf43d0fdaf9e10d7e83fc5d5613db4efe1",
+    "legend/appendix10.png": "89200b3f57b3e9e752badaf7c961d2efe86e0e4b35c37212f5f6f59ed6d9d581",
+    "legend/appendix10.txt": "17e0138d7fb6a6ea0d23935e8851ce63569de09d51375b6e01f14a85b36bfc45",
+    "legend/geology_model.npz": "514756d3de9c91c70f70480224ce5d8e6f991afae8e870a2e6b625254090d134",
+    "legend/new_geology.npz": "c1b4ebae3b6731c4c57823a75066df16e4b29b45ea8489815b8e21e46000cbc5",
+    "legend/sample_xlsx.npz": "b13a7190c5dc825576d41b061a56ac42200e1cc6d02b1ed78c5b3645f1a796ea",
+    "section_app.py": "767b7e8ed7a70a89da973127bb60ed050dda798753388a17989cb06fda2b55b2",
+    "section_calibration.py": "6cb200c431bbbf82c3f8c2b1761726e31db63c611a7163c2801e134bd7480d42",
+    "section_cli.py": "6e173f4635b7acd96e695581eeafbb24bcdb599eac0c176b241501be122882b3",
+    "section_cv.py": "f8cb1e8f39dcf6527f103b02b27d7386f3d73203d1875ad3edd821c5981e6279",
+    "section_export.py": "3e8f598bb8f4b499d8623b57ecd0c76e1eff659efafa70f8a8b53a419f4eb517",
+    "section_geology.py": "082d699b802e3f82925bb48c0fc0cd65efaa66b918a2450a7380d5ef94bd1e9b",
+    "section_intervals.py": "f4ae22909cfbb5d281baddc2d11389e59e255f5236388cac2b7ca1d00b2b3a6d",
+    "section_legend_model.py": "4193a10203a1f21bf18c5b51898b3db4ba7743a6358a95bbd0b95238d47299a2",
+    "section_model.py": "a6cdd333746fe982fc9287a3e77f8727c9572ba23ca2e6304fb538f8537de8b8",
+    "section_score.py": "b88f006b224d4f7c857c856759ad9d57c34146a22d75459c336af18be6659994",
+    "section_source.py": "e4b9eab696d025da8f93fd165ea50645d8cae4dc40fa8a878b6b277b1d295cb7"
+  }
+}

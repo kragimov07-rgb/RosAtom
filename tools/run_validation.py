@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from check_numeric_labels import SHEETS, report
+from check_numeric_labels import report
 
 
 def save_ocr_scores(output, results):
@@ -43,9 +43,8 @@ def register_demo(output):
     save_project(project, output/"demo_plan.json")
 
 
-def main(output, only=None, score_only=False):
-    output.mkdir(parents=True,exist_ok=True)
-    cases=[
+def validation_cases():
+    return [
         ("sample", ROOT/"Разрез_1.jpg", ["--legend","sample_xlsx"], []),
         ("part1_p01", ROOT/"полная 1 папка .pdf", ["--page","1","--max-dim","4497","--legend","appendix10"],
          [(180,85,3100,920),(130,980,4310,1900),(240,2100,3430,3120)]),
@@ -55,6 +54,11 @@ def main(output, only=None, score_only=False):
         ("part3_p07", ROOT/"Папка 3.pdf", ["--page","7","--max-dim","4500"], [(25,60,4270,1880)]),
         ("part3_p27", ROOT/"Папка 3.pdf", ["--page","27","--max-dim","4500"], [(35,70,3520,1800)]),
     ]
+
+
+def main(output, only=None, score_only=False):
+    output.mkdir(parents=True,exist_ok=True)
+    cases = validation_cases()
     for name,raster,options,areas in cases:
         if score_only or only and name!=only:
             continue
@@ -85,7 +89,7 @@ def main(output, only=None, score_only=False):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
-    parser.add_argument("--only", choices=SHEETS)
+    parser.add_argument("--only", choices=[name for name, *_ in validation_cases()])
     parser.add_argument("--score-only", action="store_true", help="Заново посчитать метрики по готовым JSON")
     args=parser.parse_args()
     main(args.output.resolve(), args.only, args.score_only)

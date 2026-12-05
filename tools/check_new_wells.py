@@ -11,6 +11,9 @@ from openpyxl import load_workbook
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from section_score import ordered_floor_pairs
+
 SHEET = "17905_p11"
 AREA = [35, 45, 3835, 1100]
 TOLERANCE_M = 0.25
@@ -42,29 +45,25 @@ def read_export(path):
     return wells
 
 
-def nearest(ref, predicted, used, manual_scale):
-    target_m = marked_elevation(ref, int(ref["floor_y_px"]))
-    options = []
-    for candidate in predicted:
-        if candidate["row"] in used:
-            continue
-        elevation = marked_elevation(ref, candidate["y_px"]) if manual_scale else candidate["elevation_m"]
-        if elevation is not None:
-            options.append((abs(elevation-target_m), candidate["row"], elevation, candidate))
-    if not options:
-        return {"matched_floor": False, "matched_floor_and_rock": False, "closest": None}
-    error, _, elevation, candidate = min(options, key=lambda x: (x[0], x[1]))
-    matched = error <= TOLERANCE_M
-    if matched:
-        used.add(candidate["row"])
-    return {
-        "matched_floor": matched,
-        "matched_floor_and_rock": matched and candidate["lithology"] == ref["lithology"],
-        "closest": {
-            "layer": candidate["row"], "y_px": candidate["y_px"], "elevation_m": round(elevation, 4),
-            "absolute_error_m": round(error, 4), "lithology": candidate["lithology"],
-        },
-    }
+def match_well(refs, predicted, manual_scale):
+    targets = [marked_elevation(ref, int(ref["floor_y_px"])) for ref in refs]
+    heights = [marked_elevation(refs[0], p["y_px"]) if manual_scale else p["elevation_m"] for p in predicted]
+    pairs = dict(ordered_floor_pairs(targets, heights, TOLERANCE_M))
+    available = [i for i, z in enumerate(heights) if z is not None]
+    results = {}
+    for i, (ref, z) in enumerate(zip(refs, targets)):
+        matched = i in pairs
+        closest = None
+        if available:
+            j = pairs[i] if matched else min(available, key=lambda k: abs(heights[k]-z))
+            candidate = predicted[j]
+            closest = {"layer":candidate["row"], "y_px":candidate["y_px"], "elevation_m":round(heights[j],4),
+                       "absolute_error_m":round(abs(heights[j]-z),4), "lithology":candidate["lithology"]}
+        results[ref["number"],ref["floor_y_px"]] = {
+            "matched_floor":matched, "matched_floor_and_rock":matched and closest["lithology"] == ref["lithology"],
+            "closest":closest,
+        }
+    return results
 
 
 def check(project, exported):
@@ -76,15 +75,16 @@ def check(project, exported):
         raise ValueError("Разметка требует страницу 11 и исходный размер скана")
     numbers = {row["number"] for row in references}
     wells = {str(w["number"]): w for profile in project["profiles"] for w in profile["wells"]}
-    profile_scale = {str(w["number"]): profile.get("vertical_m_per_px")
-                     for profile in project["profiles"] for w in profile["wells"]}
     predictions = read_export(exported)
-    used = {method: {n: set() for n in numbers} for method in ("automatic", "manual_vertical_reference")}
+    matches = {"automatic":{}, "manual_vertical_reference":{}}
+    for number in numbers:
+        refs = sorted((r for r in references if r["number"] == number), key=lambda r:int(r["floor_y_px"]))
+        for method in matches:
+            matches[method].update(match_well(refs, predictions.get(number, []), method == "manual_vertical_reference"))
     details = []
     for ref in references:
         number = ref["number"]
         target_y = int(ref["floor_y_px"])
-        predicted = predictions.get(number, [])
         row = {
             "number": number, "reference_y_px": target_y,
             "reference_elevation_m": round(marked_elevation(ref, target_y), 4),
@@ -92,11 +92,8 @@ def check(project, exported):
             "recognized_depth_m": wells.get(number, {}).get("depth_m"),
             "scale_calibration": wells.get(number, {}).get("scale_calibration"),
         }
-        for method in used:
-            manual_scale = method == "manual_vertical_reference"
-            calibrated = row["recognized_depth_m"] is not None or row["scale_calibration"] or profile_scale.get(number)
-            available_rows = predicted if manual_scale or calibrated else []
-            row[method] = nearest(ref, available_rows, used[method][number], manual_scale)
+        for method, results in matches.items():
+            row[method] = results[number,ref["floor_y_px"]]
         details.append(row)
     report = {
         "sheet": "17905.pdf", "page": 11, "legend": "appendix30", "profile_bounds_px": AREA,
@@ -106,7 +103,7 @@ def check(project, exported):
         "scope": "Первые две подошвы в каждой из двух скважин. Остальная часть разреза в этом замере не размечена.",
         "manual_vertical_reference_note": "При расчёте используются указанное вручную устье и высотная опора 1150 м.",
     }
-    for method in used:
+    for method in matches:
         hits = sum(item[method]["matched_floor_and_rock"] for item in details)
         report[method] = {
             "matched_floors": sum(item[method]["matched_floor"] for item in details),

@@ -1,0 +1,33 @@
+{
+  "sheets": [
+    "sample",
+    "part1_p01",
+    "part2_p03",
+    "part2_p07",
+    "part3_p30",
+    "part3_p07",
+    "part3_p27"
+  ],
+  "total": {
+    "reference_wells": 40,
+    "missed_wells": 3,
+    "extra_wells": 0,
+    "fields": 160,
+    "exact": 145,
+    "symbols": 777,
+    "edits": 68,
+    "accuracy": 0.9124839124839125
+  },
+  "part3_p27_without_7307": {
+    "sheet": "part3_p27",
+    "split": "diagnostic",
+    "reference_wells": 5,
+    "missed_wells": 1,
+    "extra_wells": 0,
+    "fields": 20,
+    "exact": 15,
+    "symbols": 99,
+    "edits": 20,
+    "accuracy": 0.797979797979798
+  }
+}

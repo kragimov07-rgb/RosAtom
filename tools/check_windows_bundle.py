@@ -3,6 +3,7 @@ r"""Проверка из распакованной сборки: runtime\pytho
 import json
 import sys
 import tempfile
+import time
 import tkinter as tk
 from pathlib import Path
 from unittest.mock import patch
@@ -11,10 +12,8 @@ import cv2
 import numpy as np
 import onnxruntime
 from openpyxl import load_workbook
-from rapidocr_onnxruntime import RapidOCR
 
 from section_app import Workbench
-from section_cv import detect_profile
 from section_geology import LEGENDS, catalog, sample_catalog
 from section_legend_model import SOURCES, model, predict
 from section_source import source_path
@@ -49,25 +48,48 @@ def main():
             app.model()
         root.update()
         assert sum(isinstance(c,tk.Toplevel) for c in root.winfo_children()) == 2
+        bounds = app.profile["bounds_px"]
+        # Распознаём чистый растр без сохранённого проекта и без легенды.
+        with patch("section_app.filedialog.askopenfilename", return_value=str(source_path(project_file, project))):
+            app.open_image()
+        assert not app.project["profiles"] and app.selected_legend() is None
+        app.bounds = bounds
+        app.recognize()
+        deadline = time.monotonic() + 300
+        while app.busy and time.monotonic() < deadline:
+            root.update()
+            time.sleep(.025)
+        assert not app.busy and app.well, app.status.get()
+        wells = app.profile["wells"]
+        assert [w["number"] for w in wells] == ["8677","8676","8678"]
+        assert [w["water_depth_m"] for w in wells] == [4.0,8.5,7.0]
+        app.tree.selection_set("0/1")
+        app.select()
+        app.focus_well()
+        assert app.well["number"] == "8676"
         values = [app.well["number"], str(app.well["elevation_m"]), str(app.well["depth_m"]), "5,5"]
         with patch("section_app.simpledialog.askstring", side_effect=values):
             app.edit_labels()
         with tempfile.TemporaryDirectory() as temp:
+            review = Path(temp)/"проверка.json"
+            with patch("section_app.filedialog.asksaveasfilename", return_value=str(review)):
+                app.save()
+            with patch("section_app.filedialog.askopenfilename", return_value=str(review)):
+                app.open_review()
+            checked = app.project["profiles"][0]["wells"][1]
+            assert checked["labels_reviewed"] and checked["water_depth_m"] == 5.5
             output = Path(temp)/"проверка.xlsx"
             with patch("section_app.filedialog.asksaveasfilename", return_value=str(output)):
                 app.export()
             book = load_workbook(output, read_only=True)
-            assert abs(book.active["C2"].value-(app.well["elevation_m"]-5.5)) < 1e-6
+            assert abs(book.active["C3"].value-(checked["elevation_m"]-5.5)) < 1e-6
             book.close()
-        cv2.setNumThreads(2)
-        engine = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
-        wells = detect_profile(app.image, engine, app.profile["bounds_px"])
-        assert [w["number"] for w in wells] == ["8677","8676","8678"]
-        assert [w["water_depth_m"] for w in wells] == [4.0,8.5,7.0]
-        print("OK: portable runtime, GUI, legend, plan, 3D, edit, XLSX and local OCR")
+        print("OK: portable runtime, GUI, legend, 3D, clean raster, local OCR, locate, edit, reopen JSON, XLSX")
     finally:
         root.destroy()
 
 
 if __name__ == "__main__":
-    main()
+    with patch("socket.socket.connect", side_effect=AssertionError("Сетевое соединение при автономной проверке")), \
+         patch("socket.getaddrinfo", side_effect=AssertionError("Сетевой DNS при автономной проверке")):
+        main()

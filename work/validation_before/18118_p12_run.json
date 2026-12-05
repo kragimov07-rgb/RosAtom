@@ -1,0 +1,26 @@
+{
+  "file": "18118.pdf",
+  "source_sha256": "b10cd5309a792416fb2514988096b01c013d00df5b66981d20f84165cc3a9e32",
+  "page": 12,
+  "image_size_px": [
+    4200,
+    2357
+  ],
+  "bounds_px": [
+    [
+      25,
+      1310,
+      2990,
+      1990
+    ]
+  ],
+  "legend": "appendix9",
+  "manual_edits": 0,
+  "calibration": "automatic",
+  "implementation_sha256": "a5911ce055d97cde23c674d2d9c8060c3643e957f367fa5e58f6a76ffe32b28c",
+  "wall_seconds": 22.898,
+  "onnx_threads": {
+    "intra": 2,
+    "inter": 1
+  }
+}

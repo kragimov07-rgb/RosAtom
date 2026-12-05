@@ -1,0 +1,52 @@
+{
+  "missing_boundary": {
+    "source": "Разрез_1.jpg",
+    "number": "7320",
+    "reference_m": 1115.412765957447,
+    "reference_name": "Пески разнозернистые слабосвязанные",
+    "closest_predicted_m": 1114.6511,
+    "absolute_error_m": 0.762,
+    "reference_y": 766,
+    "prediction_y": 772,
+    "x": 633
+  },
+  "one_sided_region": {
+    "source": "17363",
+    "page": "15",
+    "split": "test",
+    "reference_width": "1200",
+    "left": "361",
+    "top": "211",
+    "right": "448",
+    "bottom": "218",
+    "lithology": "Базальты крупнопористые, пузыристые, шлаковидные",
+    "oracle": "Базальты крупнопористые, пузыристые, шлаковидные",
+    "single": "Базальты тонко- и мелкопористые",
+    "single_seconds": 0.00178,
+    "multi": "Базальты крупнопористые, пузыристые, шлаковидные",
+    "multi_seconds": 0.02911,
+    "x_px": 1517,
+    "top_px": 791,
+    "bottom_px": 818
+  },
+  "oracle_misclassified": {
+    "source": "17363",
+    "page": "15",
+    "split": "test",
+    "reference_width": "1200",
+    "left": "335",
+    "top": "138",
+    "right": "452",
+    "bottom": "147",
+    "lithology": "Алевриты",
+    "oracle": "Алевролиты",
+    "single": "Алевролиты",
+    "single_seconds": 0.00173,
+    "multi": "Алевролиты",
+    "multi_seconds": 0.02573,
+    "x_px": 1475,
+    "top_px": 518,
+    "bottom_px": 551
+  },
+  "images": "На JPG зелёные метки обозначают эталон, малиновые — ближайший прогноз. На PDF зелёная рамка показывает ручную разметку, малиновая — одностороннее чтение около оси в центре."
+}

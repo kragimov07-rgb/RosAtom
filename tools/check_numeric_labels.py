@@ -14,8 +14,8 @@ from section_score import edits
 FIELDS = ("number", "elevation_m", "depth_m", "water_depth_m")
 SHEETS = {
     "sample":"development", "part1_p01":"development", "part2_p03":"development",
-    "part2_p07":"historical_check", "part3_p30":"historical_check",
-    "part3_p07":"development", "part3_p27":"held_out_sheet",
+    "part2_p07":"historical_check", "part3_p30":"diagnostic",
+    "part3_p07":"development", "part3_p27":"diagnostic", "18118_p12":"held_out_sheet",
 }
 
 

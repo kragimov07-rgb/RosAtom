@@ -1,0 +1,50 @@
+[
+  {
+    "image_ratio": 1,
+    "scale_m_per_px": 0.08428730327314027,
+    "contact_m": 1163.218904841173,
+    "anchor": {
+      "m_per_px": 0.08428730327314027,
+      "source": "По отметке устья и подписанной горизонтали",
+      "reference_wells": [
+        "7941"
+      ],
+      "reference_y_px": 704.4315075680612,
+      "reference_z_m": 1150.0,
+      "surface_y_px": 218,
+      "reference_label": "Fop.1150M"
+    }
+  },
+  {
+    "image_ratio": 0.75,
+    "scale_m_per_px": 0.1125040088721031,
+    "contact_m": 1163.245261011252,
+    "anchor": {
+      "m_per_px": 0.1125040088721031,
+      "source": "По отметке устья и подписанной горизонтали",
+      "reference_wells": [
+        "7941"
+      ],
+      "reference_y_px": 528.4314581412797,
+      "reference_z_m": 1150.0,
+      "surface_y_px": 164,
+      "reference_label": "Fop.1150m"
+    }
+  },
+  {
+    "image_ratio": 0.5,
+    "scale_m_per_px": 0.16872427983539098,
+    "contact_m": 1163.1942386831277,
+    "anchor": {
+      "m_per_px": 0.16872427983539098,
+      "source": "По отметке устья и подписанной горизонтали",
+      "reference_wells": [
+        "7941"
+      ],
+      "reference_y_px": 351.99999999999994,
+      "reference_z_m": 1150.0,
+      "surface_y_px": 109,
+      "reference_label": "Fop.1150m"
+    }
+  }
+]

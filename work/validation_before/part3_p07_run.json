@@ -1,0 +1,26 @@
+{
+  "file": "Папка 3.pdf",
+  "source_sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+  "page": 7,
+  "image_size_px": [
+    4302,
+    3174
+  ],
+  "bounds_px": [
+    [
+      25,
+      60,
+      4270,
+      1880
+    ]
+  ],
+  "legend": "appendix23",
+  "manual_edits": 0,
+  "calibration": "automatic",
+  "implementation_sha256": "a5911ce055d97cde23c674d2d9c8060c3643e957f367fa5e58f6a76ffe32b28c",
+  "wall_seconds": 70.301,
+  "onnx_threads": {
+    "intra": 2,
+    "inter": 1
+  }
+}

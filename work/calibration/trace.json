@@ -1,0 +1,163 @@
+{
+  "matching": "Ближайшая по пикселю к ручной границе строка. Позволяет отследить один физический контакт до и после.",
+  "before": [
+    {
+      "number": "7941",
+      "reference_y_px": 535,
+      "detected_y_px": 533.5,
+      "mouth_px": [
+        890,
+        224
+      ],
+      "depth_m": 51.6,
+      "calibration": null,
+      "cell": "H2",
+      "absolute_elevation_m": 1165.0855,
+      "reference_elevation_m": 1164.322,
+      "absolute_error_m": 0.7635,
+      "expected_rock": "Базальты массивные тонкозернистые и скрытокристаллические",
+      "rock": "Коры выветривания пород кристаллического фундамента"
+    },
+    {
+      "number": "7941",
+      "reference_y_px": 717,
+      "detected_y_px": 716.9,
+      "mouth_px": [
+        890,
+        224
+      ],
+      "depth_m": 51.6,
+      "calibration": null,
+      "cell": "AJ2",
+      "absolute_elevation_m": 1150.3219,
+      "reference_elevation_m": 1148.8983,
+      "absolute_error_m": 1.4236,
+      "expected_rock": "Алевриты",
+      "rock": "Пески алевритистые"
+    },
+    {
+      "number": "7942",
+      "reference_y_px": 550,
+      "detected_y_px": 547.6,
+      "mouth_px": [
+        3217,
+        212
+      ],
+      "depth_m": null,
+      "calibration": null,
+      "cell": "F3",
+      "absolute_elevation_m": null,
+      "reference_elevation_m": 1163.0186,
+      "absolute_error_m": null,
+      "expected_rock": "Базальты массивные тонкозернистые и скрытокристаллические",
+      "rock": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "number": "7942",
+      "reference_y_px": 761,
+      "detected_y_px": 759.3,
+      "mouth_px": [
+        3217,
+        212
+      ],
+      "depth_m": null,
+      "calibration": null,
+      "cell": "AJ3",
+      "absolute_elevation_m": null,
+      "reference_elevation_m": 1145.1814,
+      "absolute_error_m": null,
+      "expected_rock": "Алевриты",
+      "rock": "Алевриты"
+    }
+  ],
+  "after": [
+    {
+      "number": "7941",
+      "reference_y_px": 535,
+      "detected_y_px": 533.5,
+      "mouth_px": [
+        890,
+        224
+      ],
+      "depth_m": 51.6,
+      "calibration": null,
+      "cell": "H2",
+      "absolute_elevation_m": 1165.0855,
+      "reference_elevation_m": 1164.322,
+      "absolute_error_m": 0.7635,
+      "expected_rock": "Базальты массивные тонкозернистые и скрытокристаллические",
+      "rock": "Коры выветривания пород кристаллического фундамента"
+    },
+    {
+      "number": "7941",
+      "reference_y_px": 717,
+      "detected_y_px": 716.9,
+      "mouth_px": [
+        890,
+        224
+      ],
+      "depth_m": 51.6,
+      "calibration": null,
+      "cell": "AJ2",
+      "absolute_elevation_m": 1150.3219,
+      "reference_elevation_m": 1148.8983,
+      "absolute_error_m": 1.4236,
+      "expected_rock": "Алевриты",
+      "rock": "Пески алевритистые"
+    },
+    {
+      "number": "7942",
+      "reference_y_px": 550,
+      "detected_y_px": 547.6,
+      "mouth_px": [
+        3217,
+        218
+      ],
+      "depth_m": null,
+      "calibration": {
+        "m_per_px": 0.08428730327314027,
+        "source": "По отметке устья и подписанной горизонтали",
+        "reference_wells": [
+          "7941"
+        ],
+        "reference_y_px": 704.4315075680612,
+        "reference_z_m": 1150.0,
+        "surface_y_px": 218,
+        "reference_label": "Fop.1150M"
+      },
+      "cell": "D3",
+      "absolute_elevation_m": 1163.2189,
+      "reference_elevation_m": 1163.0186,
+      "absolute_error_m": 0.2003,
+      "expected_rock": "Базальты массивные тонкозернистые и скрытокристаллические",
+      "rock": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "number": "7942",
+      "reference_y_px": 761,
+      "detected_y_px": 759.3,
+      "mouth_px": [
+        3217,
+        218
+      ],
+      "depth_m": null,
+      "calibration": {
+        "m_per_px": 0.08428730327314027,
+        "source": "По отметке устья и подписанной горизонтали",
+        "reference_wells": [
+          "7941"
+        ],
+        "reference_y_px": 704.4315075680612,
+        "reference_z_m": 1150.0,
+        "surface_y_px": 218,
+        "reference_label": "Fop.1150M"
+      },
+      "cell": "AH3",
+      "absolute_elevation_m": 1145.3753,
+      "reference_elevation_m": 1145.1814,
+      "absolute_error_m": 0.1939,
+      "expected_rock": "Алевриты",
+      "rock": "Алевриты"
+    }
+  ]
+}

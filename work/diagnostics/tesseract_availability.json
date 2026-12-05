@@ -1,0 +1,15 @@
+{
+  "checked": "2026-12-05T05:01:43+03:00",
+  "found": null,
+  "searched_path": true,
+  "locations": [
+    "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+    "C:\\Program Files (x86)\\Tesseract-OCR\\tesseract.exe",
+    "C:\\Users\\user\\AppData\\Local\\Programs\\Tesseract-OCR\\tesseract.exe",
+    "C:\\Users\\user\\AppData\\Local\\Tesseract-OCR\\tesseract.exe",
+    "C:\\Users\\user\\scoop\\apps\\tesseract\\current\\tesseract.exe",
+    "C:\\ProgramData\\chocolatey\\bin\\tesseract.exe",
+    "C:\\Users\\user\\AppData\\Local\\Microsoft\\WinGet\\Links\\tesseract.exe"
+  ],
+  "ocr_same_crop_comparison": "pending executable"
+}

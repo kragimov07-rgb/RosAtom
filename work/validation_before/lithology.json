@@ -1,0 +1,36 @@
+{
+  "reference_intervals": 78,
+  "rock_names": 10,
+  "reference_wells": 6,
+  "correct_with_known_boundaries": 24,
+  "by_held_out_well": {
+    "7320": {
+      "intervals": 12,
+      "correct": 4
+    },
+    "7321": {
+      "intervals": 18,
+      "correct": 7
+    },
+    "7322": {
+      "intervals": 10,
+      "correct": 1
+    },
+    "7323": {
+      "intervals": 10,
+      "correct": 2
+    },
+    "7350": {
+      "intervals": 11,
+      "correct": 3
+    },
+    "7351": {
+      "intervals": 17,
+      "correct": 7
+    }
+  },
+  "tolerance_m": 0.25,
+  "matched_boundaries": 46,
+  "correct_boundary_and_rock": 20,
+  "extra_boundaries": 18
+}

@@ -1,0 +1,290 @@
+{
+  "image": "..\\..\\папка 2.pdf",
+  "image_size_px": [
+    4200,
+    2556
+  ],
+  "profiles": [
+    {
+      "name": "Профиль 1",
+      "bounds_px": [
+        60,
+        60,
+        4100,
+        1400
+      ],
+      "vertical_m_per_px": null,
+      "wells": [
+        {
+          "number": "8105",
+          "elevation_m": 1160.0,
+          "depth_m": 145.5,
+          "water_depth_m": 26.3,
+          "water_label_y": 304.5,
+          "ocr_text": {
+            "number": "8105",
+            "elevation_m": "1160.00",
+            "depth_m": "145.5",
+            "water_depth_m": "26.3"
+          },
+          "mouth_px": [
+            436,
+            190
+          ],
+          "bottom_px": [
+            432,
+            969
+          ],
+          "contacts": [],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            263.7,
+            285.3,
+            316.4,
+            387.0,
+            427.2,
+            444.2,
+            510.5,
+            556.2,
+            692.5,
+            713.5,
+            729.5,
+            766.3,
+            783.4,
+            808.4,
+            834.4,
+            894.3,
+            944.5
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8105",
+              "normalized": "8105",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "elevation_m": {
+              "raw_text": "1160.00",
+              "normalized": "1160.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "depth_m": {
+              "raw_text": "145.5",
+              "normalized": "145.5",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "26.3",
+              "normalized": "26.3",
+              "method": "Числа на цветовой маске"
+            }
+          }
+        },
+        {
+          "number": "81046wc",
+          "elevation_m": 1160.2,
+          "depth_m": 160.9,
+          "water_depth_m": 14.0,
+          "water_label_y": 239.5,
+          "ocr_text": {
+            "number": "81046wc",
+            "elevation_m": "1160.20",
+            "depth_m": "160.9",
+            "water_depth_m": "14.0"
+          },
+          "mouth_px": [
+            1744,
+            189
+          ],
+          "bottom_px": [
+            1734,
+            1020
+          ],
+          "contacts": [],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            293.6,
+            325.7,
+            351.5,
+            411.5,
+            419.5,
+            435.3,
+            451.6,
+            467.6,
+            483.3,
+            510.5,
+            678.5,
+            713.9,
+            723.4,
+            742.3,
+            754.2,
+            782.5,
+            800.6,
+            932.0,
+            978.4
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "81046wc",
+              "normalized": "81046wc",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1160.20",
+              "normalized": "1160.20",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "160.9",
+              "normalized": "160.9",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "14.0",
+              "normalized": "14.0",
+              "method": "Числа на цветовой маске"
+            }
+          }
+        },
+        {
+          "number": "8103",
+          "elevation_m": 1155.0,
+          "depth_m": 158.6,
+          "water_depth_m": 17.0,
+          "water_label_y": 277.5,
+          "ocr_text": {
+            "number": "8103",
+            "elevation_m": "1155.00",
+            "depth_m": "158.6",
+            "water_depth_m": "17.0"
+          },
+          "mouth_px": [
+            2880,
+            217
+          ],
+          "bottom_px": [
+            2899,
+            1066
+          ],
+          "contacts": [],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            320.4,
+            359.7,
+            388.7,
+            450.3,
+            459.4,
+            485.7,
+            508.8,
+            702.2,
+            754.3,
+            761.4,
+            770.9,
+            784.4,
+            786.0,
+            821.6,
+            828.2,
+            834.6,
+            979.5,
+            987.1,
+            998.0,
+            1045.5
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8103",
+              "normalized": "8103",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1155.00",
+              "normalized": "1155.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "158.6",
+              "normalized": "158.6",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "17.0",
+              "normalized": "17.0",
+              "method": "Числа на цветовой маске"
+            }
+          }
+        },
+        {
+          "number": "8106",
+          "elevation_m": 1155.0,
+          "depth_m": 161.0,
+          "water_depth_m": 15.4,
+          "water_label_y": 274.0,
+          "ocr_text": {
+            "number": "8106",
+            "elevation_m": "1155.00",
+            "depth_m": "161.0",
+            "water_depth_m": "15.4"
+          },
+          "mouth_px": [
+            3856,
+            217
+          ],
+          "bottom_px": [
+            3854,
+            834
+          ],
+          "contacts": [],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            310.6,
+            345.6,
+            393.0,
+            457.4,
+            498.3,
+            510.4,
+            654.1,
+            685.5,
+            689.9,
+            702.1,
+            724.2,
+            757.1,
+            813.2,
+            818.8,
+            821.0
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8106",
+              "normalized": "8106",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "elevation_m": {
+              "raw_text": "1155.00",
+              "normalized": "1155.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "depth_m": {
+              "raw_text": "161.0",
+              "normalized": "161.0",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "15.4",
+              "normalized": "15.4",
+              "method": "Числа на цветовой маске"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pdf_page": 3,
+  "pdf_max_dim": 4200
+}

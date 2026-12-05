@@ -1,0 +1,170 @@
+{
+  "method": "По одному распознанному забою оставлено на профиль. Остальные подписи глубины скрыты после исходного поиска геометрии. Эталон глубины из независимой ручной транскрипции. Оценивается высота забоя в сохранённой геометрии.",
+  "masked": 12,
+  "returned": 4,
+  "numeric_matched_id": 11,
+  "scored": 3,
+  "within_0_25_m": 2,
+  "rows": [
+    {
+      "sheet": "part1_p01",
+      "number": "8676",
+      "reference_well": "8677",
+      "reference_depth_m": 51.5,
+      "absolute_bottom_elevation_expected_m": 1187.6,
+      "absolute_bottom_elevation_calculated_m": null,
+      "absolute_error_m": null,
+      "scale": null
+    },
+    {
+      "sheet": "part1_p01",
+      "number": "8678",
+      "reference_well": "8677",
+      "reference_depth_m": 63.2,
+      "absolute_bottom_elevation_expected_m": 1168.7,
+      "absolute_bottom_elevation_calculated_m": null,
+      "absolute_error_m": null,
+      "scale": null
+    },
+    {
+      "sheet": "part1_p01",
+      "number": "8562",
+      "reference_well": "8565",
+      "reference_depth_m": 72.7,
+      "absolute_bottom_elevation_expected_m": 1142.6,
+      "absolute_bottom_elevation_calculated_m": null,
+      "absolute_error_m": null,
+      "scale": null
+    },
+    {
+      "sheet": "part1_p01",
+      "number": "8563",
+      "reference_well": "8565",
+      "reference_depth_m": 96.7,
+      "absolute_bottom_elevation_expected_m": 1116.5,
+      "absolute_bottom_elevation_calculated_m": null,
+      "absolute_error_m": null,
+      "scale": null
+    },
+    {
+      "sheet": "part1_p01",
+      "number": "8564",
+      "reference_well": "8565",
+      "reference_depth_m": 75.7,
+      "absolute_bottom_elevation_expected_m": 1138.8999999999999,
+      "absolute_bottom_elevation_calculated_m": null,
+      "absolute_error_m": null,
+      "scale": null
+    },
+    {
+      "sheet": "part1_p01",
+      "number": "8236",
+      "reference_well": "8561",
+      "reference_depth_m": 120.2,
+      "absolute_bottom_elevation_expected_m": 1085.0,
+      "absolute_bottom_elevation_calculated_m": 1084.8261,
+      "absolute_error_m": 0.1739,
+      "scale": {
+        "m_per_px": 0.16954069298952465,
+        "source": "По отметке устья и подписанной горизонтали",
+        "reference_wells": [
+          "8561"
+        ],
+        "reference_y_px": 2872.5,
+        "reference_z_m": 1100.0,
+        "surface_y_px": 2252,
+        "reference_label": "Fop.1100m"
+      }
+    },
+    {
+      "sheet": "part1_p01",
+      "number": "8237",
+      "reference_well": "8561",
+      "reference_depth_m": 78.9,
+      "absolute_bottom_elevation_expected_m": 1124.8,
+      "absolute_bottom_elevation_calculated_m": null,
+      "absolute_error_m": null,
+      "scale": null
+    },
+    {
+      "sheet": "part2_p03",
+      "number": "81046wc",
+      "reference_well": "8105",
+      "reference_depth_m": null,
+      "absolute_bottom_elevation_expected_m": null,
+      "absolute_bottom_elevation_calculated_m": 1004.9445,
+      "absolute_error_m": null,
+      "scale": {
+        "m_per_px": 0.18682977335558293,
+        "source": "По отметке устья и подписанной горизонтали",
+        "reference_wells": [
+          "8105"
+        ],
+        "reference_y_px": 1046.4650449053433,
+        "reference_z_m": 1000.0,
+        "surface_y_px": 189,
+        "reference_label": "Fop.1000M"
+      }
+    },
+    {
+      "sheet": "part2_p03",
+      "number": "8103",
+      "reference_well": "8105",
+      "reference_depth_m": 158.6,
+      "absolute_bottom_elevation_expected_m": 996.4,
+      "absolute_bottom_elevation_calculated_m": 996.361,
+      "absolute_error_m": 0.039,
+      "scale": {
+        "m_per_px": 0.18663416545718775,
+        "source": "По отметке устья и подписанной горизонтали",
+        "reference_wells": [
+          "8105"
+        ],
+        "reference_y_px": 1046.5017445241324,
+        "reference_z_m": 1000.0,
+        "surface_y_px": 216,
+        "reference_label": "Fop.1000M"
+      }
+    },
+    {
+      "sheet": "part2_p03",
+      "number": "8106",
+      "reference_well": "8105",
+      "reference_depth_m": 161.0,
+      "absolute_bottom_elevation_expected_m": 994.0,
+      "absolute_bottom_elevation_calculated_m": 1039.9746,
+      "absolute_error_m": 45.9746,
+      "scale": {
+        "m_per_px": 0.18612521150592232,
+        "source": "По отметке устья и подписанной горизонтали",
+        "reference_wells": [
+          "8105"
+        ],
+        "reference_y_px": 511.4999999999998,
+        "reference_z_m": 1100.0,
+        "surface_y_px": 216,
+        "reference_label": "Fop.1100m"
+      }
+    },
+    {
+      "sheet": "part2_p07",
+      "number": "8187",
+      "reference_well": "8202",
+      "reference_depth_m": 200.0,
+      "absolute_bottom_elevation_expected_m": 1062.0,
+      "absolute_bottom_elevation_calculated_m": null,
+      "absolute_error_m": null,
+      "scale": null
+    },
+    {
+      "sheet": "part2_p07",
+      "number": "8189",
+      "reference_well": "8202",
+      "reference_depth_m": 395.6,
+      "absolute_bottom_elevation_expected_m": 820.4,
+      "absolute_bottom_elevation_calculated_m": null,
+      "absolute_error_m": null,
+      "scale": null
+    }
+  ]
+}

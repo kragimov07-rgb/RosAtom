@@ -1,0 +1,109 @@
+{
+  "source": "Папка 3.pdf",
+  "sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+  "page": 27,
+  "raster": [
+    4500,
+    2289
+  ],
+  "wells": [
+    {
+      "number": "7032",
+      "profile_bounds": [
+        35,
+        70,
+        3520,
+        1800
+      ],
+      "crop_origin": [
+        3174,
+        372
+      ],
+      "mouth": [
+        3311,
+        462
+      ],
+      "bottom": [
+        3310,
+        941
+      ],
+      "angle_from_vertical_deg": -0.12,
+      "strict_axes": 0,
+      "raw_hough_segments": 2,
+      "retained_geometry_segments": 1,
+      "original_header_pairs": 0,
+      "matched_glyph_gaps_at_resampling": {
+        "0.75": [
+          8
+        ],
+        "1.0": [
+          13
+        ],
+        "1.25": [
+          13
+        ]
+      },
+      "original_elevation_fragment_widths_px": [
+        44,
+        28
+      ],
+      "axis_pixel_support": {
+        "radius_px": 3,
+        "neutral_ink_rows": 476,
+        "total_rows": 480,
+        "longest_gap_neutral_px": 3,
+        "rows_with_colored_ink": 91
+      },
+      "recovered_gap_px": 13,
+      "header_boxes": [
+        [
+          3294,
+          397,
+          53,
+          20
+        ],
+        [
+          3284,
+          422,
+          74,
+          16
+        ]
+      ],
+      "ocr_evidence": {
+        "number": {
+          "raw_text": "7032",
+          "normalized": "7032",
+          "method": "Числа на нейтральном растре",
+          "geometry": "Две совмещённые строки над осью ствола"
+        },
+        "elevation_m": {
+          "raw_text": "1127.00",
+          "normalized": "1127.00",
+          "method": "Числа на нейтральном растре",
+          "geometry": "Две совмещённые строки над осью ствола"
+        },
+        "depth_m": {
+          "raw_text": "77.6",
+          "normalized": "77.6",
+          "method": "Числа на нейтральном растре"
+        },
+        "water_depth_m": {
+          "raw_text": "12.0",
+          "normalized": "12.0",
+          "method": "Числа на цветовой маске"
+        }
+      },
+      "ocr": {
+        "number": "7032",
+        "elevation_m": "1127.00",
+        "depth_m": "77.6",
+        "water_depth_m": "12.0"
+      },
+      "images": {
+        "source": "p27_7032_source.png",
+        "before": "p27_7032_before.png",
+        "after": "p27_7032_after.png"
+      }
+    }
+  ]
+}

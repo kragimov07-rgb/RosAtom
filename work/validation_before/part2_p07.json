@@ -1,0 +1,153 @@
+{
+  "image": "..\\..\\папка 2.pdf",
+  "image_size_px": [
+    4200,
+    2585
+  ],
+  "profiles": [
+    {
+      "name": "Профиль 1",
+      "bounds_px": [
+        25,
+        130,
+        4180,
+        1550
+      ],
+      "vertical_m_per_px": null,
+      "wells": [
+        {
+          "number": "8202",
+          "elevation_m": 1270.0,
+          "depth_m": 286.2,
+          "water_depth_m": 110.0,
+          "water_label_y": 519.0,
+          "ocr_text": {
+            "number": "8202",
+            "elevation_m": "1270.00",
+            "depth_m": "286.2",
+            "water_depth_m": "110.0"
+          },
+          "mouth_px": [
+            201,
+            251
+          ],
+          "bottom_px": [
+            226,
+            1029
+          ],
+          "contacts": [],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            294.4,
+            314.4,
+            321.8,
+            499.9,
+            574.9,
+            614.3,
+            672.4,
+            712.4,
+            740.1,
+            789.6,
+            907.3,
+            932.1,
+            951.7,
+            969.0,
+            984.5,
+            990.0
+          ]
+        },
+        {
+          "number": "8187",
+          "elevation_m": 1262.0,
+          "depth_m": 200.0,
+          "water_depth_m": 114.5,
+          "water_label_y": 553.2,
+          "ocr_text": {
+            "number": "8187",
+            "elevation_m": "1262.00",
+            "depth_m": "200.0",
+            "water_depth_m": "114.5"
+          },
+          "mouth_px": [
+            1509,
+            273
+          ],
+          "bottom_px": [
+            1497,
+            816
+          ],
+          "contacts": [],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            323.1,
+            375.7,
+            384.2,
+            400.4,
+            508.5,
+            603.4,
+            623.4,
+            712.3,
+            752.9,
+            763.7,
+            792.6
+          ]
+        },
+        {
+          "number": "8189",
+          "elevation_m": 1216.0,
+          "depth_m": 395.6,
+          "water_depth_m": 127.0,
+          "water_label_y": 715.0,
+          "ocr_text": {
+            "number": "8189",
+            "elevation_m": "1216.00",
+            "depth_m": "395.6",
+            "water_depth_m": "127.0"
+          },
+          "mouth_px": [
+            3901,
+            398
+          ],
+          "bottom_px": [
+            3872,
+            1473
+          ],
+          "contacts": [],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            415.7,
+            548.8,
+            592.4,
+            721.6,
+            780.9,
+            863.2,
+            891.5,
+            938.3,
+            953.4,
+            980.6,
+            984.6,
+            1009.6,
+            1030.0,
+            1081.6,
+            1106.5,
+            1121.6,
+            1150.1,
+            1197.5,
+            1231.4,
+            1256.6,
+            1271.5,
+            1284.5,
+            1330.0,
+            1349.6,
+            1398.5,
+            1412.1,
+            1422.4,
+            1451.1
+          ]
+        }
+      ]
+    }
+  ],
+  "pdf_page": 7,
+  "pdf_max_dim": 4200
+}

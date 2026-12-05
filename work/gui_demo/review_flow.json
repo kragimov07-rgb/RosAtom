@@ -1,0 +1,122 @@
+{
+  "source": "17905.pdf",
+  "sha256": "69b937c8d27e66442750c6f4c99d39fd2c2488ae07f8695a8318f19d25118831",
+  "page": 11,
+  "raster_px": [
+    3909,
+    2833
+  ],
+  "legend": "appendix30",
+  "profile_bounds_px": [
+    35,
+    45,
+    3835,
+    1100
+  ],
+  "tk_patchlevel": "8.6.15",
+  "engine": "RapidOCR, локальный ONNX, 2 потока",
+  "recognition_seconds": 25.891,
+  "automated_tk_interaction": true,
+  "manual_decisions": 1,
+  "automated_edit_handler_seconds": 0.0594,
+  "human_review_time_measured": false,
+  "interaction": [
+    "Открыть лист",
+    "Область профиля: два клика",
+    "Распознать",
+    "Сохранить JSON",
+    "Выгрузить Excel",
+    "Выбрать скважину и приблизить на чертеже",
+    "Выбрать слой: проверить выделенную точку",
+    "Исправить название породы",
+    "Сохранить JSON",
+    "Открыть JSON",
+    "Выгрузить Excel"
+  ],
+  "correction": {
+    "well": "7941",
+    "layer": 17,
+    "old": {
+      "y": 716.9,
+      "lithology": "Пески алевритистые",
+      "source": "Модель штриховок · приложение 30"
+    },
+    "revised": {
+      "y": 716.9,
+      "lithology": "Алевриты",
+      "source": "Проверено пользователем"
+    },
+    "source_floor_px": [
+      890,
+      717
+    ],
+    "selected_gui_point_px": [
+      905.38,
+      716.9
+    ],
+    "source_crop_bounds_px": [
+      605,
+      532,
+      1175,
+      822
+    ],
+    "source_key": "Обозначения пород из приложения 30 в этом же PDF; контрольные точки validation/new_geology_well_contacts.csv."
+  },
+  "tolerance_m": 0.25,
+  "reference_contacts": 4,
+  "before_review": {
+    "matched_floors": 4,
+    "contacts_with_elevation": 4,
+    "matched_floor_and_rock": 2,
+    "fraction": 0.5
+  },
+  "after_review": {
+    "matched_floors": 4,
+    "contacts_with_elevation": 4,
+    "matched_floor_and_rock": 2,
+    "fraction": 0.5
+  },
+  "cell_changes": [
+    {
+      "sheet": "Sheet1",
+      "address": "AK2",
+      "before": "Пески алевритистые",
+      "after": "Алевриты"
+    },
+    {
+      "sheet": "Слои",
+      "address": "F18",
+      "before": "Пески алевритистые",
+      "after": "Алевриты"
+    },
+    {
+      "sheet": "Слои",
+      "address": "I18",
+      "before": "Модель штриховок · приложение 30",
+      "after": "Проверено пользователем"
+    }
+  ],
+  "with_manual_vertical_reference": {
+    "before_review": {
+      "matched_floors": 4,
+      "contacts_with_elevation": 4,
+      "matched_floor_and_rock": 2,
+      "fraction": 0.5
+    },
+    "after_review": {
+      "matched_floors": 4,
+      "contacts_with_elevation": 4,
+      "matched_floor_and_rock": 3,
+      "fraction": 0.75
+    }
+  },
+  "artifacts": [
+    "automatic.json",
+    "automatic.xlsx",
+    "reviewed.json",
+    "reviewed.xlsx",
+    "source_contact.png",
+    "review.gif"
+  ],
+  "replay_note": "Три кадра собственного окна Tk из исходного PDF, сохранённой автоматической разметки и повторно открытого исправленного JSON."
+}
