@@ -1,0 +1,1192 @@
+{
+  "baseline_code_sha256": "47cf719fe04007da34d3d016d052f270d53b5136d472abeb84e053bf85366801",
+  "tested_code": {
+    "sha256": "c93ef2de2a47f320d06fc014759d22e4337ca2d16a3173a2c44925bf22b3faf4",
+    "files": {
+      "axcore/__init__.py": "73edddd8b10297e12f8922c2221a2391c55502ec2e74efd59b88b3afac2b3ccb",
+      "axcore/imaging.py": "c310195f5200ff52427d5ba74c7814596768f7e491fcabe8a30a84cd65998601",
+      "axcore/pdf.py": "9015bb5d6d1762f99b343dddd2839a4f84a18b862893c5eebef36ebd40c8f6b7",
+      "axcore/qa.py": "6d34d768da5b7210742ed8072f38b4d3565651dc3f6d76678b40060cbe78b7f9",
+      "axcore/wells.py": "e74076bf10dd280f5431fd3f594b83f1722e0b400805d59d85b6c7324153f3c8",
+      "legend/appendix10.png": "89200b3f57b3e9e752badaf7c961d2efe86e0e4b35c37212f5f6f59ed6d9d581",
+      "legend/appendix10.txt": "a556343dafa2318d0a42b8edbde10e298de90079f3e5a43fa90f951cbc461bb8",
+      "legend/geology_model.npz": "514756d3de9c91c70f70480224ce5d8e6f991afae8e870a2e6b625254090d134",
+      "legend/legend_layouts.npz": "ffffdd1e6c8478e4eb718c452b14f4cf7870f1f1930a5864ffd1d5624788e6e2",
+      "legend/new_geology.npz": "c1b4ebae3b6731c4c57823a75066df16e4b29b45ea8489815b8e21e46000cbc5",
+      "legend/sample_xlsx.npz": "b13a7190c5dc825576d41b061a56ac42200e1cc6d02b1ed78c5b3645f1a796ea",
+      "section_app.py": "43b81f1923b30e510022ab9134c32c11543adf7a72c2761dc6fe98d8d08aa612",
+      "section_calibration.py": "3404f099a586012b7a2a83fb5c2264fce6f120e857c794359828bb7465fedfa6",
+      "section_cli.py": "d245cb08c84ae8d55a1e262770349e08e332b2281c985816d084314b28cdae3a",
+      "section_cv.py": "2fc1a7ca11491da40e3d4e94e73249598e52613e3a1a8f6a047d28c11a160c0f",
+      "section_export.py": "35d14971bbef1385a73d245258972c17394a7ebd5b4ccbc3aba0326888d0ca4c",
+      "section_geology.py": "9f62abf4d4bb02f136c1a34154f9dfce28e8dccc63aab090161e42f78cc5c7ec",
+      "section_intervals.py": "f12d39802b570459de956de3b88287cf9b829718b05374847836d6116eb7542f",
+      "section_legend_model.py": "7410b2e94219fe6140dc7ef6bcb932ad25861e8c0ae0b8001ebd0ad9286aff60",
+      "section_model.py": "430fcf22aa805a84d5624f882243ec1be7739962ed76fa74c0e1ae1ae6b49d01",
+      "section_score.py": "77b53195849c234d7de5737d4e1f6c05de624c44762769f02bcbe68adb810841",
+      "section_source.py": "c100c5c7481a232cf96964e69bca0d24c576d2ff11aa5ba8f57b4e884f9f21c8"
+    }
+  },
+  "ocr_report": "tools/check_numeric_labels.py",
+  "historical_seven": {
+    "before": {
+      "reference_wells": 40,
+      "missed_wells": 0,
+      "extra_wells": 0,
+      "fields": 160,
+      "exact": 158,
+      "symbols": 777,
+      "edits": 8,
+      "accuracy": 0.9897039897039897
+    },
+    "after": {
+      "reference_wells": 40,
+      "missed_wells": 0,
+      "extra_wells": 0,
+      "fields": 160,
+      "exact": 159,
+      "symbols": 777,
+      "edits": 3,
+      "accuracy": 0.9961389961389961
+    }
+  },
+  "full_sample_layers": {
+    "before": {
+      "reference": 78,
+      "matched": 46,
+      "missed": 32,
+      "extra": 18,
+      "joint": 20,
+      "matched_mean_absolute_error_m": 0.0766
+    },
+    "after": {
+      "reference": 78,
+      "matched": 46,
+      "missed": 32,
+      "extra": 18,
+      "joint": 20,
+      "matched_mean_absolute_error_m": 0.0766
+    }
+  },
+  "partial_17905_p11": {
+    "before": {
+      "sheet": "17905.pdf",
+      "page": 11,
+      "legend": "appendix30",
+      "profile_bounds_px": [
+        35,
+        45,
+        3835,
+        1100
+      ],
+      "tolerance_m": 0.25,
+      "reference_contacts": 4,
+      "reference_wells": 2,
+      "found_reference_wells": 2,
+      "workbook_layers": 61,
+      "wells_missing_depth": [
+        "7942"
+      ],
+      "scope": "Первые две подошвы в каждой из двух скважин. Остальная часть разреза в этом замере не размечена.",
+      "manual_vertical_reference_note": "При расчёте используются указанное вручную устье и высотная опора 1150 м.",
+      "automatic": {
+        "matched_floors": 4,
+        "contacts_with_elevation": 4,
+        "matched_floor_and_rock": 2,
+        "fraction": 0.5
+      },
+      "manual_vertical_reference": {
+        "matched_floors": 4,
+        "contacts_with_elevation": 4,
+        "matched_floor_and_rock": 2,
+        "fraction": 0.5
+      },
+      "contacts": [
+        {
+          "number": "7941",
+          "reference_y_px": 535,
+          "reference_elevation_m": 1164.322,
+          "reference_lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+          "recognized_depth_m": 51.6,
+          "scale_calibration": null,
+          "automatic": {
+            "matched_floor": true,
+            "matched_floor_and_rock": false,
+            "closest": {
+              "layer": 4,
+              "y_px": 543.3,
+              "elevation_m": 1164.2966,
+              "absolute_error_m": 0.0254,
+              "lithology": "Алевриты"
+            }
+          },
+          "manual_vertical_reference": {
+            "matched_floor": true,
+            "matched_floor_and_rock": false,
+            "closest": {
+              "layer": 3,
+              "y_px": 533.5,
+              "elevation_m": 1164.4492,
+              "absolute_error_m": 0.1271,
+              "lithology": "Коры выветривания пород кристаллического фундамента"
+            }
+          }
+        },
+        {
+          "number": "7941",
+          "reference_y_px": 717,
+          "reference_elevation_m": 1148.8983,
+          "reference_lithology": "Алевриты",
+          "recognized_depth_m": 51.6,
+          "scale_calibration": null,
+          "automatic": {
+            "matched_floor": true,
+            "matched_floor_and_rock": false,
+            "closest": {
+              "layer": 19,
+              "y_px": 733.8,
+              "elevation_m": 1148.9615,
+              "absolute_error_m": 0.0632,
+              "lithology": "Пески глинистые"
+            }
+          },
+          "manual_vertical_reference": {
+            "matched_floor": true,
+            "matched_floor_and_rock": false,
+            "closest": {
+              "layer": 17,
+              "y_px": 716.9,
+              "elevation_m": 1148.9068,
+              "absolute_error_m": 0.0085,
+              "lithology": "Пески алевритистые"
+            }
+          }
+        },
+        {
+          "number": "7942",
+          "reference_y_px": 550,
+          "reference_elevation_m": 1163.0186,
+          "reference_lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+          "recognized_depth_m": null,
+          "scale_calibration": {
+            "m_per_px": 0.08428730327314027,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "7941"
+            ],
+            "reference_y_px": 704.4315075680612,
+            "reference_z_m": 1150.0,
+            "surface_y_px": 218,
+            "reference_label": "Fop.1150M"
+          },
+          "automatic": {
+            "matched_floor": true,
+            "matched_floor_and_rock": true,
+            "closest": {
+              "layer": 1,
+              "y_px": 547.6,
+              "elevation_m": 1163.2189,
+              "absolute_error_m": 0.2003,
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+            }
+          },
+          "manual_vertical_reference": {
+            "matched_floor": true,
+            "matched_floor_and_rock": true,
+            "closest": {
+              "layer": 1,
+              "y_px": 547.6,
+              "elevation_m": 1163.2214,
+              "absolute_error_m": 0.2029,
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+            }
+          }
+        },
+        {
+          "number": "7942",
+          "reference_y_px": 761,
+          "reference_elevation_m": 1145.1814,
+          "reference_lithology": "Алевриты",
+          "recognized_depth_m": null,
+          "scale_calibration": {
+            "m_per_px": 0.08428730327314027,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "7941"
+            ],
+            "reference_y_px": 704.4315075680612,
+            "reference_z_m": 1150.0,
+            "surface_y_px": 218,
+            "reference_label": "Fop.1150M"
+          },
+          "automatic": {
+            "matched_floor": true,
+            "matched_floor_and_rock": true,
+            "closest": {
+              "layer": 16,
+              "y_px": 759.3,
+              "elevation_m": 1145.3753,
+              "absolute_error_m": 0.1939,
+              "lithology": "Алевриты"
+            }
+          },
+          "manual_vertical_reference": {
+            "matched_floor": true,
+            "matched_floor_and_rock": true,
+            "closest": {
+              "layer": 16,
+              "y_px": 759.3,
+              "elevation_m": 1145.3252,
+              "absolute_error_m": 0.1437,
+              "lithology": "Алевриты"
+            }
+          }
+        }
+      ]
+    },
+    "after": {
+      "sheet": "17905.pdf",
+      "page": 11,
+      "legend": "appendix30",
+      "profile_bounds_px": [
+        35,
+        45,
+        3835,
+        1100
+      ],
+      "tolerance_m": 0.25,
+      "reference_contacts": 4,
+      "reference_wells": 2,
+      "found_reference_wells": 2,
+      "workbook_layers": 61,
+      "wells_missing_depth": [
+        "7942"
+      ],
+      "scope": "Первые две подошвы в каждой из двух скважин. Остальная часть разреза в этом замере не размечена.",
+      "manual_vertical_reference_note": "При расчёте используются указанное вручную устье и высотная опора 1150 м.",
+      "automatic": {
+        "matched_floors": 4,
+        "contacts_with_elevation": 4,
+        "matched_floor_and_rock": 2,
+        "fraction": 0.5
+      },
+      "manual_vertical_reference": {
+        "matched_floors": 4,
+        "contacts_with_elevation": 4,
+        "matched_floor_and_rock": 2,
+        "fraction": 0.5
+      },
+      "contacts": [
+        {
+          "number": "7941",
+          "reference_y_px": 535,
+          "reference_elevation_m": 1164.322,
+          "reference_lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+          "recognized_depth_m": 51.6,
+          "scale_calibration": null,
+          "automatic": {
+            "matched_floor": true,
+            "matched_floor_and_rock": false,
+            "closest": {
+              "layer": 4,
+              "y_px": 543.3,
+              "elevation_m": 1164.2966,
+              "absolute_error_m": 0.0254,
+              "lithology": "Алевриты"
+            }
+          },
+          "manual_vertical_reference": {
+            "matched_floor": true,
+            "matched_floor_and_rock": false,
+            "closest": {
+              "layer": 3,
+              "y_px": 533.5,
+              "elevation_m": 1164.4492,
+              "absolute_error_m": 0.1271,
+              "lithology": "Коры выветривания пород кристаллического фундамента"
+            }
+          }
+        },
+        {
+          "number": "7941",
+          "reference_y_px": 717,
+          "reference_elevation_m": 1148.8983,
+          "reference_lithology": "Алевриты",
+          "recognized_depth_m": 51.6,
+          "scale_calibration": null,
+          "automatic": {
+            "matched_floor": true,
+            "matched_floor_and_rock": false,
+            "closest": {
+              "layer": 19,
+              "y_px": 733.8,
+              "elevation_m": 1148.9615,
+              "absolute_error_m": 0.0632,
+              "lithology": "Пески глинистые"
+            }
+          },
+          "manual_vertical_reference": {
+            "matched_floor": true,
+            "matched_floor_and_rock": false,
+            "closest": {
+              "layer": 17,
+              "y_px": 716.9,
+              "elevation_m": 1148.9068,
+              "absolute_error_m": 0.0085,
+              "lithology": "Пески алевритистые"
+            }
+          }
+        },
+        {
+          "number": "7942",
+          "reference_y_px": 550,
+          "reference_elevation_m": 1163.0186,
+          "reference_lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+          "recognized_depth_m": null,
+          "scale_calibration": {
+            "m_per_px": 0.08428730327314027,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "7941"
+            ],
+            "reference_y_px": 704.4315075680612,
+            "reference_z_m": 1150.0,
+            "surface_y_px": 218,
+            "reference_label": "Fop.1150M"
+          },
+          "automatic": {
+            "matched_floor": true,
+            "matched_floor_and_rock": true,
+            "closest": {
+              "layer": 1,
+              "y_px": 547.6,
+              "elevation_m": 1163.2189,
+              "absolute_error_m": 0.2003,
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+            }
+          },
+          "manual_vertical_reference": {
+            "matched_floor": true,
+            "matched_floor_and_rock": true,
+            "closest": {
+              "layer": 1,
+              "y_px": 547.6,
+              "elevation_m": 1163.2214,
+              "absolute_error_m": 0.2029,
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+            }
+          }
+        },
+        {
+          "number": "7942",
+          "reference_y_px": 761,
+          "reference_elevation_m": 1145.1814,
+          "reference_lithology": "Алевриты",
+          "recognized_depth_m": null,
+          "scale_calibration": {
+            "m_per_px": 0.08428730327314027,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "7941"
+            ],
+            "reference_y_px": 704.4315075680612,
+            "reference_z_m": 1150.0,
+            "surface_y_px": 218,
+            "reference_label": "Fop.1150M"
+          },
+          "automatic": {
+            "matched_floor": true,
+            "matched_floor_and_rock": true,
+            "closest": {
+              "layer": 16,
+              "y_px": 759.3,
+              "elevation_m": 1145.3753,
+              "absolute_error_m": 0.1939,
+              "lithology": "Алевриты"
+            }
+          },
+          "manual_vertical_reference": {
+            "matched_floor": true,
+            "matched_floor_and_rock": true,
+            "closest": {
+              "layer": 16,
+              "y_px": 759.3,
+              "elevation_m": 1145.3252,
+              "absolute_error_m": 0.1437,
+              "lithology": "Алевриты"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "repeat_exports_verified": 9,
+  "pages": {
+    "sample": {
+      "conditions": {
+        "file": "Разрез_1.jpg",
+        "source_sha256": "1efe107ee080d4e078b9dec12b4b3af072f6c56949f8eb92f980414c948ecc7f",
+        "page": null,
+        "image_size_px": [
+          4859,
+          2167
+        ],
+        "bounds_px": [],
+        "legend": "sample_xlsx",
+        "manual_edits": 0,
+        "calibration": "automatic",
+        "implementation_sha256": "c93ef2de2a47f320d06fc014759d22e4337ca2d16a3173a2c44925bf22b3faf4",
+        "wall_seconds": 33.626,
+        "onnx_threads": {
+          "intra": 2,
+          "inter": 1
+        }
+      },
+      "baseline_wall_seconds": 41.787,
+      "current_wall_seconds": 33.626,
+      "same_project_except_relative_source": true,
+      "wells": {
+        "found_before": 6,
+        "found_after": 6,
+        "removed": [],
+        "added": [],
+        "changed": []
+      },
+      "workbook_changed_cells": {},
+      "numeric": {
+        "before": {
+          "sheet": "sample",
+          "split": "development",
+          "reference_wells": 6,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 24,
+          "exact": 24,
+          "symbols": 118,
+          "edits": 0,
+          "accuracy": 1.0
+        },
+        "after": {
+          "sheet": "sample",
+          "split": "development",
+          "reference_wells": 6,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 24,
+          "exact": 24,
+          "symbols": 118,
+          "edits": 0,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "part1_p01": {
+      "conditions": {
+        "file": "полная 1 папка .pdf",
+        "source_sha256": "48d31465e85f16b054a333c34145642100e926de5f00e4badd052c90d9e0585f",
+        "page": 1,
+        "image_size_px": [
+          4497,
+          3343
+        ],
+        "bounds_px": [
+          [
+            180,
+            85,
+            3100,
+            920
+          ],
+          [
+            130,
+            980,
+            4310,
+            1900
+          ],
+          [
+            240,
+            2100,
+            3430,
+            3120
+          ]
+        ],
+        "legend": "appendix10",
+        "manual_edits": 0,
+        "calibration": "automatic",
+        "implementation_sha256": "c93ef2de2a47f320d06fc014759d22e4337ca2d16a3173a2c44925bf22b3faf4",
+        "wall_seconds": 55.065,
+        "onnx_threads": {
+          "intra": 2,
+          "inter": 1
+        }
+      },
+      "baseline_wall_seconds": 64.543,
+      "current_wall_seconds": 55.065,
+      "same_project_except_relative_source": true,
+      "wells": {
+        "found_before": 10,
+        "found_after": 10,
+        "removed": [],
+        "added": [],
+        "changed": []
+      },
+      "workbook_changed_cells": {},
+      "numeric": {
+        "before": {
+          "sheet": "part1_p01",
+          "split": "development",
+          "reference_wells": 10,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 40,
+          "exact": 40,
+          "symbols": 180,
+          "edits": 0,
+          "accuracy": 1.0
+        },
+        "after": {
+          "sheet": "part1_p01",
+          "split": "development",
+          "reference_wells": 10,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 40,
+          "exact": 40,
+          "symbols": 180,
+          "edits": 0,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "part2_p03": {
+      "conditions": {
+        "file": "папка 2.pdf",
+        "source_sha256": "6ef72442aa609e235017a84c7201bd4e983f2bba39ef9091238adcbb3f661add",
+        "page": 3,
+        "image_size_px": [
+          4200,
+          2556
+        ],
+        "bounds_px": [
+          [
+            60,
+            60,
+            4100,
+            1400
+          ]
+        ],
+        "legend": null,
+        "manual_edits": 0,
+        "calibration": "automatic",
+        "implementation_sha256": "c93ef2de2a47f320d06fc014759d22e4337ca2d16a3173a2c44925bf22b3faf4",
+        "wall_seconds": 82.697,
+        "onnx_threads": {
+          "intra": 2,
+          "inter": 1
+        }
+      },
+      "baseline_wall_seconds": 68.235,
+      "current_wall_seconds": 82.697,
+      "same_project_except_relative_source": true,
+      "wells": {
+        "found_before": 4,
+        "found_after": 4,
+        "removed": [],
+        "added": [],
+        "changed": []
+      },
+      "workbook_changed_cells": {},
+      "numeric": {
+        "before": {
+          "sheet": "part2_p03",
+          "split": "development",
+          "reference_wells": 4,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 16,
+          "exact": 15,
+          "symbols": 83,
+          "edits": 3,
+          "accuracy": 0.963855421686747
+        },
+        "after": {
+          "sheet": "part2_p03",
+          "split": "development",
+          "reference_wells": 4,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 16,
+          "exact": 15,
+          "symbols": 83,
+          "edits": 3,
+          "accuracy": 0.963855421686747
+        }
+      }
+    },
+    "part2_p07": {
+      "conditions": {
+        "file": "папка 2.pdf",
+        "source_sha256": "6ef72442aa609e235017a84c7201bd4e983f2bba39ef9091238adcbb3f661add",
+        "page": 7,
+        "image_size_px": [
+          4200,
+          2585
+        ],
+        "bounds_px": [
+          [
+            25,
+            130,
+            4180,
+            1550
+          ]
+        ],
+        "legend": null,
+        "manual_edits": 0,
+        "calibration": "automatic",
+        "implementation_sha256": "c93ef2de2a47f320d06fc014759d22e4337ca2d16a3173a2c44925bf22b3faf4",
+        "wall_seconds": 23.129,
+        "onnx_threads": {
+          "intra": 2,
+          "inter": 1
+        }
+      },
+      "baseline_wall_seconds": 23.26,
+      "current_wall_seconds": 23.129,
+      "same_project_except_relative_source": true,
+      "wells": {
+        "found_before": 3,
+        "found_after": 3,
+        "removed": [],
+        "added": [],
+        "changed": []
+      },
+      "workbook_changed_cells": {},
+      "numeric": {
+        "before": {
+          "sheet": "part2_p07",
+          "split": "historical_check",
+          "reference_wells": 3,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 12,
+          "exact": 12,
+          "symbols": 63,
+          "edits": 0,
+          "accuracy": 1.0
+        },
+        "after": {
+          "sheet": "part2_p07",
+          "split": "historical_check",
+          "reference_wells": 3,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 12,
+          "exact": 12,
+          "symbols": 63,
+          "edits": 0,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "part3_p30": {
+      "conditions": {
+        "file": "Папка 3.pdf",
+        "source_sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+        "page": 30,
+        "image_size_px": [
+          3072,
+          2758
+        ],
+        "bounds_px": [
+          [
+            40,
+            75,
+            3000,
+            1720
+          ]
+        ],
+        "legend": "appendix23",
+        "manual_edits": 0,
+        "calibration": "automatic",
+        "implementation_sha256": "c93ef2de2a47f320d06fc014759d22e4337ca2d16a3173a2c44925bf22b3faf4",
+        "wall_seconds": 29.751,
+        "onnx_threads": {
+          "intra": 2,
+          "inter": 1
+        }
+      },
+      "baseline_wall_seconds": 47.761,
+      "current_wall_seconds": 29.751,
+      "same_project_except_relative_source": true,
+      "wells": {
+        "found_before": 4,
+        "found_after": 4,
+        "removed": [],
+        "added": [],
+        "changed": []
+      },
+      "workbook_changed_cells": {},
+      "numeric": {
+        "before": {
+          "sheet": "part3_p30",
+          "split": "diagnostic",
+          "reference_wells": 4,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 16,
+          "exact": 16,
+          "symbols": 80,
+          "edits": 0,
+          "accuracy": 1.0
+        },
+        "after": {
+          "sheet": "part3_p30",
+          "split": "diagnostic",
+          "reference_wells": 4,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 16,
+          "exact": 16,
+          "symbols": 80,
+          "edits": 0,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "part3_p07": {
+      "conditions": {
+        "file": "Папка 3.pdf",
+        "source_sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+        "page": 7,
+        "image_size_px": [
+          4302,
+          3174
+        ],
+        "bounds_px": [
+          [
+            25,
+            60,
+            4270,
+            1880
+          ]
+        ],
+        "legend": "appendix23",
+        "manual_edits": 0,
+        "calibration": "automatic",
+        "implementation_sha256": "c93ef2de2a47f320d06fc014759d22e4337ca2d16a3173a2c44925bf22b3faf4",
+        "wall_seconds": 42.562,
+        "onnx_threads": {
+          "intra": 2,
+          "inter": 1
+        }
+      },
+      "baseline_wall_seconds": 311.827,
+      "current_wall_seconds": 42.562,
+      "same_project_except_relative_source": false,
+      "wells": {
+        "found_before": 7,
+        "found_after": 7,
+        "removed": [],
+        "added": [],
+        "changed": [
+          {
+            "profile": "Профиль 1",
+            "number": "85",
+            "fields": {
+              "bottom_px": {
+                "before": [
+                  3821,
+                  1476
+                ],
+                "after": [
+                  3821,
+                  1445
+                ]
+              },
+              "ocr_text": {
+                "before": {
+                  "number": "85",
+                  "elevation_m": "1088.74",
+                  "depth_m": null,
+                  "water_depth_m": "92.0"
+                },
+                "after": {
+                  "number": "85",
+                  "elevation_m": "1088.74",
+                  "depth_m": "149.0",
+                  "water_depth_m": "92.0"
+                }
+              },
+              "depth_m": {
+                "before": null,
+                "after": 149.0
+              },
+              "ocr_evidence": {
+                "depth_m": {
+                  "before": null,
+                  "after": {
+                    "raw_text": "149.0",
+                    "normalized": "149.0",
+                    "method": "Строка под засечкой с отделением штрихов сетки"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "workbook_changed_cells": {
+        "Sheet1": {
+          "count": 5,
+          "first_differences": [
+            {
+              "cell": "D8",
+              "before": null,
+              "after": 1053.2239
+            },
+            {
+              "cell": "F8",
+              "before": null,
+              "after": 1032.7856
+            },
+            {
+              "cell": "H8",
+              "before": null,
+              "after": 1000.1403
+            },
+            {
+              "cell": "J8",
+              "before": null,
+              "after": 961.4485
+            },
+            {
+              "cell": "L8",
+              "before": null,
+              "after": 958.8953
+            }
+          ]
+        },
+        "Проверка": {
+          "count": 7,
+          "first_differences": [
+            {
+              "cell": "D8",
+              "before": null,
+              "after": 149
+            },
+            {
+              "cell": "F8",
+              "before": null,
+              "after": 0.1270247229326513
+            },
+            {
+              "cell": "M8",
+              "before": 1476,
+              "after": 1445
+            },
+            {
+              "cell": "N8",
+              "before": null,
+              "after": 939.74
+            },
+            {
+              "cell": "P8",
+              "before": "глубина забоя, вертикальный масштаб",
+              "after": null
+            }
+          ]
+        },
+        "Слои": {
+          "count": 5,
+          "first_differences": [
+            {
+              "cell": "E41",
+              "before": null,
+              "after": 1053.2239
+            },
+            {
+              "cell": "E42",
+              "before": null,
+              "after": 1032.7856
+            },
+            {
+              "cell": "E43",
+              "before": null,
+              "after": 1000.1403
+            },
+            {
+              "cell": "E44",
+              "before": null,
+              "after": 961.4485
+            },
+            {
+              "cell": "E45",
+              "before": null,
+              "after": 958.8953
+            }
+          ]
+        }
+      },
+      "xlsx_well_85_layers": {
+        "before": [
+          {
+            "Слой": 1,
+            "Y, px": 551.6,
+            "Подошва, м": null,
+            "Литология": "Базальты массивные тонкозернистые и скрытокристаллические"
+          },
+          {
+            "Слой": 2,
+            "Y, px": 712.5,
+            "Подошва, м": null,
+            "Литология": "Глинисто-пепловые отложения, пепловые туфы"
+          },
+          {
+            "Слой": 3,
+            "Y, px": 969.5,
+            "Подошва, м": null,
+            "Литология": "Базальты массивные тонкозернистые и скрытокристаллические"
+          },
+          {
+            "Слой": 4,
+            "Y, px": 1274.1,
+            "Подошва, м": null,
+            "Литология": "Базальты массивные тонкозернистые и скрытокристаллические"
+          },
+          {
+            "Слой": 5,
+            "Y, px": 1294.2,
+            "Подошва, м": null,
+            "Литология": "Супеси"
+          }
+        ],
+        "after": [
+          {
+            "Слой": 1,
+            "Y, px": 551.6,
+            "Подошва, м": 1053.2239,
+            "Литология": "Базальты массивные тонкозернистые и скрытокристаллические"
+          },
+          {
+            "Слой": 2,
+            "Y, px": 712.5,
+            "Подошва, м": 1032.7856,
+            "Литология": "Глинисто-пепловые отложения, пепловые туфы"
+          },
+          {
+            "Слой": 3,
+            "Y, px": 969.5,
+            "Подошва, м": 1000.1403,
+            "Литология": "Базальты массивные тонкозернистые и скрытокристаллические"
+          },
+          {
+            "Слой": 4,
+            "Y, px": 1274.1,
+            "Подошва, м": 961.4485,
+            "Литология": "Базальты массивные тонкозернистые и скрытокристаллические"
+          },
+          {
+            "Слой": 5,
+            "Y, px": 1294.2,
+            "Подошва, м": 958.8953,
+            "Литология": "Супеси"
+          }
+        ]
+      },
+      "numeric": {
+        "before": {
+          "sheet": "part3_p07",
+          "split": "development",
+          "reference_wells": 7,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 28,
+          "exact": 27,
+          "symbols": 134,
+          "edits": 5,
+          "accuracy": 0.9626865671641791
+        },
+        "after": {
+          "sheet": "part3_p07",
+          "split": "development",
+          "reference_wells": 7,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 28,
+          "exact": 28,
+          "symbols": 134,
+          "edits": 0,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "part3_p27": {
+      "conditions": {
+        "file": "Папка 3.pdf",
+        "source_sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+        "page": 27,
+        "image_size_px": [
+          4500,
+          2289
+        ],
+        "bounds_px": [
+          [
+            35,
+            70,
+            3520,
+            1800
+          ]
+        ],
+        "legend": "appendix23",
+        "manual_edits": 0,
+        "calibration": "automatic",
+        "implementation_sha256": "c93ef2de2a47f320d06fc014759d22e4337ca2d16a3173a2c44925bf22b3faf4",
+        "wall_seconds": 30.537,
+        "onnx_threads": {
+          "intra": 2,
+          "inter": 1
+        }
+      },
+      "baseline_wall_seconds": 60.632,
+      "current_wall_seconds": 30.537,
+      "same_project_except_relative_source": true,
+      "wells": {
+        "found_before": 6,
+        "found_after": 6,
+        "removed": [],
+        "added": [],
+        "changed": []
+      },
+      "workbook_changed_cells": {},
+      "numeric": {
+        "before": {
+          "sheet": "part3_p27",
+          "split": "diagnostic",
+          "reference_wells": 6,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 24,
+          "exact": 24,
+          "symbols": 119,
+          "edits": 0,
+          "accuracy": 1.0
+        },
+        "after": {
+          "sheet": "part3_p27",
+          "split": "diagnostic",
+          "reference_wells": 6,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 24,
+          "exact": 24,
+          "symbols": 119,
+          "edits": 0,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "18118_p12": {
+      "conditions": {
+        "file": "18118.pdf",
+        "source_sha256": "b10cd5309a792416fb2514988096b01c013d00df5b66981d20f84165cc3a9e32",
+        "page": 12,
+        "image_size_px": [
+          4200,
+          2357
+        ],
+        "bounds_px": [
+          [
+            25,
+            1310,
+            2990,
+            1990
+          ]
+        ],
+        "legend": "appendix9",
+        "manual_edits": 0,
+        "calibration": "automatic",
+        "implementation_sha256": "c93ef2de2a47f320d06fc014759d22e4337ca2d16a3173a2c44925bf22b3faf4",
+        "wall_seconds": 19.056,
+        "onnx_threads": {
+          "intra": 2,
+          "inter": 1
+        }
+      },
+      "baseline_wall_seconds": 51.387,
+      "current_wall_seconds": 19.056,
+      "same_project_except_relative_source": true,
+      "wells": {
+        "found_before": 4,
+        "found_after": 4,
+        "removed": [],
+        "added": [],
+        "changed": []
+      },
+      "workbook_changed_cells": {},
+      "numeric": {
+        "before": {
+          "sheet": "18118_p12",
+          "split": "held_out_sheet",
+          "reference_wells": 4,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 16,
+          "exact": 16,
+          "symbols": 73,
+          "edits": 0,
+          "accuracy": 1.0
+        },
+        "after": {
+          "sheet": "18118_p12",
+          "split": "held_out_sheet",
+          "reference_wells": 4,
+          "missed_wells": 0,
+          "extra_wells": 0,
+          "fields": 16,
+          "exact": 16,
+          "symbols": 73,
+          "edits": 0,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "17905_p11": {
+      "conditions": {
+        "file": "17905.pdf",
+        "source_sha256": "69b937c8d27e66442750c6f4c99d39fd2c2488ae07f8695a8318f19d25118831",
+        "page": 11,
+        "image_size_px": [
+          3909,
+          2833
+        ],
+        "bounds_px": [
+          [
+            35,
+            45,
+            3835,
+            1100
+          ]
+        ],
+        "legend": "appendix30",
+        "manual_edits": 0,
+        "calibration": "automatic",
+        "implementation_sha256": "c93ef2de2a47f320d06fc014759d22e4337ca2d16a3173a2c44925bf22b3faf4",
+        "wall_seconds": 26.129,
+        "onnx_threads": {
+          "intra": 2,
+          "inter": 1
+        }
+      },
+      "baseline_wall_seconds": 28.777,
+      "current_wall_seconds": 26.129,
+      "same_project_except_relative_source": true,
+      "wells": {
+        "found_before": 2,
+        "found_after": 2,
+        "removed": [],
+        "added": [],
+        "changed": []
+      },
+      "workbook_changed_cells": {}
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "coordinates": "Whole rendered page, origin at upper left, [left, top, right, bottom) pixels.",
+  "sheets": {
+    "part3_p27": {"split":"recovered", "locations":[
+      [6,"number",[3294,397,3347,417]], [6,"elevation_m",[3284,422,3358,438]]
+    ]},
+    "part3_p30": {"split":"recovered", "locations":[
+      [2,"number",[1629,199,1691,223]], [2,"elevation_m",[1614,230,1708,250]],
+      [3,"number",[2271,278,2333,302]], [3,"elevation_m",[2256,309,2348,329]]
+    ]},
+    "part2_p03": {"split":"remaining_error", "locations":[
+      [2,"number",[1732,126,1804,143]]
+    ]},
+    "part3_p07": {"split":"remaining_error", "locations":[
+      [7,"depth_m",[3762,1455,3832,1479]]
+    ]},
+    "18118_p12": {"split":"held_out_profile", "locations":[
+      [1,"number",[113,1731,151,1748]], [1,"elevation_m",[101,1748,163,1766]],
+      [1,"water_depth_m",[151,1763,179,1780]], [1,"depth_m",[113,1926,156,1945]],
+      [2,"number",[943,1694,984,1714]], [2,"elevation_m",[932,1712,994,1731]],
+      [2,"water_depth_m",[979,1738,1005,1756]], [2,"depth_m",[946,1920,985,1940]],
+      [3,"number",[1714,1636,1754,1655]], [3,"elevation_m",[1706,1652,1765,1671]],
+      [3,"water_depth_m",[1748,1684,1777,1703]], [3,"depth_m",[1721,1866,1757,1886]],
+      [4,"number",[2787,1516,2827,1536]], [4,"elevation_m",[2776,1534,2836,1553]],
+      [4,"water_depth_m",[2823,1578,2856,1596]], [4,"depth_m",[2793,1762,2829,1783]]
+    ]}
+  }
+}

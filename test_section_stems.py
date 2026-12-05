@@ -4,10 +4,42 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from section_cv import NumericReading, label_candidates, read_offset_footer, recover_depth, trace_labeled_trunk
+from section_cv import NumericReading, label_candidates, offsets_below_tick, read_offset_footer, recover_depth, trace_labeled_trunk
 
 
 class StemTest(unittest.TestCase):
+    def test_fragmented_grid_cross_next_to_footer(self):
+        image = np.full((500,220,3),255,np.uint8)
+        cv2.line(image,(110,30),(110,155),(0,0,0),1)
+        cv2.line(image,(99,155),(121,155),(0,0,0),1)
+        # Three glyphs and a decimal point; the two thin strokes on the right belong to a grid cross.
+        for x in (74,87,107):
+            cv2.rectangle(image,(x,167),(x+8,183),(0,0,0),2)
+        cv2.rectangle(image,(99,181),(101,183),(0,0,0),-1)
+        for x in (120,135):
+            cv2.line(image,(x,174),(x+10,174),(0,0,0),1)
+        gray = cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
+        ordinary = offsets_below_tick(gray,110,155,23)
+        isolated = offsets_below_tick(gray,110,155,23,remove_grid=True)
+        self.assertEqual(len(isolated),1)
+        self.assertGreater(ordinary[0][2],isolated[0][2]+10)
+        self.assertGreaterEqual(isolated[0][0]+isolated[0][2],116)
+
+        def read_row(engine, source, box, identifier):
+            return NumericReading("15,00","OCR") if box[2] == isolated[0][2] else None
+        well = dict(mouth_px=[110,30], bottom_px=[110,184], depth_m=None, ocr_text={})
+        with patch("section_cv.recognize_numbers",return_value=[]), patch("section_cv.read_decimal_line",return_value=None), \
+                patch("section_cv.read_header_line",side_effect=read_row):
+            recover_depth(image,None,well,.12)
+            self.assertIsNone(well["depth_m"])
+            recover_depth(image,None,well,.24,170,try_grid=True)
+            self.assertIsNone(well["depth_m"])
+            recover_depth(image,None,well,.12,170,try_grid=True)
+        self.assertEqual((well["depth_m"],well["bottom_px"]),(15.0,[110,155]))
+        value = well["ocr_text"]["depth_m"]
+        self.assertEqual((str(value),value.raw),("15.00","15,00"))
+        self.assertIn("сетки",value.method)
+
     def test_underlined_header_with_gap_at_decimal(self):
         image=np.full((220,230,3),255,np.uint8)
         # Two groups separated by a decimal gap have different centres from the number.

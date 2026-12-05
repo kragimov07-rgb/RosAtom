@@ -1,0 +1,1093 @@
+{
+  "scope": "Recognition on prelocated lines, including a previously held-out profile. No automatic localization score.",
+  "rapidocr_version": "1.2.3",
+  "rapidocr_startup_ms": 416.873,
+  "tesseract_info": {
+    "backend": "tesserocr",
+    "version": "tesseract 5.5.4",
+    "binding_version": "2.13.0",
+    "available_languages": [
+      "eng",
+      "rus"
+    ],
+    "model_sha256": {
+      "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "rus": "e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225"
+    },
+    "startup_ms_all_languages": 132.933,
+    "number_languages": "rus+eng",
+    "measurement_language": "eng"
+  },
+  "sources": {
+    "part3_p27": {
+      "file": "Папка 3.pdf",
+      "pdf_page": 27,
+      "image_size_px": [
+        4500,
+        2289
+      ],
+      "sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+      "pdf_max_dim": 4500,
+      "profile_bounds_px": [
+        [
+          35,
+          70,
+          3520,
+          1800
+        ]
+      ]
+    },
+    "part3_p30": {
+      "file": "Папка 3.pdf",
+      "pdf_page": 30,
+      "image_size_px": [
+        3072,
+        2758
+      ],
+      "sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+      "pdf_max_dim": 4500,
+      "profile_bounds_px": [
+        [
+          40,
+          75,
+          3000,
+          1720
+        ]
+      ]
+    },
+    "part2_p03": {
+      "file": "папка 2.pdf",
+      "pdf_page": 3,
+      "image_size_px": [
+        4200,
+        2556
+      ],
+      "sha256": "6ef72442aa609e235017a84c7201bd4e983f2bba39ef9091238adcbb3f661add",
+      "pdf_max_dim": 4200,
+      "profile_bounds_px": [
+        [
+          60,
+          60,
+          4100,
+          1400
+        ]
+      ]
+    },
+    "part3_p07": {
+      "file": "Папка 3.pdf",
+      "pdf_page": 7,
+      "image_size_px": [
+        4302,
+        3174
+      ],
+      "sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+      "pdf_max_dim": 4500,
+      "profile_bounds_px": [
+        [
+          25,
+          60,
+          4270,
+          1880
+        ]
+      ]
+    },
+    "18118_p12": {
+      "file": "18118.pdf",
+      "pdf_page": 12,
+      "image_size_px": [
+        4200,
+        2357
+      ],
+      "sha256": "b10cd5309a792416fb2514988096b01c013d00df5b66981d20f84165cc3a9e32",
+      "pdf_max_dim": 4200,
+      "profile_bounds_px": [
+        [
+          25,
+          1310,
+          2990,
+          1990
+        ]
+      ]
+    }
+  },
+  "groups": {
+    "recovered": {
+      "fields": 6,
+      "symbols": 33,
+      "rapidocr": {
+        "exact": 6,
+        "edits": 0,
+        "symbol_accuracy": 1.0,
+        "median_ms": 14.973
+      },
+      "rapidocr_default": {
+        "exact": 0,
+        "edits": 31,
+        "symbol_accuracy": 0.06060606060606055,
+        "median_ms": 1106.814
+      },
+      "tesseract": {
+        "exact": 6,
+        "edits": 0,
+        "symbol_accuracy": 1.0,
+        "median_ms": 9.063
+      }
+    },
+    "remaining_error": {
+      "fields": 2,
+      "symbols": 12,
+      "rapidocr": {
+        "exact": 1,
+        "edits": 3,
+        "symbol_accuracy": 0.75,
+        "median_ms": 16.054
+      },
+      "rapidocr_default": {
+        "exact": 0,
+        "edits": 7,
+        "symbol_accuracy": 0.41666666666666663,
+        "median_ms": 910.839
+      },
+      "tesseract": {
+        "exact": 1,
+        "edits": 3,
+        "symbol_accuracy": 0.75,
+        "median_ms": 10.665
+      }
+    },
+    "held_out_profile": {
+      "fields": 16,
+      "symbols": 73,
+      "rapidocr": {
+        "exact": 12,
+        "edits": 5,
+        "symbol_accuracy": 0.9315068493150684,
+        "median_ms": 11.074
+      },
+      "rapidocr_default": {
+        "exact": 13,
+        "edits": 4,
+        "symbol_accuracy": 0.9452054794520548,
+        "median_ms": 750.235
+      },
+      "tesseract": {
+        "exact": 15,
+        "edits": 1,
+        "symbol_accuracy": 0.9863013698630136,
+        "median_ms": 5.92
+      }
+    },
+    "all": {
+      "fields": 24,
+      "symbols": 118,
+      "rapidocr": {
+        "exact": 19,
+        "edits": 8,
+        "symbol_accuracy": 0.9322033898305084,
+        "median_ms": 12.642
+      },
+      "rapidocr_default": {
+        "exact": 13,
+        "edits": 42,
+        "symbol_accuracy": 0.6440677966101696,
+        "median_ms": 849.313
+      },
+      "tesseract": {
+        "exact": 22,
+        "edits": 4,
+        "symbol_accuracy": 0.9661016949152542,
+        "median_ms": 6.702
+      }
+    }
+  },
+  "observations": [
+    {
+      "sheet": "part3_p27",
+      "split": "recovered",
+      "well_order": 6,
+      "field": "number",
+      "box_px": [
+        3294,
+        397,
+        3347,
+        417
+      ],
+      "input_png_sha256": "163b2ec27226b4fe1020f88ed0d1c401a3729e2d7f7c3444625d98cff42826cc",
+      "rapidocr": {
+        "raw": "7032",
+        "normalized": "7032",
+        "ms": 12.535,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "32",
+        "normalized": "32",
+        "ms": 919.616,
+        "edit_distance": 2
+      },
+      "tesseract": {
+        "raw": "7032",
+        "normalized": "7032",
+        "ms": 7.397,
+        "language": "rus+eng",
+        "edit_distance": 0
+      },
+      "tesseract_eng_identifier": {
+        "raw": "7032",
+        "normalized": "7032",
+        "ms": 6.469,
+        "edit_distance": 0
+      },
+      "tesseract_rus_identifier": {
+        "raw": "7032",
+        "normalized": "7032",
+        "ms": 7.516,
+        "edit_distance": 0
+      },
+      "reference": "7032"
+    },
+    {
+      "sheet": "part3_p27",
+      "split": "recovered",
+      "well_order": 6,
+      "field": "elevation_m",
+      "box_px": [
+        3284,
+        422,
+        3358,
+        438
+      ],
+      "input_png_sha256": "d8045252b0cd2f1b05e95888c9ff4c3bf7f73236e6d74ea14d90c20e661bcf96",
+      "rapidocr": {
+        "raw": "1127.00",
+        "normalized": "1127.00",
+        "ms": 16.361,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "",
+        "normalized": "",
+        "ms": 1356.775,
+        "edit_distance": 7
+      },
+      "tesseract": {
+        "raw": "1127.00",
+        "normalized": "1127.00",
+        "ms": 10.976,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "1127.00"
+    },
+    {
+      "sheet": "part3_p30",
+      "split": "recovered",
+      "well_order": 2,
+      "field": "number",
+      "box_px": [
+        1629,
+        199,
+        1691,
+        223
+      ],
+      "input_png_sha256": "3bcd240ed32c4a3a5c732d9fbbd5eb5206c61c94d89bd869d02952380311eb9c",
+      "rapidocr": {
+        "raw": "3175",
+        "normalized": "3175",
+        "ms": 13.89,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "",
+        "normalized": "",
+        "ms": 838.388,
+        "edit_distance": 4
+      },
+      "tesseract": {
+        "raw": "3175",
+        "normalized": "3175",
+        "ms": 6.847,
+        "language": "rus+eng",
+        "edit_distance": 0
+      },
+      "tesseract_eng_identifier": {
+        "raw": "3175",
+        "normalized": "3175",
+        "ms": 6.636,
+        "edit_distance": 0
+      },
+      "tesseract_rus_identifier": {
+        "raw": "3175",
+        "normalized": "3175",
+        "ms": 5.509,
+        "edit_distance": 0
+      },
+      "reference": "3175"
+    },
+    {
+      "sheet": "part3_p30",
+      "split": "recovered",
+      "well_order": 2,
+      "field": "elevation_m",
+      "box_px": [
+        1614,
+        230,
+        1708,
+        250
+      ],
+      "input_png_sha256": "e8ba6d5905425d5075e9395458842999a5e6ccb1a0913032ad61f445e92b0b3d",
+      "rapidocr": {
+        "raw": "1122.40",
+        "normalized": "1122.40",
+        "ms": 16.056,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "",
+        "normalized": "",
+        "ms": 1316.295,
+        "edit_distance": 7
+      },
+      "tesseract": {
+        "raw": "1122.40",
+        "normalized": "1122.40",
+        "ms": 9.46,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "1122.40"
+    },
+    {
+      "sheet": "part3_p30",
+      "split": "recovered",
+      "well_order": 3,
+      "field": "number",
+      "box_px": [
+        2271,
+        278,
+        2333,
+        302
+      ],
+      "input_png_sha256": "15f5ccfc6a9648f25bdf41f1fa2796fb43c04ed5f32d0a1d8c49f3b3be18f4eb",
+      "rapidocr": {
+        "raw": "7303",
+        "normalized": "7303",
+        "ms": 9.945,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "",
+        "normalized": "",
+        "ms": 417.66,
+        "edit_distance": 4
+      },
+      "tesseract": {
+        "raw": "7303",
+        "normalized": "7303",
+        "ms": 9.813,
+        "language": "rus+eng",
+        "edit_distance": 0
+      },
+      "tesseract_eng_identifier": {
+        "raw": "7303",
+        "normalized": "7303",
+        "ms": 12.907,
+        "edit_distance": 0
+      },
+      "tesseract_rus_identifier": {
+        "raw": "7303",
+        "normalized": "7303",
+        "ms": 11.352,
+        "edit_distance": 0
+      },
+      "reference": "7303"
+    },
+    {
+      "sheet": "part3_p30",
+      "split": "recovered",
+      "well_order": 3,
+      "field": "elevation_m",
+      "box_px": [
+        2256,
+        309,
+        2348,
+        329
+      ],
+      "input_png_sha256": "25f988271f22709610f25f062251e4c4c4bfc39dc5b19734820259202a0d7562",
+      "rapidocr": {
+        "raw": "1112.40",
+        "normalized": "1112.40",
+        "ms": 24.365,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "",
+        "normalized": "",
+        "ms": 1294.013,
+        "edit_distance": 7
+      },
+      "tesseract": {
+        "raw": "1112.40",
+        "normalized": "1112.40",
+        "ms": 8.666,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "1112.40"
+    },
+    {
+      "sheet": "part2_p03",
+      "split": "remaining_error",
+      "well_order": 2,
+      "field": "number",
+      "box_px": [
+        1732,
+        126,
+        1804,
+        143
+      ],
+      "input_png_sha256": "902e37358f7445a2d527a6a3dce80c8f5bed0759a986f64387f682c282f31668",
+      "rapidocr": {
+        "raw": "81046c",
+        "normalized": "81046c",
+        "ms": 18.122,
+        "edit_distance": 3
+      },
+      "rapidocr_default": {
+        "raw": "8131046vc",
+        "normalized": "8131046vc",
+        "ms": 1355.326,
+        "edit_distance": 5
+      },
+      "tesseract": {
+        "raw": "81046uc",
+        "normalized": "81046uc",
+        "ms": 15.264,
+        "language": "rus+eng",
+        "edit_distance": 3
+      },
+      "tesseract_eng_identifier": {
+        "raw": "81046uc",
+        "normalized": "81046uc",
+        "ms": 8.404,
+        "edit_distance": 3
+      },
+      "tesseract_rus_identifier": {
+        "raw": "8104бис",
+        "normalized": "8104бис",
+        "ms": 8.906,
+        "edit_distance": 0
+      },
+      "reference": "8104бис"
+    },
+    {
+      "sheet": "part3_p07",
+      "split": "remaining_error",
+      "well_order": 7,
+      "field": "depth_m",
+      "box_px": [
+        3762,
+        1455,
+        3832,
+        1479
+      ],
+      "input_png_sha256": "1aed13ff1d44ed8180da1689199a8245f96488e5777bc754ddb1cd5f99b46b24",
+      "rapidocr": {
+        "raw": "149.0",
+        "normalized": "149.0",
+        "ms": 13.986,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "49.",
+        "normalized": "49.",
+        "ms": 466.351,
+        "edit_distance": 2
+      },
+      "tesseract": {
+        "raw": "149.0",
+        "normalized": "149.0",
+        "ms": 6.067,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "149.0"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 1,
+      "field": "number",
+      "box_px": [
+        113,
+        1731,
+        151,
+        1748
+      ],
+      "input_png_sha256": "73cdf1dbf74d2e3cb7936c3a157c23f3b54841e423c7aad8b67a970d11a25300",
+      "rapidocr": {
+        "raw": "8115",
+        "normalized": "8115",
+        "ms": 13.182,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "81",
+        "normalized": "81",
+        "ms": 902.298,
+        "edit_distance": 2
+      },
+      "tesseract": {
+        "raw": "8115",
+        "normalized": "8115",
+        "ms": 6.061,
+        "language": "rus+eng",
+        "edit_distance": 0
+      },
+      "tesseract_eng_identifier": {
+        "raw": "8115",
+        "normalized": "8115",
+        "ms": 6.511,
+        "edit_distance": 0
+      },
+      "tesseract_rus_identifier": {
+        "raw": "8115",
+        "normalized": "8115",
+        "ms": 5.236,
+        "edit_distance": 0
+      },
+      "reference": "8115"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 1,
+      "field": "elevation_m",
+      "box_px": [
+        101,
+        1748,
+        163,
+        1766
+      ],
+      "input_png_sha256": "60b457fac86ea22fb6258e37b01b80c0d10cc6c96cd74a593693e24c9f9236de",
+      "rapidocr": {
+        "raw": "1055.00",
+        "normalized": "1055.00",
+        "ms": 12.748,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "1055.00",
+        "normalized": "1055.00",
+        "ms": 1062.178,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "1055.00",
+        "normalized": "1055.00",
+        "ms": 7.914,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "1055.00"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 1,
+      "field": "water_depth_m",
+      "box_px": [
+        151,
+        1763,
+        179,
+        1780
+      ],
+      "input_png_sha256": "0a6f1e0664ca691abf3a19e5a9462e251b5cb2d06e8648e0820320c9756eb779",
+      "rapidocr": {
+        "raw": "0.0",
+        "normalized": "0.0",
+        "ms": 9.631,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "0.0",
+        "normalized": "0.0",
+        "ms": 647.426,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "0.0",
+        "normalized": "0.0",
+        "ms": 4.052,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "0.0"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 1,
+      "field": "depth_m",
+      "box_px": [
+        113,
+        1926,
+        156,
+        1945
+      ],
+      "input_png_sha256": "1dfae4b8e9e2eb22ce97293f0ced827fefdb9f9c3a81ce377d5b49d65aca08aa",
+      "rapidocr": {
+        "raw": "-52.8\"",
+        "normalized": "-52.8\"",
+        "ms": 10.93,
+        "edit_distance": 2
+      },
+      "rapidocr_default": {
+        "raw": "52.",
+        "normalized": "52.",
+        "ms": 818.11,
+        "edit_distance": 1
+      },
+      "tesseract": {
+        "raw": "52.8",
+        "normalized": "52.8",
+        "ms": 6.971,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "52.8"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 2,
+      "field": "number",
+      "box_px": [
+        943,
+        1694,
+        984,
+        1714
+      ],
+      "input_png_sha256": "fea347522cdea243a898e944fb024102d7662a531610d4cfbe425dcce29d56d8",
+      "rapidocr": {
+        "raw": "8319",
+        "normalized": "8319",
+        "ms": 13.517,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "8319",
+        "normalized": "8319",
+        "ms": 961.261,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "8319",
+        "normalized": "8319",
+        "ms": 5.779,
+        "language": "rus+eng",
+        "edit_distance": 0
+      },
+      "tesseract_eng_identifier": {
+        "raw": "8319",
+        "normalized": "8319",
+        "ms": 5.427,
+        "edit_distance": 0
+      },
+      "tesseract_rus_identifier": {
+        "raw": "8319",
+        "normalized": "8319",
+        "ms": 6.196,
+        "edit_distance": 0
+      },
+      "reference": "8319"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 2,
+      "field": "elevation_m",
+      "box_px": [
+        932,
+        1712,
+        994,
+        1731
+      ],
+      "input_png_sha256": "197adf1e0d4abc768e9a99efc04c1feb7aa6c36eff5a8caa3e6ef9bdfec30005",
+      "rapidocr": {
+        "raw": "1068.90",
+        "normalized": "1068.90",
+        "ms": 13.001,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "1068.90",
+        "normalized": "1068.90",
+        "ms": 1083.655,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "1068.90",
+        "normalized": "1068.90",
+        "ms": 7.189,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "1068.90"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 2,
+      "field": "water_depth_m",
+      "box_px": [
+        979,
+        1738,
+        1005,
+        1756
+      ],
+      "input_png_sha256": "676192e3af73334331e1f81275b9326912bd27cf3434c442d1119cd7244741f5",
+      "rapidocr": {
+        "raw": "6.0",
+        "normalized": "6.0",
+        "ms": 8.714,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "6.0",
+        "normalized": "6.0",
+        "ms": 537.643,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "6.0",
+        "normalized": "6.0",
+        "ms": 3.828,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "6.0"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 2,
+      "field": "depth_m",
+      "box_px": [
+        946,
+        1920,
+        985,
+        1940
+      ],
+      "input_png_sha256": "b2e05371e22389599f2e30e14f310afe8641ddfe5a7aa3c83600a05791c0cee9",
+      "rapidocr": {
+        "raw": ";62.4",
+        "normalized": ";62.4",
+        "ms": 11.586,
+        "edit_distance": 1
+      },
+      "rapidocr_default": {
+        "raw": "62.4",
+        "normalized": "62.4",
+        "ms": 682.36,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "(62.4",
+        "normalized": "(62.4",
+        "ms": 4.649,
+        "language": "eng",
+        "edit_distance": 1
+      },
+      "reference": "62.4"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 3,
+      "field": "number",
+      "box_px": [
+        1714,
+        1636,
+        1754,
+        1655
+      ],
+      "input_png_sha256": "8078fa0a8595ba1a60fc2cb3a332aee4bccfda913b3e9e8ead678bd587910b78",
+      "rapidocr": {
+        "raw": "8322",
+        "normalized": "8322",
+        "ms": 10.781,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "8322",
+        "normalized": "8322",
+        "ms": 860.238,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "8322",
+        "normalized": "8322",
+        "ms": 5.738,
+        "language": "rus+eng",
+        "edit_distance": 0
+      },
+      "tesseract_eng_identifier": {
+        "raw": "8322",
+        "normalized": "8322",
+        "ms": 5.448,
+        "edit_distance": 0
+      },
+      "tesseract_rus_identifier": {
+        "raw": "8322",
+        "normalized": "8322",
+        "ms": 5.121,
+        "edit_distance": 0
+      },
+      "reference": "8322"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 3,
+      "field": "elevation_m",
+      "box_px": [
+        1706,
+        1652,
+        1765,
+        1671
+      ],
+      "input_png_sha256": "f97f790abad880f15eb6da5a4f0481f09114e29ccf8a1614a5da9b0187d5180f",
+      "rapidocr": {
+        "raw": "1091.90",
+        "normalized": "1091.90",
+        "ms": 11.218,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "1091.90",
+        "normalized": "1091.90",
+        "ms": 931.22,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "1091.90",
+        "normalized": "1091.90",
+        "ms": 8.278,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "1091.90"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 3,
+      "field": "water_depth_m",
+      "box_px": [
+        1748,
+        1684,
+        1777,
+        1703
+      ],
+      "input_png_sha256": "ebbe7fdadb2122bf00976ae485eb09d39f196693f22ef2263674f0f15ae1b4e7",
+      "rapidocr": {
+        "raw": "60",
+        "normalized": "60",
+        "ms": 9.554,
+        "edit_distance": 1
+      },
+      "rapidocr_default": {
+        "raw": "6.0",
+        "normalized": "6.0",
+        "ms": 560.249,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "6.0",
+        "normalized": "6.0",
+        "ms": 3.741,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "6.0"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 3,
+      "field": "depth_m",
+      "box_px": [
+        1721,
+        1866,
+        1757,
+        1886
+      ],
+      "input_png_sha256": "3a1713b38ce1342ab71399084cb8157c82d87f6682e9e01998a0645836b6b2bd",
+      "rapidocr": {
+        "raw": "63.9",
+        "normalized": "63.9",
+        "ms": 9.407,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "63.9",
+        "normalized": "63.9",
+        "ms": 643.284,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "63.9",
+        "normalized": "63.9",
+        "ms": 5.456,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "63.9"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 4,
+      "field": "number",
+      "box_px": [
+        2787,
+        1516,
+        2827,
+        1536
+      ],
+      "input_png_sha256": "86cc4604477712f79b7ba010a019f1973e70849a870b08db19b6657558cafc69",
+      "rapidocr": {
+        "raw": "8325",
+        "normalized": "8325",
+        "ms": 13.126,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "8325",
+        "normalized": "8325",
+        "ms": 442.616,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "8325",
+        "normalized": "8325",
+        "ms": 6.371,
+        "language": "rus+eng",
+        "edit_distance": 0
+      },
+      "tesseract_eng_identifier": {
+        "raw": "8325",
+        "normalized": "8325",
+        "ms": 6.034,
+        "edit_distance": 0
+      },
+      "tesseract_rus_identifier": {
+        "raw": "8325",
+        "normalized": "8325",
+        "ms": 7.234,
+        "edit_distance": 0
+      },
+      "reference": "8325"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 4,
+      "field": "elevation_m",
+      "box_px": [
+        2776,
+        1534,
+        2836,
+        1553
+      ],
+      "input_png_sha256": "e8091cb8fd7af5a03608df951700e9e9a38b8a596703c85d83842afafcb647da",
+      "rapidocr": {
+        "raw": "1143.60",
+        "normalized": "1143.60",
+        "ms": 13.567,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "1143.60",
+        "normalized": "1143.60",
+        "ms": 1037.805,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "1143.60",
+        "normalized": "1143.60",
+        "ms": 6.77,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "1143.60"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 4,
+      "field": "water_depth_m",
+      "box_px": [
+        2823,
+        1578,
+        2856,
+        1596
+      ],
+      "input_png_sha256": "de80eea9aa2df26f917336a84e59ecfab640d2aa359b9ac5b5a514f849c4d9ef",
+      "rapidocr": {
+        "raw": "12:0",
+        "normalized": "12:0",
+        "ms": 8.81,
+        "edit_distance": 1
+      },
+      "rapidocr_default": {
+        "raw": "12:0",
+        "normalized": "12:0",
+        "ms": 645.939,
+        "edit_distance": 1
+      },
+      "tesseract": {
+        "raw": "12.0",
+        "normalized": "12.0",
+        "ms": 6.634,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "12.0"
+    },
+    {
+      "sheet": "18118_p12",
+      "split": "held_out_profile",
+      "well_order": 4,
+      "field": "depth_m",
+      "box_px": [
+        2793,
+        1762,
+        2829,
+        1783
+      ],
+      "input_png_sha256": "014c7039dd6137c7d8e4a46cd689165f6a9a3d04fe3ac68ed430f51f2b58fa0a",
+      "rapidocr": {
+        "raw": "72.2",
+        "normalized": "72.2",
+        "ms": 9.582,
+        "edit_distance": 0
+      },
+      "rapidocr_default": {
+        "raw": "72.2",
+        "normalized": "72.2",
+        "ms": 669.488,
+        "edit_distance": 0
+      },
+      "tesseract": {
+        "raw": "72.2",
+        "normalized": "72.2",
+        "ms": 4.298,
+        "language": "eng",
+        "edit_distance": 0
+      },
+      "reference": "72.2"
+    }
+  ]
+}

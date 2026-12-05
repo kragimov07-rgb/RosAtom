@@ -317,13 +317,23 @@ def recover_water(image, engine, well):
         return
 
 
-def offsets_below_tick(gray,cx,cy,width):
+def offsets_below_tick(gray,cx,cy,width, *, remove_grid=False):
     """Locate text printed beneath a bottom tick, including labels shifted sideways."""
     dx=max(50,4*width)
     left=max(0,cx-dx)
     top=cy+3
     patch=gray[top:top+max(35,3*width),left:cx+dx+1]
     ink=np.uint8(patch<165)
+    if remove_grid:
+        # A detached arm of a grid cross can touch a digit only after word joining.
+        _, labels, stats, _ = cv2.connectedComponentsWithStats(ink)
+        sides = stats[:, cv2.CC_STAT_WIDTH:cv2.CC_STAT_HEIGHT+1]
+        thickness = sides.min(axis=1)
+        strokes = (thickness <= 2) & (sides.max(axis=1) >= 7*thickness)
+        strokes[0] = False
+        if not strokes.any():
+            return []
+        ink[strokes[labels]] = 0
     joined=cv2.morphologyEx(ink,cv2.MORPH_CLOSE,np.ones((2,max(6,round(width*.54))),np.uint8))
     contours,_=cv2.findContours(joined,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
     words=[(left+x,top+y,w,h) for x,y,w,h in map(cv2.boundingRect,contours)
@@ -331,7 +341,11 @@ def offsets_below_tick(gray,cx,cy,width):
     return sorted(words,key=lambda box: abs(box[0]+box[2]/2-cx))
 
 
-def recover_depth(image, engine, well, scale, ink_threshold=216):
+def depth_matches_scale(text, expected):
+    return text is not None and float(text)>0 and (expected is None or abs(float(text)-expected)<=max(2,.15*expected))
+
+
+def recover_depth(image, engine, well, scale, ink_threshold=216, *, try_grid=False):
     """Найти засечку с подписью под ней и проверить глубину по соседним стволам."""
     x, y = well["mouth_px"]
     bx, by = well["bottom_px"]
@@ -361,7 +375,8 @@ def recover_depth(image, engine, well, scale, ink_threshold=216):
         if abs(true_x-x) > max(18, (true_y-y)*.10):
             continue
         ticks.append((abs(true_x-bx)+.015*abs(true_y-by), cx, cy, w))
-    for _, cx, cy, w in sorted(ticks)[:12]:
+    ticks = sorted(ticks)[:12]
+    for _, cx, cy, w in ticks:
         half = max(24, round(1.7*w))
         x1, x2 = max(0, cx-half), min(gray.shape[1], cx+half+1)
         label = gray[cy+3:min(len(gray), cy+max(28, 2*w)+4), x1:x2]
@@ -370,25 +385,41 @@ def recover_depth(image, engine, well, scale, ink_threshold=216):
         if value is None:
             value = read_decimal_line(engine, label)
         expected = (cy+top-y)*scale if scale else None
-        def plausible(text):
-            return text is not None and float(text)>0 and (expected is None or abs(float(text)-expected)<=max(2,.15*expected))
-        if not plausible(value):
+        if not depth_matches_scale(value, expected):
             for ax,ay,aw,ah in offsets_below_tick(gray,cx,cy,w):
                 value=read_header_line(engine,image,(ax+left,ay+top,aw,ah),False)
-                if plausible(value):
+                if depth_matches_scale(value, expected):
                     break
-        if not plausible(value) and scale:
+        if not depth_matches_scale(value, expected) and scale:
             dx=max(50,4*w)
             numbers=recognize_numbers(engine,image,(cx+left-dx,cy+top+4,cx+left+dx,cy+top+max(36,3*w)),
                                       "gray",min_scale=2)
-            options=[n for n in numbers if "." in n[0] and plausible(n[0])]
+            options=[n for n in numbers if "." in n[0] and depth_matches_scale(n[0], expected)]
             if options:
                 value=min(options,key=lambda n:abs(float(n[0])-expected))[0]
-        if not plausible(value):
+        if not depth_matches_scale(value, expected):
             continue
         well.update(depth_m=float(value), bottom_px=[int(left+cx), int(top+cy)])
         well["ocr_text"]["depth_m"] = value
         return
+
+    if not try_grid or not scale or well.get("depth_m") is not None:
+        return
+    for _, cx, cy, w in ticks:
+        cleaned = offsets_below_tick(gray, cx, cy, w, remove_grid=True)
+        if not cleaned:
+            continue
+        original = set(offsets_below_tick(gray, cx, cy, w))
+        expected = (cy+top-y)*scale
+        for box in cleaned:
+            if box in original:
+                continue
+            ax, ay, aw, ah = box
+            value = read_header_line(engine, image, (ax+left, ay+top, aw, ah), False)
+            if depth_matches_scale(value, expected):
+                well.update(depth_m=float(value), bottom_px=[int(left+cx), int(top+cy)])
+                well["ocr_text"]["depth_m"] = NumericReading(value.raw, "Строка под засечкой с отделением штрихов сетки")
+                return
 
 
 def read_offset_footer(image, engine, well, scale):
@@ -629,6 +660,7 @@ def detect_profile(image, engine, bounds=None):
         refine_symbols(crop,engine,well)
     scales = [w["depth_m"]/(w["bottom_px"][1]-w["mouth_px"][1]) for w in wells if w["depth_m"]]
     scale = float(np.median(scales)) if scales else None
+    supported_scale = scale is not None and sum(abs(s-scale) <= .05*scale for s in scales) >= 2
     for well in wells:
         vertical_span=well["bottom_px"][1]-well["mouth_px"][1]
         suspect=scale is not None and len(scales)>=3 and well["depth_m"] is not None and abs(well["depth_m"]-vertical_span*scale)>.20*vertical_span*scale
@@ -638,7 +670,7 @@ def detect_profile(image, engine, bounds=None):
             recover_depth(crop, engine, well, scale)
         if well["depth_m"] is None:
             # На тёмных засечках светлый ореол может объединить штрих с соседней подписью.
-            recover_depth(crop, engine, well, scale, ink_threshold=170)
+            recover_depth(crop, engine, well, scale, ink_threshold=170, try_grid=supported_scale)
         if well["water_depth_m"] is None:
             recover_water(crop, engine, well)
         contacts=contact_candidates(crop,(*well["mouth_px"],*well["bottom_px"]))
