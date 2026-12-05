@@ -117,8 +117,12 @@ def evaluate(sources, test_rows, weights, output):
     groups={g:summary([r for r in details if r["cohort"]==g]) for g in sorted({r["cohort"] for r in details})}
     with weights.open("rb") as stream:
         checksum=hashlib.file_digest(stream,"sha256").hexdigest()
+    per_class={name:summary([r for r in details if r["lithology"]==name])
+               for name in sorted({r["lithology"] for r in details})}
     report={"test_regions":len(details),"test_pages":len({(d["source"],d["page"]) for d in details}),
             "test_names":len({d["lithology"] for d in details}),"correct":correct,"accuracy":correct/len(details),
+            "classes_with_correct_prediction":sum(item["correct"]>0 for item in per_class.values()),
+            "per_class":per_class,
             "cohorts":groups,"model_sha256":checksum,"training_region_count":int(model["training_region_count"]),
             "legend_swatches":int(model["legend_swatch_count"]),"training_pages":model["training_pages"].tolist(),
             "class_count_by_source":{key:len(model[key+"_names"]) for key in SOURCES},"rows":details}
@@ -131,9 +135,12 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weights",type=Path,default=MODEL_PATH)
     parser.add_argument("--evaluate", action="store_true",help="Проверить сохранённые веса на отложенных чертежах")
+    parser.add_argument("--extra-fields", action="store_true",help="Включить независимо размеченные участки из lithology_extra_regions.csv в проверку")
     parser.add_argument("--first-pass",action="store_true",help="Воспроизвести обучение до разметки полевых участков пяти номерных архивов")
     parser.add_argument("--report",type=Path,default=ROOT/"deliverables/validation/new_legend_accuracy.json")
     args=parser.parse_args()
+    if args.extra_fields and not args.evaluate:
+        parser.error("--extra-fields доступен только для проверки")
     cv2.setNumThreads(2)
     sources=json.loads((ROOT/"validation/new_geology_sources.json").read_text(encoding="utf-8"))
     rows=[dict(r,cohort="folder3") for r in read_rows("folder3_regions.csv")]
@@ -142,6 +149,8 @@ if __name__=="__main__":
     training=[r for r in rows if r["split"]=="train"]
     if args.evaluate:
         testing=[r for r in rows if r["split"]=="test"]+[dict(r,cohort="first_numbered_pages") for r in read_rows("new_geology_field_boxes.csv")]
+        if args.extra_fields:
+            testing.extend(dict(r,cohort="additional_field_pages") for r in read_rows("lithology_extra_regions.csv"))
         trained_pages={(r["source"],r["page"]) for r in training}
         if any((r["source"],r["page"]) in trained_pages or int(r["page"])==sources[r["source"]]["legend_page"] for r in testing):
             raise ValueError("Одна страница попала в обучение и контроль.")

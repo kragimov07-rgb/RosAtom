@@ -1,0 +1,112 @@
+{
+  "sha256": {
+    "sample.json": "5ac8365d6ff99a3d6293b585ca898a1ab3e385d126de67e8328aff61bbec18e8",
+    "Разрез_1.jpg": "1efe107ee080d4e078b9dec12b4b3af072f6c56949f8eb92f980414c948ecc7f",
+    "Разрез_1.xlsx": "162f0df34e329b65b6477cfe6192f03645deb245d516897e36f4180f118b6571",
+    "sample_xlsx.npz": "93973940aca41430b008785c64c1d0fc9b0144b178a069ea6103936a665bc645"
+  },
+  "tolerance_m": 0.25,
+  "wells": {
+    "7320": {
+      "radius_px": 2,
+      "reference": 12,
+      "predicted": 12,
+      "matched": 9,
+      "joint_before": 2,
+      "joint_after": 2,
+      "known_before": 4,
+      "known_after": 4
+    },
+    "7351": {
+      "radius_px": 0,
+      "reference": 17,
+      "predicted": 11,
+      "matched": 9,
+      "joint_before": 6,
+      "joint_after": 6,
+      "known_before": 7,
+      "known_after": 7
+    },
+    "7321": {
+      "radius_px": 2,
+      "reference": 18,
+      "predicted": 17,
+      "matched": 15,
+      "joint_before": 7,
+      "joint_after": 9,
+      "known_before": 7,
+      "known_after": 9
+    },
+    "7350": {
+      "radius_px": 2,
+      "reference": 11,
+      "predicted": 10,
+      "matched": 6,
+      "joint_before": 3,
+      "joint_after": 3,
+      "known_before": 3,
+      "known_after": 3
+    },
+    "7322": {
+      "radius_px": 2,
+      "reference": 10,
+      "predicted": 7,
+      "matched": 4,
+      "joint_before": 1,
+      "joint_after": 1,
+      "known_before": 1,
+      "known_after": 2
+    },
+    "7323": {
+      "radius_px": 2,
+      "reference": 10,
+      "predicted": 7,
+      "matched": 3,
+      "joint_before": 1,
+      "joint_after": 1,
+      "known_before": 2,
+      "known_after": 1
+    }
+  },
+  "totals": {
+    "reference": 78,
+    "predicted": 64,
+    "matched": 46,
+    "joint_before": 20,
+    "joint_after": 22,
+    "known_before": 24,
+    "known_after": 26
+  },
+  "first_intervals": [
+    {
+      "well": "7320",
+      "xlsx": "Sheet1!D2:E2",
+      "floor_m": 1121.633333333333,
+      "rock": "Кора выветривания гранитов"
+    },
+    {
+      "well": "7351",
+      "xlsx": "Sheet1!D3:E3",
+      "floor_m": 1120.818681318681,
+      "rock": "Алевриты"
+    },
+    {
+      "well": "7321",
+      "xlsx": "Sheet1!D4:E4",
+      "floor_m": 1119.074937027708,
+      "rock": "Алевриты"
+    },
+    {
+      "well": "7350",
+      "xlsx": "Sheet1!D5:E5",
+      "floor_m": 1118.541666666667,
+      "rock": "Базальты крупнопористые, пузыристые, шлаковидные"
+    },
+    {
+      "well": "7322",
+      "xlsx": "Sheet1!D6:E6",
+      "floor_m": 1120.329808917198,
+      "rock": "Кора выветривания гранитов"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "page": 16,
+  "found_wells": [
+    "8328",
+    "8327",
+    "8326",
+    "8329"
+  ],
+  "reference_intervals": 4,
+  "matched_depth_pairs": 3,
+  "matched_depths_and_category": 0,
+  "matched_numeric_fields": {
+    "thickness_m": 3,
+    "grade_percent": 3,
+    "metal_thickness": 3
+  },
+  "by_category": {
+    "<0.01": {
+      "total": 3,
+      "correct": 0
+    },
+    ">=0.01": {
+      "total": 1,
+      "correct": 0
+    }
+  },
+  "extra_intervals": [],
+  "rows": [
+    {
+      "well": "8327",
+      "top_depth_m": 63.95,
+      "bottom_depth_m": 81.75,
+      "reference_grade_percent": 0.009,
+      "reference_category": "<0.01",
+      "depths_match": true,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": true,
+        "grade_percent": true,
+        "metal_thickness": true
+      },
+      "xlsx_row": 2,
+      "observed": {
+        "Строка XLSX": 3,
+        "Профиль": "Профиль 1",
+        "Скважина": "8327",
+        "Категория": null,
+        "Глубина кровли, м": 63.95,
+        "Глубина подошвы, м": 81.75,
+        "Источник": "Подпись под стволом",
+        "Исходная подпись": "63.95-81.75-17.80-0.009-0.1601",
+        "Мощность по подписи, м": 17.8,
+        "Содержание, %": 0.009,
+        "Метропроцент, м·%": 0.1601,
+        "Категория по контуру": null,
+        "Кровля контура, м": null,
+        "Подошва контура, м": null,
+        "Что проверить": "Категория требует проверки контура"
+      }
+    },
+    {
+      "well": "8326",
+      "top_depth_m": 38.75,
+      "bottom_depth_m": 39.25,
+      "reference_grade_percent": 0.009,
+      "reference_category": "<0.01",
+      "depths_match": true,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": true,
+        "grade_percent": true,
+        "metal_thickness": true
+      },
+      "xlsx_row": 3,
+      "observed": {
+        "Строка XLSX": 4,
+        "Профиль": "Профиль 1",
+        "Скважина": "8326",
+        "Категория": null,
+        "Глубина кровли, м": 38.75,
+        "Глубина подошвы, м": 39.25,
+        "Источник": "Подпись под стволом",
+        "Исходная подпись": "38.75-39.25-0.50-0.009-0.0046",
+        "Мощность по подписи, м": 0.5,
+        "Содержание, %": 0.009,
+        "Метропроцент, м·%": 0.0046,
+        "Категория по контуру": null,
+        "Кровля контура, м": null,
+        "Подошва контура, м": null,
+        "Что проверить": "Категория требует проверки контура"
+      }
+    },
+    {
+      "well": "8326",
+      "top_depth_m": 46.15,
+      "bottom_depth_m": 62.05,
+      "reference_grade_percent": 0.009,
+      "reference_category": "<0.01",
+      "depths_match": true,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": true,
+        "grade_percent": true,
+        "metal_thickness": true
+      },
+      "xlsx_row": 4,
+      "observed": {
+        "Строка XLSX": 4,
+        "Профиль": "Профиль 1",
+        "Скважина": "8326",
+        "Категория": null,
+        "Глубина кровли, м": 46.15,
+        "Глубина подошвы, м": 62.05,
+        "Источник": "Подпись под стволом",
+        "Исходная подпись": "46.15-62.05-15.90-0.009-0.1456",
+        "Мощность по подписи, м": 15.9,
+        "Содержание, %": 0.009,
+        "Метропроцент, м·%": 0.1456,
+        "Категория по контуру": null,
+        "Кровля контура, м": null,
+        "Подошва контура, м": null,
+        "Что проверить": "Категория требует проверки контура"
+      }
+    },
+    {
+      "well": "8326",
+      "top_depth_m": 85.55,
+      "bottom_depth_m": 86.95,
+      "reference_grade_percent": 0.024,
+      "reference_category": ">=0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    }
+  ]
+}

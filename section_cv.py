@@ -477,17 +477,28 @@ def contact_candidates(image, line):
     score = .35*np.maximum(a,b)+.65*np.minimum(a,b)
     local_max = cv2.dilate(score[:,None],np.ones((5,1),np.uint8)).ravel()
     peaks = np.flatnonzero((score==local_max)&(score>=.18))
+    # У однотонной толстой линии несколько соседних строк могут иметь один максимум.
+    groups = np.split(peaks, np.flatnonzero(np.diff(peaks) > 1) + 1) if peaks.size else []
     result = []
-    for peak in peaks:
+    for group in groups:
+        peak = int((group[0] + group[-1]) // 2)
         if peak<4 or peak>height-4 or (result and peak+y1-result[-1]<2):
             continue
-        # Верхний край штриха оцениваем между строками растра.
+        # При сходном контрасте с двух сторон измеряем центр штриха. Односторонняя
+        # помеха каротажа может растянуть полосу поддержки, оставляем верхний край.
         target = .8*score[peak]
         k = peak
         while k>peak-3 and score[k-1]>=target:
             k-=1
         delta = (score[k]-target)/max(1e-6,float(score[k]-score[k-1]))
-        result.append(round(float(y1+k-np.clip(delta,0,1)),1))
+        position = k - np.clip(delta, 0, 1)
+        if abs(a[peak] - b[peak]) <= .05:
+            j = peak
+            while j < peak+3 and score[j+1] >= target:
+                j += 1
+            lower = j + np.clip((score[j]-target)/max(1e-6, float(score[j]-score[j+1])), 0, 1)
+            position = (position + lower)/2
+        result.append(round(float(y1+position),1))
     return result
 
 

@@ -121,12 +121,17 @@ def kernel(x, y):
 
 
 def predict(image, key, trained=None):
+    return predict_patches([image], key, trained)
+
+
+def predict_patches(patches, key, trained=None):
     data = model() if trained is None else trained
-    descriptor = describe(image, data["vocabulary"])
-    if not descriptor.any():
+    descriptors = [describe(patch, data["vocabulary"]) for patch in patches if patch.size]
+    valid = [item for item in descriptors if item.any()]
+    if not valid:
         return None
-    scores = kernel(descriptor[None,:],data[key+"_examples"]) @ data[key+"_weights"]
-    return str(data[key+"_names"][np.argmax(scores)])
+    scores = kernel(np.stack(valid),data[key+"_examples"]) @ data[key+"_weights"]
+    return str(data[key+"_names"][np.argmax(scores.mean(axis=0))])
 
 
 def contacts_for_legend(image, well, key):
@@ -144,8 +149,11 @@ def contacts_for_legend(image, well, key):
         b = min(image.shape[0], max(a+1,round(end-margin)))
         # Каротаж обычно справа. Если слева нет места, берём участок справа.
         l,r = (max(0,x-190), max(0,x-4)) if x>=40 else (x+4,min(image.shape[1],x+190))
-        patch = image[a:b,l:r]
-        rock = predict(patch,key) if patch.size else None
+        # У тонкого слоя сдвиг на ширину штриха может обрезать знак штриховки.
+        # Три окна используют запас до границ слоя и усредняют оценки пород.
+        shift = min(2, round(margin), a, image.shape[0]-b) if b-a < 32 else 0
+        offsets = (-shift, 0, shift) if shift else (0,)
+        rock = predict_patches([image[a+i:b+i,l:r] for i in offsets], key)
         result.append({"y":end, "lithology":rock, "source":"Модель штриховок · приложение "+key.removeprefix("appendix")})
         start = end
     return result

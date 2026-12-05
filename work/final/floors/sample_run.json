@@ -1,0 +1,19 @@
+{
+  "file": "Разрез_1.jpg",
+  "source_sha256": "1efe107ee080d4e078b9dec12b4b3af072f6c56949f8eb92f980414c948ecc7f",
+  "page": null,
+  "image_size_px": [
+    4859,
+    2167
+  ],
+  "bounds_px": [],
+  "legend": "sample_xlsx",
+  "manual_edits": 0,
+  "calibration": "automatic",
+  "implementation_sha256": "37a2d31a4f870216873cf1e15e7bec91bee149da0d88475e026458446fa96477",
+  "wall_seconds": 67.714,
+  "onnx_threads": {
+    "intra": 2,
+    "inter": 1
+  }
+}

@@ -4,9 +4,33 @@ import cv2
 import numpy as np
 
 from section_cv import contact_candidates
+from section_calibration import apply_profile_calibration, vertical_scale
+from section_geology import without_horizon_candidates
 
 
 class ContactTest(unittest.TestCase):
+    def test_symmetric_thick_boundary_is_measured_at_center(self):
+        image = np.full((220, 280, 3), 255, np.uint8)
+        line = (140, 20, 140, 200)
+        cv2.line(image, line[:2], line[2:], (0, 0, 0), 1)
+        cv2.line(image, (0, 116), (279, 116), (70, 70, 70), 5, cv2.LINE_AA)
+        found = contact_candidates(image, line)
+        self.assertEqual(len(found), 1)
+        self.assertAlmostEqual(found[0], 116, delta=0.6)
+
+    def test_signed_horizon_without_surface_can_only_exclude_a_floor(self):
+        well = {
+            "number": "70", "mouth_px": [240, 32], "bottom_px": [240, 180],
+            "depth_m": None, "elevation_m": 116.0, "contact_candidates_px": [85.5, 120],
+            "height_references": [{
+                "observed_mouth_px": [240, 32], "surface_y_px": None, "line_px": [10, 86, 720, 86],
+                "y_at_mouth_x_px": 86, "z_m": 100.0,
+            }],
+        }
+        apply_profile_calibration([well])
+        self.assertIsNone(vertical_scale(well))
+        self.assertEqual(without_horizon_candidates(well), [120])
+
     def test_intersections_follow_the_inclined_well(self):
         image = np.full((300,300,3),255,np.uint8)
         line = (130,12,154,270)

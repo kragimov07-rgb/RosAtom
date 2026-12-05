@@ -561,7 +561,7 @@ class Workbench:
                 if self.engine is None:
                     self.engine=RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
                 wells=detect_profile(self.image,self.engine,bounds)
-                apply_profile_calibration(wells, self.image, self.engine, bounds, read_horizons=key in SOURCES)
+                apply_profile_calibration(wells, self.image, self.engine, bounds, read_horizons=key in SOURCES or key == "sample_xlsx")
                 if key is not None:
                     interpret_profile(self.image,wells,self.engine,bounds,key,scale)
                 self.results.put(wells)

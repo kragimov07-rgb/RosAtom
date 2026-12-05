@@ -1,0 +1,575 @@
+{
+  "invocation": "tools/benchmark_pages.py --only sample part1_p01 part2_p03 part2_p07 part3_p07 part3_p27 part3_p30 18118_p12",
+  "repeated_export": "section_cli.py export <project.json> <repeat.xlsx>",
+  "ocr_metric": "tools/check_numeric_labels.py; independent transcriptions of four raw fields, left-to-right alignment. Accuracy = max(0, 1 - Levenshtein edits / reference symbols).",
+  "manual_edits": 0,
+  "profile_bounds": "Predefined by human for all sheets except full JPG sample.",
+  "evaluation_scope": "The first seven historical pages include development and diagnostic pages. The separately reported 18118 p12 profile was originally held out and is being retested.",
+  "working_tree_base": "ee7b3b22a3c394176b7c7b71667f7dc2e59fca96",
+  "snapshot_sha256": "37a2d31a4f870216873cf1e15e7bec91bee149da0d88475e026458446fa96477",
+  "snapshot_files": {
+    "axcore/__init__.py": "73edddd8b10297e12f8922c2221a2391c55502ec2e74efd59b88b3afac2b3ccb",
+    "axcore/imaging.py": "c310195f5200ff52427d5ba74c7814596768f7e491fcabe8a30a84cd65998601",
+    "axcore/pdf.py": "9015bb5d6d1762f99b343dddd2839a4f84a18b862893c5eebef36ebd40c8f6b7",
+    "axcore/qa.py": "6d34d768da5b7210742ed8072f38b4d3565651dc3f6d76678b40060cbe78b7f9",
+    "axcore/wells.py": "e74076bf10dd280f5431fd3f594b83f1722e0b400805d59d85b6c7324153f3c8",
+    "legend/appendix10.png": "89200b3f57b3e9e752badaf7c961d2efe86e0e4b35c37212f5f6f59ed6d9d581",
+    "legend/appendix10.txt": "a556343dafa2318d0a42b8edbde10e298de90079f3e5a43fa90f951cbc461bb8",
+    "legend/geology_model.npz": "514756d3de9c91c70f70480224ce5d8e6f991afae8e870a2e6b625254090d134",
+    "legend/legend_layouts.npz": "ffffdd1e6c8478e4eb718c452b14f4cf7870f1f1930a5864ffd1d5624788e6e2",
+    "legend/new_geology.npz": "c1b4ebae3b6731c4c57823a75066df16e4b29b45ea8489815b8e21e46000cbc5",
+    "legend/sample_xlsx.npz": "93973940aca41430b008785c64c1d0fc9b0144b178a069ea6103936a665bc645",
+    "section_app.py": "30c31fc77194b0e34e9fd1a23cb9ef985fb843f98fe37cac14ce5aec30987681",
+    "section_calibration.py": "f8d1ee9a78834ed79dcdd836b3680371258dfc336fcca590cbbe0e8d90307a53",
+    "section_cli.py": "aa9428a7c0788dd0e8e729c4803a6ed7a86e31c422b8a1394f0733e0e03f5b0c",
+    "section_cv.py": "4373ad567dd2e8f6bdc2182002596973f389a6cf33b0d1781d45f40dc9b89b31",
+    "section_export.py": "35d14971bbef1385a73d245258972c17394a7ebd5b4ccbc3aba0326888d0ca4c",
+    "section_geology.py": "59be37d853c4dff543c947f407774790d80fce549f570d8d1571a7dba174efa8",
+    "section_intervals.py": "27f9d2fc4e6a6ab8b0f6077e8289a3ca2eac2833761b60e3dc832c4776429cc4",
+    "section_legend_model.py": "c6f10eb91434f67eb9d031f5a003dbcdceeb198bf10cf9b64c1533f8673eeda5",
+    "section_model.py": "430fcf22aa805a84d5624f882243ec1be7739962ed76fa74c0e1ae1ae6b49d01",
+    "section_score.py": "77b53195849c234d7de5737d4e1f6c05de624c44762769f02bcbe68adb810841",
+    "section_source.py": "c100c5c7481a232cf96964e69bca0d24c576d2ff11aa5ba8f57b4e884f9f21c8"
+  },
+  "numeric_code_sha256": {
+    "section_cv.py": "4373ad567dd2e8f6bdc2182002596973f389a6cf33b0d1781d45f40dc9b89b31",
+    "section_source.py": "c100c5c7481a232cf96964e69bca0d24c576d2ff11aa5ba8f57b4e884f9f21c8",
+    "section_calibration.py": "f8d1ee9a78834ed79dcdd836b3680371258dfc336fcca590cbbe0e8d90307a53",
+    "section_cli.py": "aa9428a7c0788dd0e8e729c4803a6ed7a86e31c422b8a1394f0733e0e03f5b0c",
+    "axcore/imaging.py": "c310195f5200ff52427d5ba74c7814596768f7e491fcabe8a30a84cd65998601",
+    "axcore/wells.py": "e74076bf10dd280f5431fd3f594b83f1722e0b400805d59d85b6c7324153f3c8",
+    "axcore/pdf.py": "9015bb5d6d1762f99b343dddd2839a4f84a18b862893c5eebef36ebd40c8f6b7"
+  },
+  "transcription_sha256": "f5b326bf0b64134885908e698deec988f77e21371eaec73d58168788b8463892",
+  "evaluator_sha256": {
+    "tools/check_numeric_labels.py": "0f5482b8ccb62d3ef3dbf1ffb55ab9f2cd5f24b5867b7b1b53dc0213c93b07a2",
+    "tools/benchmark_pages.py": "2d631f488612a4b22fb4620b8c896deda5e27a10a54e1d659d2f3af25af41680",
+    "section_score.py": "77b53195849c234d7de5737d4e1f6c05de624c44762769f02bcbe68adb810841"
+  },
+  "ocr_weights_sha256": {
+    "ch_PP-OCRv3_det_infer.onnx": "3439588c030faea393a54515f51e983d8e155b19a2e8aba7891934c1cf0de526",
+    "ch_PP-OCRv3_rec_infer.onnx": "897a3ededb38fee0dae2c1ccee38241f37df202c9509e3abca02e9217c5ee615",
+    "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+  },
+  "package_versions": {
+    "rapidocr-onnxruntime": "1.2.3",
+    "onnxruntime": "1.32.0",
+    "opencv-python": "5.1.0.95",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0",
+    "openpyxl": "3.1.5"
+  },
+  "by_sheet": {
+    "sample": {
+      "file": "Разрез_1.jpg",
+      "source_sha256": "1efe107ee080d4e078b9dec12b4b3af072f6c56949f8eb92f980414c948ecc7f",
+      "page": null,
+      "image_size_px": [
+        4859,
+        2167
+      ],
+      "bounds_px": [],
+      "legend": "sample_xlsx",
+      "manual_edits": 0,
+      "calibration": "automatic",
+      "wall_seconds": 48.413,
+      "onnx_threads": {
+        "intra": 2,
+        "inter": 1
+      },
+      "ocr": {
+        "sheet": "sample",
+        "split": "development",
+        "reference_wells": 6,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 24,
+        "exact": 24,
+        "symbols": 118,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "baseline_4ea9c09_ocr": {
+        "sheet": "sample",
+        "split": "development",
+        "reference_wells": 6,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 24,
+        "exact": 24,
+        "symbols": 118,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "export_repeat": {
+        "same_cell_values": true,
+        "sheet_rows": {
+          "Sheet1": 7,
+          "Слои": 59,
+          "Оруднение": 4,
+          "Проверка": 7
+        },
+        "cell_values_sha256": "54633be201dfb0564629820b683c7305291338d9cc1e2819a32f1463d1099734"
+      }
+    },
+    "part1_p01": {
+      "file": "полная 1 папка .pdf",
+      "source_sha256": "48d31465e85f16b054a333c34145642100e926de5f00e4badd052c90d9e0585f",
+      "page": 1,
+      "image_size_px": [
+        4497,
+        3343
+      ],
+      "bounds_px": [
+        [
+          180,
+          85,
+          3100,
+          920
+        ],
+        [
+          130,
+          980,
+          4310,
+          1900
+        ],
+        [
+          240,
+          2100,
+          3430,
+          3120
+        ]
+      ],
+      "legend": "appendix10",
+      "manual_edits": 0,
+      "calibration": "automatic",
+      "wall_seconds": 66.419,
+      "onnx_threads": {
+        "intra": 2,
+        "inter": 1
+      },
+      "ocr": {
+        "sheet": "part1_p01",
+        "split": "development",
+        "reference_wells": 10,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 40,
+        "exact": 40,
+        "symbols": 180,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "baseline_4ea9c09_ocr": {
+        "sheet": "part1_p01",
+        "split": "development",
+        "reference_wells": 10,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 40,
+        "exact": 40,
+        "symbols": 180,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "export_repeat": {
+        "same_cell_values": true,
+        "sheet_rows": {
+          "Sheet1": 11,
+          "Слои": 137,
+          "Оруднение": 4,
+          "Проверка": 11
+        },
+        "cell_values_sha256": "4cbe43a031fbc31ed8dfd137098bb2b8bdf8dba83e0c9e29f039d94a054ee7dc"
+      }
+    },
+    "part2_p03": {
+      "file": "папка 2.pdf",
+      "source_sha256": "6ef72442aa609e235017a84c7201bd4e983f2bba39ef9091238adcbb3f661add",
+      "page": 3,
+      "image_size_px": [
+        4200,
+        2556
+      ],
+      "bounds_px": [
+        [
+          60,
+          60,
+          4100,
+          1400
+        ]
+      ],
+      "legend": null,
+      "manual_edits": 0,
+      "calibration": "automatic",
+      "wall_seconds": 89.512,
+      "onnx_threads": {
+        "intra": 2,
+        "inter": 1
+      },
+      "ocr": {
+        "sheet": "part2_p03",
+        "split": "development",
+        "reference_wells": 4,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 16,
+        "exact": 15,
+        "symbols": 83,
+        "edits": 3,
+        "accuracy": 0.963855421686747
+      },
+      "baseline_4ea9c09_ocr": {
+        "sheet": "part2_p03",
+        "split": "development",
+        "reference_wells": 4,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 16,
+        "exact": 15,
+        "symbols": 83,
+        "edits": 3,
+        "accuracy": 0.963855421686747
+      },
+      "export_repeat": {
+        "same_cell_values": true,
+        "sheet_rows": {
+          "Sheet1": 5,
+          "Слои": 1,
+          "Оруднение": 1,
+          "Проверка": 5
+        },
+        "cell_values_sha256": "a7653451ce094300da11bf093357a414d096cc427f4c2b6748f4881a053f9319"
+      }
+    },
+    "part2_p07": {
+      "file": "папка 2.pdf",
+      "source_sha256": "6ef72442aa609e235017a84c7201bd4e983f2bba39ef9091238adcbb3f661add",
+      "page": 7,
+      "image_size_px": [
+        4200,
+        2585
+      ],
+      "bounds_px": [
+        [
+          25,
+          130,
+          4180,
+          1550
+        ]
+      ],
+      "legend": null,
+      "manual_edits": 0,
+      "calibration": "automatic",
+      "wall_seconds": 29.02,
+      "onnx_threads": {
+        "intra": 2,
+        "inter": 1
+      },
+      "ocr": {
+        "sheet": "part2_p07",
+        "split": "historical_check",
+        "reference_wells": 3,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 12,
+        "exact": 12,
+        "symbols": 63,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "baseline_4ea9c09_ocr": {
+        "sheet": "part2_p07",
+        "split": "historical_check",
+        "reference_wells": 3,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 12,
+        "exact": 12,
+        "symbols": 63,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "export_repeat": {
+        "same_cell_values": true,
+        "sheet_rows": {
+          "Sheet1": 4,
+          "Слои": 1,
+          "Оруднение": 1,
+          "Проверка": 4
+        },
+        "cell_values_sha256": "89342bf22b4919f067548613c3c7a88f350edf06ca0f4f7bfc28844e61017372"
+      }
+    },
+    "part3_p07": {
+      "file": "Папка 3.pdf",
+      "source_sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+      "page": 7,
+      "image_size_px": [
+        4302,
+        3174
+      ],
+      "bounds_px": [
+        [
+          25,
+          60,
+          4270,
+          1880
+        ]
+      ],
+      "legend": "appendix23",
+      "manual_edits": 0,
+      "calibration": "automatic",
+      "wall_seconds": 85.145,
+      "onnx_threads": {
+        "intra": 2,
+        "inter": 1
+      },
+      "ocr": {
+        "sheet": "part3_p07",
+        "split": "development",
+        "reference_wells": 7,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 28,
+        "exact": 28,
+        "symbols": 134,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "baseline_4ea9c09_ocr": {
+        "sheet": "part3_p07",
+        "split": "development",
+        "reference_wells": 7,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 28,
+        "exact": 27,
+        "symbols": 134,
+        "edits": 5,
+        "accuracy": 0.9626865671641791
+      },
+      "export_repeat": {
+        "same_cell_values": true,
+        "sheet_rows": {
+          "Sheet1": 8,
+          "Слои": 45,
+          "Оруднение": 4,
+          "Проверка": 8
+        },
+        "cell_values_sha256": "042473df80e64f9c6b432425f3b309709733a6c524abccd77c83d76ed645252f"
+      }
+    },
+    "part3_p27": {
+      "file": "Папка 3.pdf",
+      "source_sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+      "page": 27,
+      "image_size_px": [
+        4500,
+        2289
+      ],
+      "bounds_px": [
+        [
+          35,
+          70,
+          3520,
+          1800
+        ]
+      ],
+      "legend": "appendix23",
+      "manual_edits": 0,
+      "calibration": "automatic",
+      "wall_seconds": 36.95,
+      "onnx_threads": {
+        "intra": 2,
+        "inter": 1
+      },
+      "ocr": {
+        "sheet": "part3_p27",
+        "split": "diagnostic",
+        "reference_wells": 6,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 24,
+        "exact": 24,
+        "symbols": 119,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "baseline_4ea9c09_ocr": {
+        "sheet": "part3_p27",
+        "split": "diagnostic",
+        "reference_wells": 6,
+        "missed_wells": 1,
+        "extra_wells": 0,
+        "fields": 24,
+        "exact": 19,
+        "symbols": 119,
+        "edits": 20,
+        "accuracy": 0.8319327731092436
+      },
+      "export_repeat": {
+        "same_cell_values": true,
+        "sheet_rows": {
+          "Sheet1": 7,
+          "Слои": 52,
+          "Оруднение": 4,
+          "Проверка": 7
+        },
+        "cell_values_sha256": "e23fb678ec58fd96cc198c6b0bdd57901f78308e86ed83f48b80abb501407d0f"
+      }
+    },
+    "part3_p30": {
+      "file": "Папка 3.pdf",
+      "source_sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+      "page": 30,
+      "image_size_px": [
+        3072,
+        2758
+      ],
+      "bounds_px": [
+        [
+          40,
+          75,
+          3000,
+          1720
+        ]
+      ],
+      "legend": "appendix23",
+      "manual_edits": 0,
+      "calibration": "automatic",
+      "wall_seconds": 31.08,
+      "onnx_threads": {
+        "intra": 2,
+        "inter": 1
+      },
+      "ocr": {
+        "sheet": "part3_p30",
+        "split": "diagnostic",
+        "reference_wells": 4,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 16,
+        "exact": 16,
+        "symbols": 80,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "baseline_4ea9c09_ocr": {
+        "sheet": "part3_p30",
+        "split": "diagnostic",
+        "reference_wells": 4,
+        "missed_wells": 2,
+        "extra_wells": 0,
+        "fields": 16,
+        "exact": 8,
+        "symbols": 80,
+        "edits": 40,
+        "accuracy": 0.5
+      },
+      "export_repeat": {
+        "same_cell_values": true,
+        "sheet_rows": {
+          "Sheet1": 5,
+          "Слои": 75,
+          "Оруднение": 4,
+          "Проверка": 5
+        },
+        "cell_values_sha256": "7bcd3d815e0def583947ef01ee80b3fe46a1bb655f4a27bcd7bd08b1d67f2161"
+      }
+    },
+    "18118_p12": {
+      "file": "18118.pdf",
+      "source_sha256": "b10cd5309a792416fb2514988096b01c013d00df5b66981d20f84165cc3a9e32",
+      "page": 12,
+      "image_size_px": [
+        4200,
+        2357
+      ],
+      "bounds_px": [
+        [
+          25,
+          1310,
+          2990,
+          1990
+        ]
+      ],
+      "legend": "appendix9",
+      "manual_edits": 0,
+      "calibration": "automatic",
+      "wall_seconds": 20.876,
+      "onnx_threads": {
+        "intra": 2,
+        "inter": 1
+      },
+      "ocr": {
+        "sheet": "18118_p12",
+        "split": "held_out_sheet",
+        "reference_wells": 4,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 16,
+        "exact": 16,
+        "symbols": 73,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "baseline_4ea9c09_ocr": {
+        "sheet": "18118_p12",
+        "split": "held_out_sheet",
+        "reference_wells": 4,
+        "missed_wells": 0,
+        "extra_wells": 0,
+        "fields": 16,
+        "exact": 16,
+        "symbols": 73,
+        "edits": 0,
+        "accuracy": 1.0
+      },
+      "export_repeat": {
+        "same_cell_values": true,
+        "sheet_rows": {
+          "Sheet1": 5,
+          "Слои": 27,
+          "Оруднение": 2,
+          "Проверка": 5
+        },
+        "cell_values_sha256": "81862b017fb26368bd9d39b5caabad54ecb6173cdc1aa425f3a8a8e5ef4805d9"
+      }
+    }
+  },
+  "historical_seven": {
+    "reference_wells": 40,
+    "missed_wells": 0,
+    "extra_wells": 0,
+    "fields": 160,
+    "exact": 159,
+    "symbols": 777,
+    "edits": 3,
+    "symbol_accuracy": 0.9961389961389961,
+    "exact_field_fraction": 0.99375
+  },
+  "historical_seven_baseline_4ea9c09": {
+    "reference_wells": 40,
+    "missed_wells": 3,
+    "extra_wells": 0,
+    "fields": 160,
+    "exact": 145,
+    "symbols": 777,
+    "edits": 68,
+    "symbol_accuracy": 0.9124839124839125,
+    "exact_field_fraction": 0.90625
+  },
+  "held_out_18118_p12": {
+    "reference_wells": 4,
+    "missed_wells": 0,
+    "extra_wells": 0,
+    "fields": 16,
+    "exact": 16,
+    "symbols": 73,
+    "edits": 0,
+    "symbol_accuracy": 1.0,
+    "exact_field_fraction": 1.0
+  },
+  "repeat_exports_verified": 8
+}

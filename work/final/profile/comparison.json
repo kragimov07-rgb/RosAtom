@@ -1,0 +1,263 @@
+{
+  "source_sha256": "bfd9ce0fffd517f2b6a5d3c3fa289546668633b9dce5d61305321f215417cc50",
+  "page": 24,
+  "expert_review": "pending",
+  "tolerance_m": 0.25,
+  "wells": {
+    "8424": {
+      "candidate_rows": 14,
+      "matched": 6,
+      "rows": [
+        {
+          "type": "контакт",
+          "y_px": 593.0,
+          "elevation_m": 1123.5307,
+          "draft_lithology": "Пески разнозернистые, слабосвязанные",
+          "matched": {
+            "row": 1,
+            "y_px": 591.8,
+            "elevation_m": 1123.7149,
+            "lithology": "Метаморфизованные песчаники"
+          },
+          "height_and_rock": false
+        },
+        {
+          "type": "контакт",
+          "y_px": 673.0,
+          "elevation_m": 1113.3553,
+          "draft_lithology": "Алевриты",
+          "matched": {
+            "row": 7,
+            "y_px": 672.6,
+            "elevation_m": 1113.4472,
+            "lithology": "Алевриты"
+          },
+          "height_and_rock": true
+        },
+        {
+          "type": "контакт",
+          "y_px": 865.0,
+          "elevation_m": 1088.9342,
+          "draft_lithology": null,
+          "matched": {
+            "row": 8,
+            "y_px": 864.5,
+            "elevation_m": 1089.0614,
+            "lithology": "Галечно-песчаные отложения, слабосвязанные"
+          },
+          "height_and_rock": null
+        },
+        {
+          "type": "контакт",
+          "y_px": 904.0,
+          "elevation_m": 1083.9737,
+          "draft_lithology": null,
+          "matched": {
+            "row": 9,
+            "y_px": 903.5,
+            "elevation_m": 1084.1054,
+            "lithology": "Галечники"
+          },
+          "height_and_rock": null
+        },
+        {
+          "type": "контакт",
+          "y_px": 1034.5,
+          "elevation_m": 1067.375,
+          "draft_lithology": null,
+          "matched": {
+            "row": 12,
+            "y_px": 1034.6,
+            "elevation_m": 1067.4458,
+            "lithology": "Алевриты"
+          },
+          "height_and_rock": null
+        },
+        {
+          "type": "контакт",
+          "y_px": 1078.0,
+          "elevation_m": 1061.8421,
+          "draft_lithology": null,
+          "matched": {
+            "row": 14,
+            "y_px": 1078,
+            "elevation_m": 1061.9307,
+            "lithology": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)"
+          },
+          "height_and_rock": null
+        },
+        {
+          "type": "забой",
+          "y_px": 1153.0,
+          "elevation_m": 1052.4,
+          "draft_lithology": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+          "matched": null,
+          "height_and_rock": false
+        }
+      ],
+      "unmatched_candidates": [
+        {
+          "row": 2,
+          "y_px": 600.4,
+          "elevation_m": 1122.6221,
+          "lithology": "Алевролиты"
+        },
+        {
+          "row": 3,
+          "y_px": 623.3,
+          "elevation_m": 1119.7121,
+          "lithology": "Алевриты"
+        },
+        {
+          "row": 4,
+          "y_px": 635.4,
+          "elevation_m": 1118.1744,
+          "lithology": "Песчаники отсортированные литифицированные"
+        },
+        {
+          "row": 5,
+          "y_px": 647.5,
+          "elevation_m": 1116.6368,
+          "lithology": "Алевриты"
+        },
+        {
+          "row": 6,
+          "y_px": 659.2,
+          "elevation_m": 1115.15,
+          "lithology": "Метаморфизованные песчаники"
+        },
+        {
+          "row": 10,
+          "y_px": 1009.1,
+          "elevation_m": 1070.6862,
+          "lithology": "Галечно-песчаные отложения, слабосвязанные"
+        },
+        {
+          "row": 11,
+          "y_px": 1015.1,
+          "elevation_m": 1069.9238,
+          "lithology": "Туфоалевриты, диатомиты"
+        },
+        {
+          "row": 13,
+          "y_px": 1046,
+          "elevation_m": 1065.9971,
+          "lithology": "Пески алевритистые, слабосвязанные"
+        }
+      ]
+    },
+    "8423": {
+      "candidate_rows": 12,
+      "matched": 0,
+      "rows": [
+        {
+          "type": "контакт",
+          "y_px": 585.0,
+          "elevation_m": 1124.6151,
+          "draft_lithology": "Пески разнозернистые, слабосвязанные",
+          "matched": null,
+          "height_and_rock": false
+        },
+        {
+          "type": "контакт",
+          "y_px": 691.0,
+          "elevation_m": 1111.0959,
+          "draft_lithology": "Алевриты",
+          "matched": null,
+          "height_and_rock": false
+        },
+        {
+          "type": "контакт",
+          "y_px": 908.0,
+          "elevation_m": 1083.4199,
+          "draft_lithology": null,
+          "matched": null,
+          "height_and_rock": null
+        },
+        {
+          "type": "забой",
+          "y_px": 1165.0,
+          "elevation_m": 1050.8,
+          "draft_lithology": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+          "matched": null,
+          "height_and_rock": false
+        }
+      ],
+      "unmatched_candidates": [
+        {
+          "row": 1,
+          "y_px": 334.7,
+          "elevation_m": 1155.5525,
+          "lithology": "Песчаники отсортированные литифицированные"
+        },
+        {
+          "row": 2,
+          "y_px": 583.6,
+          "elevation_m": 1124.9254,
+          "lithology": "Метаморфизованные песчаники"
+        },
+        {
+          "row": 3,
+          "y_px": 600.3,
+          "elevation_m": 1122.8704,
+          "lithology": "Алевриты"
+        },
+        {
+          "row": 4,
+          "y_px": 611.3,
+          "elevation_m": 1121.5169,
+          "lithology": "Алевриты"
+        },
+        {
+          "row": 5,
+          "y_px": 623.2,
+          "elevation_m": 1120.0526,
+          "lithology": "Граниты средне-крупнозернистые, преимущественно лейкократового облика"
+        },
+        {
+          "row": 6,
+          "y_px": 635.5,
+          "elevation_m": 1118.5391,
+          "lithology": "Алевриты"
+        },
+        {
+          "row": 7,
+          "y_px": 647.4,
+          "elevation_m": 1117.0748,
+          "lithology": "Граниты средне-крупнозернистые, преимущественно лейкократового облика"
+        },
+        {
+          "row": 8,
+          "y_px": 659.5,
+          "elevation_m": 1115.5859,
+          "lithology": "Алевролиты"
+        },
+        {
+          "row": 9,
+          "y_px": 672,
+          "elevation_m": 1114.0477,
+          "lithology": "Алевриты"
+        },
+        {
+          "row": 10,
+          "y_px": 690.4,
+          "elevation_m": 1111.7836,
+          "lithology": "Алевриты"
+        },
+        {
+          "row": 11,
+          "y_px": 907.5,
+          "elevation_m": 1085.0694,
+          "lithology": "Галечно-песчаные отложения, слабосвязанные"
+        },
+        {
+          "row": 12,
+          "y_px": 1048.3,
+          "elevation_m": 1067.744,
+          "lithology": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)"
+        }
+      ]
+    }
+  },
+  "unexpected_wells": []
+}

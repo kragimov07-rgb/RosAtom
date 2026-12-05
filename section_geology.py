@@ -92,10 +92,25 @@ def sample_features(image, well, start, end, profile_scale=None):
     return np.r_[above, below]
 
 
+def sample_readings(image, well, start, end, profile_scale=None, radius=0):
+    """Прочитать интервал на исходной строке и вокруг неё в пределах ширины штриха."""
+    readings = [sample_features(image, well, start, end, profile_scale)]
+    top, bottom = well["mouth_px"][1], well["bottom_px"][1]
+    for step in range(1, radius+1):
+        for offset in (-step, step):
+            upper = top if start == top else max(top, start+offset)
+            lower = min(bottom, end+offset)
+            if upper < lower:
+                readings.append(sample_features(image, well, upper, lower, profile_scale))
+            else:
+                readings.append(readings[0])
+    return np.stack(readings)
+
+
 @lru_cache(maxsize=1)
 def sample_model():
     with np.load(SAMPLE_CATALOG, allow_pickle=False) as data:
-        if int(data["version"]) != 2:
+        if int(data["version"]) not in (2, 3):
             raise ValueError("Неизвестный формат модели пород.")
         return {key: data[key] for key in data.files}
 
@@ -105,31 +120,47 @@ def sample_catalog():
     return model["names"], model["numbers"], model["vectors"]
 
 
-def predict_sample_features(vectors, number, model=None):
-    model = sample_model() if model is None else model
-    number = str(number)
-    # Для знакомого номера выбирается модель и база, в которых исключена вся его скважина.
-    fold = next((i for i,n in enumerate(model["folds"]) if n == number), 0)
-    train = model["numbers"] != number
-    mean, deviation, weights = model["means"][fold], model["deviations"][fold], model["weights"][fold]
-    samples = np.clip((model["vectors"][train]-mean)/deviation, -6, 6)
-    queries = np.clip((np.atleast_2d(vectors)-mean)/deviation, -6, 6)
-    labels = model["names"][train]
+def sample_neighbor_vote(readings, samples, labels, mean, deviation, weights):
+    samples = np.clip((samples-mean)/deviation, -6, 6)
+    queries = np.clip((np.asarray(readings)-mean)/deviation, -6, 6)
+    # Варианты одного интервала дают равный вклад в расстояние до каждого образца.
+    distance = np.zeros((len(queries), len(samples)))
+    for alternative in queries.transpose(1, 0, 2):
+        distance += np.square(alternative[:, None]-samples) @ weights
+    distance /= queries.shape[1]*weights.sum()
     classes = np.unique(labels)
-    distance = np.square(queries[:,None]-samples) @ weights / weights.sum()
     nearest = np.argsort(distance, axis=1, kind="stable")[:,:7]
     votes = 1/(np.take_along_axis(distance, nearest, axis=1)+.1)
     scores = (votes[:,:,None] * (labels[nearest,None] == classes)).sum(axis=1)
     return classes[scores.argmax(axis=1)]
 
 
+def sample_fold(number, model):
+    return next((i for i, n in enumerate(model["folds"]) if n == str(number)), 0)
+
+
+def predict_sample_features(vectors, number, model=None):
+    model = sample_model() if model is None else model
+    fold = sample_fold(number, model)
+    train = model["numbers"] != str(number)
+    queries = np.atleast_2d(vectors)
+    if queries.ndim == 2:
+        queries = queries[:, None, :]
+    radius = int(model["radius_px"][fold]) if "radius_px" in model else 0
+    return sample_neighbor_vote(queries[:, :1+2*radius], model["vectors"][train], model["names"][train],
+                                model["means"][fold], model["deviations"][fold], model["weights"][fold])
+
+
 def suggest_sample(image, well, profile_scale=None):
     start = well["mouth_px"][1]
     floors, vectors = [], []
+    model = sample_model()
+    fold = sample_fold(well["number"], model)
+    radius = int(model["radius_px"][fold]) if "radius_px" in model else 0
     for end in sorted(set(well.get("contact_candidates_px", []))):
         if not start < end <= well["bottom_px"][1]:
             continue
-        vectors.append(sample_features(image, well, start, end, profile_scale))
+        vectors.append(sample_readings(image, well, start, end, profile_scale, radius))
         floors.append(end)
         start = end
     if not vectors:
@@ -201,7 +232,8 @@ def suggestions(image, well, profile_scale=None, engine=None, bounds=None, legen
         draft = well | {"contact_candidates_px": without_horizon_candidates(well)}
         contacts = contacts_for_legend(image, draft, legend)
     elif legend == "sample_xlsx":
-        contacts = suggest_sample(image, well, profile_scale)
+        draft = well | {"contact_candidates_px": without_horizon_candidates(well)}
+        contacts = suggest_sample(image, draft, profile_scale)
     else:
         contacts = legend_contacts(image, well)
     left = max(0, min(x1, x2)-65)
@@ -211,7 +243,7 @@ def suggestions(image, well, profile_scale=None, engine=None, bounds=None, legen
     labels = interval_labels(image, engine, well, bounds) if engine is not None else []
     scale = vertical_scale(well,profile_scale) or 0
     if scale <= 0 or legend not in ("appendix10","appendix23"):
-        return contacts, reconcile_intervals(labels, intervals, None)
+        return contacts, reconcile_intervals(labels, intervals, None, use_printed_grade=legend == "appendix9")
     for category, mask in ((">=0.01", (r-g > 30) & (r-b > 30)), ("<0.01", (g-r > 25) & (g-b > 20))):
         offsets = np.rint(x1-left + (x2-x1)*np.arange(len(strip))/(bottom-top)).astype(int)
         dx = np.arange(strip.shape[1])[None, :] - offsets[:, None]

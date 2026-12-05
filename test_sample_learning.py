@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-from section_geology import predict_sample_features, sample_features
-from tools.sample_catalog import train_models
+from section_geology import predict_sample_features, sample_features, sample_neighbor_vote, sample_readings
+from tools.sample_catalog import fit_reading_radii, train_models
 
 
 class LithologyLearningTests(unittest.TestCase):
@@ -30,3 +30,33 @@ class LithologyLearningTests(unittest.TestCase):
         well = {"mouth_px":[0,1], "bottom_px":[2,29]}
         vector = sample_features(image,well,1,29,profile_scale=.12)
         self.assertTrue(np.isfinite(vector).all())
+        readings = sample_readings(image,well,28,29,profile_scale=.12,radius=2)
+        self.assertEqual(readings.shape,(5,len(vector)))
+        self.assertTrue(np.isfinite(readings).all())
+
+    def test_vote_combines_displaced_readings(self):
+        samples = np.repeat([[0.],[5.]], 7, axis=0)
+        names = np.repeat(["A","B"], 7)
+        metric = (np.zeros(1), np.ones(1), np.ones(1))
+        observed = np.array([[[0.],[5.],[5.],[5.],[5.]]])
+        self.assertEqual(sample_neighbor_vote(observed[:,:1],samples,names,*metric)[0],"A")
+        self.assertEqual(sample_neighbor_vote(observed,samples,names,*metric)[0],"B")
+
+    def test_radius_selection_excludes_held_well_observations_and_labels(self):
+        x = np.array([[0.,2.],[5.,7.],[1.,2.],[5.,6.],[1.,3.],[6.,6.],[0.,3.],[4.,6.]])
+        names = np.tile(["A","B"],4)
+        wells = np.repeat(["10","20","30","40"],2)
+        observed = np.repeat(x[:,None],5,axis=1)
+        observed[:,0] = x[::-1]
+        model = train_models(x,names,wells)
+        before = fit_reading_radii(model,observed,names,wells)
+        held = wells == "40"
+        changed_x, changed_names, changed_observed = x.copy(), names.copy(), observed.copy()
+        changed_x[held] += 500
+        changed_names[held] = "C"
+        changed_observed[held] = -500
+        changed = train_models(changed_x,changed_names,wells)
+        after = fit_reading_radii(changed,changed_observed,changed_names,wells)
+        fold = model["folds"].tolist().index("40")
+        self.assertEqual(before[fold],2)
+        self.assertEqual(before[fold],after[fold])

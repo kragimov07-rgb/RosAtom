@@ -11,9 +11,9 @@ from openpyxl import load_workbook
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from section_export import TEMPLATE, measure_well
-from section_geology import SAMPLE_CATALOG, sample_features, sample_model, predict_sample_features
+from section_geology import SAMPLE_CATALOG, sample_model, sample_readings, sample_neighbor_vote, predict_sample_features
 from section_source import read_sheet, source_path
-from section_score import compare_layers
+from section_score import compare_layers, ordered_floor_pairs
 
 
 def learn_metric(vectors, names, wells):
@@ -57,32 +57,69 @@ def train_models(vectors, names, numbers):
                 weights=weights, names=names, numbers=numbers, vectors=vectors)
 
 
+def fit_reading_radii(model, observed, labels, well_numbers):
+    """Выбрать чтение центра или полосы ±2 px на других размеченных скважинах."""
+    radii = []
+    for held_out in model["folds"]:
+        wins = np.zeros(2, dtype=int)
+        eligible = model["numbers"] != held_out
+        for validation_well in np.unique(well_numbers[well_numbers != held_out]):
+            training = eligible & (model["numbers"] != validation_well)
+            valid = well_numbers == validation_well
+            if not training.any():
+                continue
+            samples = model["vectors"][training]
+            names = model["names"][training]
+            metric = learn_metric(samples, names, model["numbers"][training])
+            for index, count in enumerate((1, 5)):
+                guess = sample_neighbor_vote(observed[valid, :count], samples, names, *metric)
+                wins[index] += (guess == labels[valid]).sum()
+        radii.append(2 if wins[1] > wins[0] else 0)
+    return np.array(radii, dtype=np.int16)
+
+
 def build(project_file):
     project = json.loads(project_file.read_text(encoding="utf-8-sig"))
     image = read_sheet(source_path(project_file, project))
     wells = {w["number"]: w for p in project["profiles"] for w in p["wells"]}
-    names, numbers, vectors = [], [], []
+    names, numbers, readings = [], [], []
+    detected_readings, detected_labels, detected_numbers = [], [], []
     book = load_workbook(TEMPLATE, read_only=True, data_only=True)
     try:
         for row in book.active.iter_rows(min_row=2,values_only=True):
             number, elevation = str(row[0]), row[1]
             well = wells[number]
             previous = well["mouth_px"][1]
+            floors, rocks = [], []
             for col in range(3,39,2):
                 floor, rock = row[col:col+2]
                 if floor is None or not rock:
                     continue
                 # Измеренная линейка этого JPG: 394 px соответствуют 50 м.
                 y = well["mouth_px"][1]+(elevation-floor)*(394/50)
-                descriptor = sample_features(image, well, previous, y)
+                readings.append(sample_readings(image, well, previous, y, radius=2))
                 previous = y
                 names.append(rock)
                 numbers.append(number)
-                vectors.append(descriptor)
+                floors.append(floor)
+                rocks.append(rock)
+            top = well["mouth_px"][1]
+            bottom = well["bottom_px"][1]
+            candidates = sorted({y for y in well.get("contact_candidates_px", []) if top < y <= bottom})
+            candidate_well = well | {"contacts": [{"y": y} for y in candidates]}
+            heights = [layer[0] for layer in measure_well(candidate_well, None)[-1]]
+            for i, j in ordered_floor_pairs(floors, heights, .25):
+                start = top if j == 0 else candidates[j-1]
+                detected_readings.append(sample_readings(image, well, start, candidates[j], radius=2))
+                detected_labels.append(rocks[i])
+                detected_numbers.append(number)
     finally:
         book.close()
-    names, numbers, vectors = np.array(names), np.array(numbers), np.stack(vectors)
-    model = train_models(vectors,names,numbers)
+    names, numbers, readings = np.array(names), np.array(numbers), np.stack(readings)
+    model = train_models(readings[:, 0], names, numbers)
+    radii = fit_reading_radii(model, np.asarray(detected_readings), np.asarray(detected_labels),
+                              np.asarray(detected_numbers))
+    model.update(version=np.int32(3), radius_px=radii, reference_readings=readings)
     np.savez_compressed(SAMPLE_CATALOG, **model)
     sample_model.cache_clear()
     print(f"Обучено по {len(names)} интервалам {len(set(numbers))} скважин. Модель сохранена в {SAMPLE_CATALOG.name}.")
@@ -94,7 +131,8 @@ def evaluate(project, tolerance):
     folds = {}
     for number in np.unique(numbers):
         held_out = numbers == number
-        labels = predict_sample_features(vectors[held_out], number, model)
+        held_readings = model.get("reference_readings", vectors)[held_out]
+        labels = predict_sample_features(held_readings, number, model)
         folds[str(number)] = {"intervals":int(held_out.sum()), "correct":int((labels==names[held_out]).sum())}
     correct = sum(row["correct"] for row in folds.values())
     found = {str(w["number"]):measure_well(w,p.get("vertical_m_per_px"))[-1] for p in project["profiles"] for w in p["wells"]}

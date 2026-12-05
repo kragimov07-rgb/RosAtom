@@ -201,10 +201,10 @@ def _find_horizons(image, engine, bounds, wells):
                 continue
             mx, my = well["mouth_px"]
             surface_y = _surface_row(gray, mx, my, geom[0])
-            if surface_y is None:
-                continue
             at_well = float((mx-x0)*slope + intercept + y0)
-            distance = at_well - surface_y
+            # Подтверждённая OCR горизонталь может пересекать наклонную поверхность.
+            # Без отдельного измерения поверхности её используем только как линию разметки.
+            distance = at_well - (surface_y if surface_y is not None else my)
             if not 0.15*geom[0] < distance < 1.3*geom[0]:
                 continue
             well.setdefault("height_references", []).append({
@@ -222,6 +222,8 @@ def _from_horizons(wells):
         candidates = []
         for anchor in well.get("height_references", []):
             x, surface = anchor["observed_mouth_px"][0], anchor["surface_y_px"]
+            if surface is None:
+                continue
             if well["mouth_px"] not in (anchor["observed_mouth_px"], [x, surface]):
                 continue
             dy = anchor["y_at_mouth_x_px"] - surface
@@ -236,7 +238,8 @@ def _from_horizons(wells):
                 if own is None or other["number"] == well["number"] or abs(other["mouth_px"][0]-x) < 0.1*dy:
                     continue
                 for evidence in other.get("height_references", []):
-                    if evidence["line_px"] != anchor["line_px"] or not _finite(other.get("elevation_m")):
+                    if (evidence["line_px"] != anchor["line_px"] or evidence["surface_y_px"] is None
+                            or not _finite(other.get("elevation_m"))):
                         continue
                     observed = evidence["observed_mouth_px"]
                     if other["mouth_px"] not in (observed, [observed[0], evidence["surface_y_px"]]):

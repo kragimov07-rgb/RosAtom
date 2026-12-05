@@ -1,0 +1,238 @@
+{
+  "page": 17,
+  "found_wells": [
+    "8267",
+    "8266",
+    "8269",
+    "8268"
+  ],
+  "reference_intervals": 12,
+  "matched_depth_pairs": 1,
+  "matched_depths_and_category": 0,
+  "matched_numeric_fields": {
+    "thickness_m": 1,
+    "grade_percent": 1,
+    "metal_thickness": 1
+  },
+  "by_category": {
+    "<0.01": {
+      "total": 10,
+      "correct": 0
+    },
+    ">=0.01": {
+      "total": 2,
+      "correct": 0
+    }
+  },
+  "extra_intervals": [],
+  "rows": [
+    {
+      "well": "8267",
+      "top_depth_m": 102.95,
+      "bottom_depth_m": 103.65,
+      "reference_grade_percent": 0.011,
+      "reference_category": ">=0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    },
+    {
+      "well": "8266",
+      "top_depth_m": 99.75,
+      "bottom_depth_m": 100.15,
+      "reference_grade_percent": 0.006,
+      "reference_category": "<0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    },
+    {
+      "well": "8266",
+      "top_depth_m": 101.25,
+      "bottom_depth_m": 101.55,
+      "reference_grade_percent": 0.005,
+      "reference_category": "<0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    },
+    {
+      "well": "8266",
+      "top_depth_m": 106.05,
+      "bottom_depth_m": 106.25,
+      "reference_grade_percent": 0.005,
+      "reference_category": "<0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    },
+    {
+      "well": "8266",
+      "top_depth_m": 123.65,
+      "bottom_depth_m": 135.75,
+      "reference_grade_percent": 0.005,
+      "reference_category": "<0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    },
+    {
+      "well": "8269",
+      "top_depth_m": 96.35,
+      "bottom_depth_m": 98.35,
+      "reference_grade_percent": 0.007,
+      "reference_category": "<0.01",
+      "depths_match": true,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": true,
+        "grade_percent": true,
+        "metal_thickness": true
+      },
+      "xlsx_row": 2,
+      "observed": {
+        "Строка XLSX": 4,
+        "Профиль": "Профиль 1",
+        "Скважина": "8269",
+        "Категория": null,
+        "Глубина кровли, м": 96.35,
+        "Глубина подошвы, м": 98.35,
+        "Источник": "Подпись под стволом",
+        "Исходная подпись": "96.35-98.35-2.00-0.007-0.0140",
+        "Мощность по подписи, м": 2,
+        "Содержание, %": 0.007,
+        "Метропроцент, м·%": 0.014,
+        "Категория по контуру": null,
+        "Кровля контура, м": null,
+        "Подошва контура, м": null,
+        "Что проверить": "Категория требует проверки контура"
+      }
+    },
+    {
+      "well": "8269",
+      "top_depth_m": 101.15,
+      "bottom_depth_m": 101.35,
+      "reference_grade_percent": 0.005,
+      "reference_category": "<0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    },
+    {
+      "well": "8269",
+      "top_depth_m": 122.55,
+      "bottom_depth_m": 125.75,
+      "reference_grade_percent": 0.005,
+      "reference_category": "<0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    },
+    {
+      "well": "8269",
+      "top_depth_m": 128.85,
+      "bottom_depth_m": 129.15,
+      "reference_grade_percent": 0.005,
+      "reference_category": "<0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    },
+    {
+      "well": "8269",
+      "top_depth_m": 130.65,
+      "bottom_depth_m": 130.85,
+      "reference_grade_percent": 0.005,
+      "reference_category": "<0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    },
+    {
+      "well": "8268",
+      "top_depth_m": 61.75,
+      "bottom_depth_m": 61.95,
+      "reference_grade_percent": 0.005,
+      "reference_category": "<0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    },
+    {
+      "well": "8268",
+      "top_depth_m": 105.15,
+      "bottom_depth_m": 106.55,
+      "reference_grade_percent": 0.023,
+      "reference_category": ">=0.01",
+      "depths_match": false,
+      "category_match": false,
+      "numeric_fields_match": {
+        "thickness_m": false,
+        "grade_percent": false,
+        "metal_thickness": false
+      },
+      "xlsx_row": null,
+      "observed": null
+    }
+  ]
+}

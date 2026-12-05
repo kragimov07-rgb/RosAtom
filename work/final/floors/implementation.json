@@ -1,0 +1,27 @@
+{
+  "sha256": "37a2d31a4f870216873cf1e15e7bec91bee149da0d88475e026458446fa96477",
+  "files": {
+    "axcore/__init__.py": "73edddd8b10297e12f8922c2221a2391c55502ec2e74efd59b88b3afac2b3ccb",
+    "axcore/imaging.py": "c310195f5200ff52427d5ba74c7814596768f7e491fcabe8a30a84cd65998601",
+    "axcore/pdf.py": "9015bb5d6d1762f99b343dddd2839a4f84a18b862893c5eebef36ebd40c8f6b7",
+    "axcore/qa.py": "6d34d768da5b7210742ed8072f38b4d3565651dc3f6d76678b40060cbe78b7f9",
+    "axcore/wells.py": "e74076bf10dd280f5431fd3f594b83f1722e0b400805d59d85b6c7324153f3c8",
+    "legend/appendix10.png": "89200b3f57b3e9e752badaf7c961d2efe86e0e4b35c37212f5f6f59ed6d9d581",
+    "legend/appendix10.txt": "a556343dafa2318d0a42b8edbde10e298de90079f3e5a43fa90f951cbc461bb8",
+    "legend/geology_model.npz": "514756d3de9c91c70f70480224ce5d8e6f991afae8e870a2e6b625254090d134",
+    "legend/legend_layouts.npz": "ffffdd1e6c8478e4eb718c452b14f4cf7870f1f1930a5864ffd1d5624788e6e2",
+    "legend/new_geology.npz": "c1b4ebae3b6731c4c57823a75066df16e4b29b45ea8489815b8e21e46000cbc5",
+    "legend/sample_xlsx.npz": "93973940aca41430b008785c64c1d0fc9b0144b178a069ea6103936a665bc645",
+    "section_app.py": "30c31fc77194b0e34e9fd1a23cb9ef985fb843f98fe37cac14ce5aec30987681",
+    "section_calibration.py": "f8d1ee9a78834ed79dcdd836b3680371258dfc336fcca590cbbe0e8d90307a53",
+    "section_cli.py": "aa9428a7c0788dd0e8e729c4803a6ed7a86e31c422b8a1394f0733e0e03f5b0c",
+    "section_cv.py": "4373ad567dd2e8f6bdc2182002596973f389a6cf33b0d1781d45f40dc9b89b31",
+    "section_export.py": "35d14971bbef1385a73d245258972c17394a7ebd5b4ccbc3aba0326888d0ca4c",
+    "section_geology.py": "59be37d853c4dff543c947f407774790d80fce549f570d8d1571a7dba174efa8",
+    "section_intervals.py": "27f9d2fc4e6a6ab8b0f6077e8289a3ca2eac2833761b60e3dc832c4776429cc4",
+    "section_legend_model.py": "c6f10eb91434f67eb9d031f5a003dbcdceeb198bf10cf9b64c1533f8673eeda5",
+    "section_model.py": "430fcf22aa805a84d5624f882243ec1be7739962ed76fa74c0e1ae1ae6b49d01",
+    "section_score.py": "77b53195849c234d7de5737d4e1f6c05de624c44762769f02bcbe68adb810841",
+    "section_source.py": "c100c5c7481a232cf96964e69bca0d24c576d2ff11aa5ba8f57b4e884f9f21c8"
+  }
+}
