@@ -7,6 +7,11 @@ _tools/crops/
 # Python
 __pycache__/
 *.pyc
+.venv/
+.deps/
+
+# Локальная распаковка переносной Windows-сборки
+deliverables/Nedra-Windows-x64/
 
 # Мусор ОС и офиса
 Thumbs.db

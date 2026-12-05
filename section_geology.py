@@ -1,0 +1,207 @@
+"""Подсказки по образцам приложения 10, стр. 9 первой части архива."""
+
+from functools import lru_cache
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from section_intervals import interval_labels, reconcile_intervals
+from section_legend_model import SOURCES, contacts_for_legend
+
+
+LEGEND = Path(__file__).with_name("legend") / "appendix10.txt"
+SAMPLE_CATALOG = LEGEND.with_name("sample_xlsx.npz")
+LEGENDS = {"appendix10": "Приложение 10", "sample_xlsx": "Образцы из Разрез_1.xlsx"}
+LEGENDS.update({key:"Приложение "+key.removeprefix("appendix")+" · обученная модель" for key in SOURCES})
+
+
+def texture(gray):
+    # Градиенты штрихов сохраняют ориентацию при изменении яркости бумаги.
+    smooth = cv2.GaussianBlur(gray, (3, 3), 0)
+    gx = cv2.Sobel(smooth, cv2.CV_32F, 1, 0)
+    gy = cv2.Sobel(smooth, cv2.CV_32F, 0, 1)
+    strength, angles = cv2.cartToPolar(gx, gy, angleInDegrees=True)
+    bins = (angles.astype(int) % 180) // 15
+    counts = np.bincount(bins.ravel(), weights=strength.ravel(), minlength=12)
+    return np.sqrt(counts / max(1, counts.sum()))
+
+
+@lru_cache(maxsize=1)
+def catalog():
+    names = LEGEND.read_text(encoding="utf-8").splitlines()
+    atlas = cv2.imdecode(np.frombuffer(LEGEND.with_suffix(".png").read_bytes(), np.uint8), 0)
+    return names, np.stack([texture(row) for row in np.vsplit(atlas, len(names))])
+
+
+def hatch_features(patch):
+    if not patch.size:
+        patch = np.full((2, 2, 3), 255, np.uint8)
+    gray = cv2.cvtColor(patch, cv2.COLOR_BGR2GRAY)
+    gray[np.ptp(patch, axis=2) > 28] = 255
+    ink = np.uint8(gray < 185)
+    _, _, stats, _ = cv2.connectedComponentsWithStats(ink)
+    widths = stats[1:, cv2.CC_STAT_WIDTH]
+    sizes = np.histogram(widths, (1, 4, 10, 22, np.inf))[0] * (1000 / gray.size)
+    return np.r_[texture(gray), ink.mean(), ink.any(axis=0).mean(), ink.any(axis=1).mean(),
+                 (patch < 247).mean(axis=(0, 1)), sizes]
+
+
+def curve_features(color, offsets, image_width):
+    mask = color > 20
+    # Широкая заливка или контур рудного тела не дают отсчёта тонкой кривой.
+    samples = [np.median(offsets[row]) for row in mask if 0 < row.sum() < 32]
+    if not samples:
+        return np.zeros(8)
+    values = np.asarray(samples) * (5000 / image_width)
+    q = np.quantile(values, (.1, .25, .5, .75, .9))
+    roughness = np.abs(np.diff(values)).mean() if len(values) > 1 else 0
+    return np.r_[len(values)/len(mask), np.log1p(q), np.log1p(q[-1]-q[0]), np.log1p(roughness)]
+
+
+def interval_features(image, well, start, end, m_per_px):
+    x1, top = well["mouth_px"]
+    x2, bottom = well["bottom_px"]
+    height, width = image.shape[:2]
+    middle = (start+end)/2
+    radius = max(1, (end-start)*.40)
+    a = min(height-1, max(0, round(middle-radius)))
+    b = min(height, max(a+1, round(middle+radius)+1))
+    center = round(x1 + (x2-x1)*(middle-top)/(bottom-top))
+    patch = image[a:b, max(0,center-120):max(0,center-3)]
+    rows = np.arange(a,b)
+    axis = np.rint(x1+(x2-x1)*(rows-top)/(bottom-top)).astype(int)
+    offsets = np.arange(1,min(260,max(65,round(width*.05))))
+    band = image[rows[:,None], np.clip(axis[:,None]+offsets, 0, width-1)].astype(np.int16)
+    blue, green, red = cv2.split(band)
+    return np.r_[hatch_features(patch), curve_features(red-np.maximum(blue,green), offsets, width),
+                 curve_features(green-np.maximum(blue,red), offsets, width),
+                 np.log1p((end-start)*m_per_px), (middle-top)/(bottom-top), start==top]
+
+
+def sample_features(image, well, start, end, profile_scale=None):
+    top, bottom = well["mouth_px"][1], well["bottom_px"][1]
+    if not top <= start < end <= bottom:
+        raise ValueError("Границы слоя выходят за пределы ствола.")
+    # Если у скважины нет глубины, масштаб рисунка приближён по ширине исходного образца.
+    m_per_px = (profile_scale or (well.get("depth_m") or 0)/(bottom-top)
+                or well.get("scale_calibration", {}).get("m_per_px") or 50/394*4859/image.shape[1])
+    reach = 2.5/m_per_px
+    above = interval_features(image, well, max(start,end-reach), end, m_per_px)
+    below = interval_features(image, well, end, min(bottom,end+reach), m_per_px)
+    return np.r_[above, below]
+
+
+@lru_cache(maxsize=1)
+def sample_model():
+    with np.load(SAMPLE_CATALOG, allow_pickle=False) as data:
+        if int(data["version"]) != 2:
+            raise ValueError("Неизвестный формат модели пород.")
+        return {key: data[key] for key in data.files}
+
+
+def sample_catalog():
+    model = sample_model()
+    return model["names"], model["numbers"], model["vectors"]
+
+
+def predict_sample_features(vectors, number, model=None):
+    model = sample_model() if model is None else model
+    number = str(number)
+    # Для знакомого номера выбирается модель и база, в которых исключена вся его скважина.
+    fold = next((i for i,n in enumerate(model["folds"]) if n == number), 0)
+    train = model["numbers"] != number
+    mean, deviation, weights = model["means"][fold], model["deviations"][fold], model["weights"][fold]
+    samples = np.clip((model["vectors"][train]-mean)/deviation, -6, 6)
+    queries = np.clip((np.atleast_2d(vectors)-mean)/deviation, -6, 6)
+    labels = model["names"][train]
+    classes = np.unique(labels)
+    distance = np.square(queries[:,None]-samples) @ weights / weights.sum()
+    nearest = np.argsort(distance, axis=1, kind="stable")[:,:7]
+    votes = 1/(np.take_along_axis(distance, nearest, axis=1)+.1)
+    scores = (votes[:,:,None] * (labels[nearest,None] == classes)).sum(axis=1)
+    return classes[scores.argmax(axis=1)]
+
+
+def suggest_sample(image, well, profile_scale=None):
+    start = well["mouth_px"][1]
+    floors, vectors = [], []
+    for end in sorted(set(well.get("contact_candidates_px", []))):
+        if not start < end <= well["bottom_px"][1]:
+            continue
+        vectors.append(sample_features(image, well, start, end, profile_scale))
+        floors.append(end)
+        start = end
+    if not vectors:
+        return []
+    names = predict_sample_features(vectors, well["number"])
+    return [{"y": end, "lithology": str(name), "source": "Обученная модель по интервалам Разрез_1.xlsx"}
+            for end, name in zip(floors, names)]
+
+
+def legend_contacts(image, well):
+    names, vectors = catalog()
+    x1, top = well["mouth_px"]
+    x2, bottom = well["bottom_px"]
+    height, width = image.shape[:2]
+    contacts = []
+    prev = top
+    for y in sorted(set(well.get("contact_candidates_px", []))):
+        if not top < y <= bottom:
+            continue
+        middle = (prev + y) / 2
+        x = round(x1 + (x2-x1) * (middle-top) / (bottom-top))
+        prev_edge, prev = prev, y
+        patch = image[max(0, round(prev_edge)+2):min(height, round(y)-1), max(0, x-110):max(0, x-5)]
+        if patch.shape[0] < 6 or patch.shape[1] < 12:
+            continue
+        gray = cv2.cvtColor(patch, cv2.COLOR_BGR2GRAY)
+        gray[np.ptp(patch, axis=2) > 40] = 255
+        if (gray < 200).sum() < 8:
+            continue
+        scores = vectors @ texture(gray)
+        contacts.append({"y": y, "lithology": names[int(np.argmax(scores))],
+                         "source": "Подсказка по штриховке, приложение 10"})
+
+    return contacts
+
+
+def suggestions(image, well, profile_scale=None, engine=None, bounds=None, legend="appendix10"):
+    if legend not in LEGENDS:
+        raise ValueError("Выберите каталог образцов пород.")
+    x1, top = well["mouth_px"]
+    x2, bottom = well["bottom_px"]
+    width = image.shape[1]
+    if legend in SOURCES:
+        contacts = contacts_for_legend(image, well, legend)
+    elif legend == "sample_xlsx":
+        contacts = suggest_sample(image, well, profile_scale)
+    else:
+        contacts = legend_contacts(image, well)
+    left = max(0, min(x1, x2)-65)
+    strip = image[top:bottom+1, left:min(width, max(x1,x2)+66)]
+    b, g, r = cv2.split(strip.astype(np.int16))
+    intervals = []
+    labels = interval_labels(image, engine, well, bounds) if engine is not None else []
+    scale = profile_scale or (well.get("depth_m") or 0) / (bottom-top) or well.get("scale_calibration", {}).get("m_per_px", 0)
+    if scale <= 0 or legend not in ("appendix10","appendix23"):
+        return contacts, reconcile_intervals(labels, intervals, None)
+    for category, mask in ((">=0.01", (r-g > 30) & (r-b > 30)), ("<0.01", (g-r > 25) & (g-b > 20))):
+        offsets = np.rint(x1-left + (x2-x1)*np.arange(len(strip))/(bottom-top)).astype(int)
+        dx = np.arange(strip.shape[1])[None, :] - offsets[:, None]
+        # Контур тела пересекает ствол с обеих сторон. Односторонние кривые каротажа исключаем.
+        around = (mask & (dx < -2)).sum(1) >= 5
+        around &= (mask & (dx > 2)).sum(1) >= 5
+        for component in np.split(np.flatnonzero(around), np.flatnonzero(np.diff(np.flatnonzero(around)) > 2)+1):
+            if len(component) < 3:
+                continue
+            intervals.append({"category": category, "top_depth_m": round(float(component[0])*scale, 3),
+                              "bottom_depth_m": round(float(component[-1])*scale, 3),
+                              "source": "Цветной контур, приложение "+legend.removeprefix("appendix")})
+    return contacts, reconcile_intervals(labels, intervals, scale)
+
+
+def interpret_profile(image, wells, engine, bounds, key, vertical_scale=None):
+    for well in wells:
+        contacts, ore = suggestions(image,well,vertical_scale,engine,bounds,key)
+        well.update(contacts=contacts,ore_intervals=ore,interpretation=f"Автоматическая интерпретация · {LEGENDS[key]}")

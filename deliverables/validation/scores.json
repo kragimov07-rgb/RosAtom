@@ -1,0 +1,86 @@
+[
+  {
+    "sheet": "sample",
+    "split": "development",
+    "reference_wells": 6,
+    "missed_wells": 0,
+    "extra_wells": 0,
+    "fields": 24,
+    "exact": 24,
+    "symbols": 118,
+    "edits": 0,
+    "accuracy": 1.0
+  },
+  {
+    "sheet": "part1_p01",
+    "split": "development",
+    "reference_wells": 10,
+    "missed_wells": 0,
+    "extra_wells": 0,
+    "fields": 40,
+    "exact": 40,
+    "symbols": 180,
+    "edits": 0,
+    "accuracy": 1.0
+  },
+  {
+    "sheet": "part2_p03",
+    "split": "development",
+    "reference_wells": 4,
+    "missed_wells": 0,
+    "extra_wells": 0,
+    "fields": 16,
+    "exact": 15,
+    "symbols": 83,
+    "edits": 3,
+    "accuracy": 0.963855421686747
+  },
+  {
+    "sheet": "part2_p07",
+    "split": "historical_check",
+    "reference_wells": 3,
+    "missed_wells": 0,
+    "extra_wells": 0,
+    "fields": 12,
+    "exact": 12,
+    "symbols": 63,
+    "edits": 0,
+    "accuracy": 1.0
+  },
+  {
+    "sheet": "part3_p30",
+    "split": "historical_check",
+    "reference_wells": 4,
+    "missed_wells": 2,
+    "extra_wells": 0,
+    "fields": 16,
+    "exact": 8,
+    "symbols": 80,
+    "edits": 40,
+    "accuracy": 0.5
+  },
+  {
+    "sheet": "part3_p07",
+    "split": "development",
+    "reference_wells": 7,
+    "missed_wells": 0,
+    "extra_wells": 0,
+    "fields": 28,
+    "exact": 27,
+    "symbols": 134,
+    "edits": 5,
+    "accuracy": 0.9626865671641791
+  },
+  {
+    "sheet": "part3_p27",
+    "split": "held_out_sheet",
+    "reference_wells": 6,
+    "missed_wells": 1,
+    "extra_wells": 0,
+    "fields": 24,
+    "exact": 19,
+    "symbols": 119,
+    "edits": 20,
+    "accuracy": 0.8319327731092436
+  }
+]

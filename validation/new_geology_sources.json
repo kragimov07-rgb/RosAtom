@@ -1,0 +1,81 @@
+{
+  "17363": {
+    "filenames": [
+      "17363.pdf"
+    ],
+    "sha256": "6fc983405db4d91af9d813815a6dde1f739c5aa709792b342103315f05eeabc7",
+    "pages": 19,
+    "legend_page": 2,
+    "appendix": 17,
+    "raster_size": [
+      8064,
+      4876
+    ]
+  },
+  "17435": {
+    "filenames": [
+      "17435.pdf"
+    ],
+    "sha256": "eeac3053156aea381e373ed689161fa8965508741c6663b2c8308ac5bced4bc4",
+    "pages": 23,
+    "legend_page": 1,
+    "appendix": 22,
+    "raster_size": [
+      5595,
+      3207
+    ]
+  },
+  "17905": {
+    "filenames": [
+      "17905.pdf"
+    ],
+    "sha256": "69b937c8d27e66442750c6f4c99d39fd2c2488ae07f8695a8318f19d25118831",
+    "pages": 17,
+    "legend_page": 2,
+    "appendix": 30,
+    "raster_size": [
+      8056,
+      4687
+    ]
+  },
+  "18108": {
+    "filenames": [
+      "18108.pdf"
+    ],
+    "sha256": "bfd9ce0fffd517f2b6a5d3c3fa289546668633b9dce5d61305321f215417cc50",
+    "pages": 35,
+    "legend_page": 1,
+    "appendix": 13,
+    "raster_size": [
+      4457,
+      3412
+    ]
+  },
+  "18118": {
+    "filenames": [
+      "18118.pdf"
+    ],
+    "sha256": "b10cd5309a792416fb2514988096b01c013d00df5b66981d20f84165cc3a9e32",
+    "pages": 32,
+    "legend_page": 1,
+    "appendix": 9,
+    "raster_size": [
+      4417,
+      2574
+    ]
+  },
+  "folder3": {
+    "filenames": [
+      "Папка 3.pdf",
+      "Папка 3 хак.pdf"
+    ],
+    "sha256": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509",
+    "pages": 41,
+    "legend_page": 1,
+    "appendix": 23,
+    "raster_size": [
+      5370,
+      3251
+    ]
+  }
+}

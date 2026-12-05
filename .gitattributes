@@ -1,0 +1,5 @@
+/[0-9][0-9][0-9][0-9][0-9].pdf filter=lfs diff=lfs merge=lfs -text
+"/полная 1 папка .pdf" filter=lfs diff=lfs merge=lfs -text
+"/папка 2.pdf" filter=lfs diff=lfs merge=lfs -text
+"/Папка 3.pdf" filter=lfs diff=lfs merge=lfs -text
+/deliverables/Nedra-Windows-x64.zip filter=lfs diff=lfs merge=lfs -text
