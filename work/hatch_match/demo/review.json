@@ -1,0 +1,1765 @@
+{
+  "image": "..\\..\\..\\Разрез_1.jpg",
+  "image_size_px": [
+    4859,
+    2167
+  ],
+  "profiles": [
+    {
+      "name": "Профиль 1",
+      "bounds_px": null,
+      "vertical_m_per_px": null,
+      "wells": [
+        {
+          "number": "7320",
+          "elevation_m": 1145.5,
+          "depth_m": 89.5,
+          "water_depth_m": 14.0,
+          "water_label_y": 607.0,
+          "ocr_text": {
+            "number": "7320",
+            "elevation_m": "1145.50",
+            "depth_m": "89.5",
+            "water_depth_m": "14.0"
+          },
+          "mouth_px": [
+            633,
+            529
+          ],
+          "bottom_px": [
+            634,
+            1234
+          ],
+          "contacts": [
+            {
+              "y": 717.4,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  443,
+                  533,
+                  629,
+                  713
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.79051,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.76537,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 79%, отрыв 3% · требуется сверка"
+            },
+            {
+              "y": 772.0,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  443,
+                  721,
+                  629,
+                  768
+                ],
+                "candidate": "Пески глинистые",
+                "score": 0.83939,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.82501,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 84%, отрыв 1% · требуется сверка"
+            },
+            {
+              "y": 843.9,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  443,
+                  776,
+                  629,
+                  840
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.88659,
+                "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "alternative_score": 0.8241,
+                "accepted": true
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 89%, отрыв 6%"
+            },
+            {
+              "y": 932.4,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  444,
+                  848,
+                  630,
+                  928
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.82702,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.7824,
+                "accepted": true
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 83%, отрыв 4%"
+            },
+            {
+              "y": 978.8,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  444,
+                  936,
+                  630,
+                  975
+                ],
+                "candidate": "Глины",
+                "score": 0.837,
+                "alternative": "Глинисто-дресвянистые отложения",
+                "alternative_score": 0.75564,
+                "accepted": true
+              },
+              "lithology": "Глины",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 84%, отрыв 8%"
+            },
+            {
+              "y": 1014.0,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  444,
+                  983,
+                  630,
+                  1010
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.91736,
+                "alternative": "Алевролиты",
+                "alternative_score": 0.84284,
+                "accepted": true
+              },
+              "lithology": "Аргиллиты",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 92%, отрыв 7%"
+            },
+            {
+              "y": 1033.2,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  444,
+                  1018,
+                  630,
+                  1029
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · требуется сверка"
+            },
+            {
+              "y": 1053.6,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  444,
+                  1037,
+                  630,
+                  1050
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · требуется сверка"
+            },
+            {
+              "y": 1074.5,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  444,
+                  1058,
+                  630,
+                  1070
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · требуется сверка"
+            },
+            {
+              "y": 1132.9,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  444,
+                  1078,
+                  630,
+                  1129
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.83547,
+                "alternative": "Песчаники отсортированные литифицированные",
+                "alternative_score": 0.78363,
+                "accepted": true
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 84%, отрыв 5%"
+            },
+            {
+              "y": 1198.5,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  444,
+                  1137,
+                  630,
+                  1194
+                ],
+                "candidate": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "score": 0.67721,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.64435,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 68%, отрыв 3% · требуется сверка"
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            717.4,
+            772.0,
+            843.9,
+            886.5,
+            932.4,
+            978.8,
+            1014.0,
+            1033.2,
+            1053.6,
+            1074.5,
+            1132.9,
+            1198.5
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7320",
+              "normalized": "7320",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1145.50",
+              "normalized": "1145.50",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "89.5",
+              "normalized": "89.5",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "14.0",
+              "normalized": "14.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                633,
+                529
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Образцы из Разрез_1.xlsx"
+        },
+        {
+          "number": "7351",
+          "elevation_m": 1149.5,
+          "depth_m": 104.4,
+          "water_depth_m": 11.0,
+          "water_label_y": 552.0,
+          "ocr_text": {
+            "number": "7351",
+            "elevation_m": "1149.50",
+            "depth_m": "104.4",
+            "water_depth_m": "11.0"
+          },
+          "mouth_px": [
+            1030,
+            497
+          ],
+          "bottom_px": [
+            1005,
+            1319
+          ],
+          "contacts": [
+            {
+              "y": 723.5,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  837,
+                  501,
+                  1023,
+                  720
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.82084,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.78151,
+                "accepted": true
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 82%, отрыв 4%"
+            },
+            {
+              "y": 853.4,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  831,
+                  728,
+                  1017,
+                  849
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.88621,
+                "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "alternative_score": 0.81948,
+                "accepted": true
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 89%, отрыв 7%"
+            },
+            {
+              "y": 961.6,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  828,
+                  857,
+                  1014,
+                  958
+                ],
+                "candidate": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "score": 0.79118,
+                "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "alternative_score": 0.77148,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 79%, отрыв 2% · требуется сверка"
+            },
+            {
+              "y": 972.3,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  826,
+                  964,
+                  1012,
+                  970
+                ],
+                "candidate": "Конгломераты крупногалечные, валунно-галечные",
+                "score": 0.81222,
+                "alternative": "Галечник",
+                "alternative_score": 0.80902,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 81%, отрыв 0% · требуется сверка"
+            },
+            {
+              "y": 993.4,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  825,
+                  976,
+                  1011,
+                  989
+                ],
+                "candidate": "Алевролиты",
+                "score": 0.98259,
+                "alternative": "Алевриты",
+                "alternative_score": 0.93553,
+                "accepted": true
+              },
+              "lithology": "Алевролиты",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 98%, отрыв 5%"
+            },
+            {
+              "y": 1013.5,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  825,
+                  997,
+                  1011,
+                  1010
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · требуется сверка"
+            },
+            {
+              "y": 1033.3,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  824,
+                  1017,
+                  1010,
+                  1029
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · требуется сверка"
+            },
+            {
+              "y": 1073.2,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  823,
+                  1037,
+                  1009,
+                  1069
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.87713,
+                "alternative": "Супеси",
+                "alternative_score": 0.81002,
+                "accepted": true
+              },
+              "lithology": "Аргиллиты",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 88%, отрыв 7%"
+            },
+            {
+              "y": 1142.4,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  821,
+                  1077,
+                  1007,
+                  1138
+                ],
+                "candidate": "Пески глинистые",
+                "score": 0.84975,
+                "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+                "alternative_score": 0.81539,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 85%, отрыв 3% · требуется сверка"
+            },
+            {
+              "y": 1245.2,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  819,
+                  1146,
+                  1005,
+                  1241
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.84416,
+                "alternative": "Пески глинистые",
+                "alternative_score": 0.81492,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 84%, отрыв 3% · требуется сверка"
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            723.5,
+            853.4,
+            887.1,
+            961.6,
+            972.3,
+            993.4,
+            1013.5,
+            1033.3,
+            1073.2,
+            1142.4,
+            1245.2
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7351",
+              "normalized": "7351",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1149.50",
+              "normalized": "1149.50",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "104.4",
+              "normalized": "104.4",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "11.0",
+              "normalized": "11.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                1030,
+                497
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Образцы из Разрез_1.xlsx"
+        },
+        {
+          "number": "7321",
+          "elevation_m": 1154.6,
+          "depth_m": 101.1,
+          "water_depth_m": 11.0,
+          "water_label_y": 507.5,
+          "ocr_text": {
+            "number": "7321",
+            "elevation_m": "1154.60",
+            "depth_m": "101.1",
+            "water_depth_m": "11.0"
+          },
+          "mouth_px": [
+            1508,
+            458
+          ],
+          "bottom_px": [
+            1515,
+            1253
+          ],
+          "contacts": [
+            {
+              "y": 738.5,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1319,
+                  462,
+                  1505,
+                  734
+                ],
+                "candidate": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "score": 0.82577,
+                "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "alternative_score": 0.81778,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 83%, отрыв 1% · требуется сверка"
+            },
+            {
+              "y": 765.7,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1321,
+                  742,
+                  1507,
+                  762
+                ],
+                "candidate": "Супеси",
+                "score": 0.83854,
+                "alternative": "Глинисто-дресвянистые отложения",
+                "alternative_score": 0.81866,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 84%, отрыв 2% · требуется сверка"
+            },
+            {
+              "y": 779.3,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1321,
+                  768,
+                  1507,
+                  777
+                ],
+                "candidate": "Песчаники отсортированные литифицированные",
+                "score": 0.85919,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.85916,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 86%, отрыв 0% · требуется сверка"
+            },
+            {
+              "y": 810.4,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1321,
+                  783,
+                  1507,
+                  806
+                ],
+                "candidate": "Глинисто-дресвянистые отложения",
+                "score": 0.73976,
+                "alternative": "Супеси",
+                "alternative_score": 0.72144,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 74%, отрыв 2% · требуется сверка"
+            },
+            {
+              "y": 829.3,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1321,
+                  814,
+                  1507,
+                  826
+                ],
+                "candidate": "Пески глинистые",
+                "score": 0.91112,
+                "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+                "alternative_score": 0.89726,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 91%, отрыв 1% · требуется сверка"
+            },
+            {
+              "y": 840.3,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1321,
+                  832,
+                  1507,
+                  838
+                ],
+                "candidate": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+                "score": 0.92948,
+                "alternative": "Супеси",
+                "alternative_score": 0.91235,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 93%, отрыв 2% · требуется сверка"
+            },
+            {
+              "y": 947.2,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1322,
+                  844,
+                  1508,
+                  943
+                ],
+                "candidate": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "score": 0.85838,
+                "alternative": "Базальты тонко- и мелкопористые",
+                "alternative_score": 0.74379,
+                "accepted": true
+              },
+              "lithology": "Базальты крупнопористые, пузыристые, шлаковидные",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 86%, отрыв 11%"
+            },
+            {
+              "y": 978.2,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1322,
+                  951,
+                  1508,
+                  974
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.81898,
+                "alternative": "Песчаники отсортированные литифицированные",
+                "alternative_score": 0.81259,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 82%, отрыв 1% · требуется сверка"
+            },
+            {
+              "y": 1013.6,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1323,
+                  982,
+                  1509,
+                  1010
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.89265,
+                "alternative": "Супеси",
+                "alternative_score": 0.8265,
+                "accepted": true
+              },
+              "lithology": "Аргиллиты",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 89%, отрыв 7%"
+            },
+            {
+              "y": 1034.0,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1323,
+                  1018,
+                  1509,
+                  1030
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · требуется сверка"
+            },
+            {
+              "y": 1052.9,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1323,
+                  1038,
+                  1509,
+                  1049
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.93449,
+                "alternative": "Песчаники отсортированные литифицированные",
+                "alternative_score": 0.92992,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 93%, отрыв 0% · требуется сверка"
+            },
+            {
+              "y": 1073.6,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1323,
+                  1057,
+                  1509,
+                  1070
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · требуется сверка"
+            },
+            {
+              "y": 1145.1,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1324,
+                  1078,
+                  1510,
+                  1141
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.8505,
+                "alternative": "Пески глинистые",
+                "alternative_score": 0.84159,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 85%, отрыв 1% · требуется сверка"
+            },
+            {
+              "y": 1188.4,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1324,
+                  1149,
+                  1510,
+                  1184
+                ],
+                "candidate": "Песчаники отсортированные литифицированные",
+                "score": 0.9252,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.92485,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 93%, отрыв 0% · требуется сверка"
+            },
+            {
+              "y": 1218.7,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1325,
+                  1192,
+                  1511,
+                  1215
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.94863,
+                "alternative": "Супеси",
+                "alternative_score": 0.87253,
+                "accepted": true
+              },
+              "lithology": "Аргиллиты",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 95%, отрыв 8%"
+            },
+            {
+              "y": 1230.7,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1325,
+                  1221,
+                  1511,
+                  1228
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.94699,
+                "alternative": "Супеси",
+                "alternative_score": 0.93445,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 95%, отрыв 1% · требуется сверка"
+            }
+          ],
+          "ore_intervals": [
+            {
+              "top_depth_m": 89.25,
+              "bottom_depth_m": 90.45,
+              "thickness_m": 1.2,
+              "grade_percent": 0.015,
+              "metal_thickness": 0.0183,
+              "label_text": "89.25-90.45-1.20-0.015-0.0183",
+              "label_px": [
+                1218,
+                1441,
+                421,
+                22
+              ],
+              "category": ">=0.01",
+              "source": "Подпись под стволом и цветной контур",
+              "contour_category": ">=0.01",
+              "contour_top_m": 89.146,
+              "contour_bottom_m": 90.672
+            }
+          ],
+          "contact_candidates_px": [
+            738.5,
+            765.7,
+            779.3,
+            810.4,
+            829.3,
+            840.3,
+            886.5,
+            947.2,
+            978.2,
+            1013.6,
+            1034.0,
+            1052.9,
+            1073.6,
+            1145.1,
+            1188.4,
+            1218.7,
+            1230.7
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7321",
+              "normalized": "7321",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1154.60",
+              "normalized": "1154.60",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "101.1",
+              "normalized": "101.1",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "11.0",
+              "normalized": "11.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                1508,
+                458
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Образцы из Разрез_1.xlsx"
+        },
+        {
+          "number": "7350",
+          "elevation_m": 1158.7,
+          "depth_m": 103.7,
+          "water_depth_m": 18.0,
+          "water_label_y": 532.0,
+          "ocr_text": {
+            "number": "7350",
+            "elevation_m": "1158.70",
+            "depth_m": "103.7",
+            "water_depth_m": "18.0"
+          },
+          "mouth_px": [
+            1805,
+            426
+          ],
+          "bottom_px": [
+            1805,
+            1242
+          ],
+          "contacts": [
+            {
+              "y": 742.9,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1615,
+                  430,
+                  1801,
+                  739
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.76321,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.74984,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 76%, отрыв 1% · требуется сверка"
+            },
+            {
+              "y": 843.6,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1615,
+                  747,
+                  1801,
+                  840
+                ],
+                "candidate": "Глины",
+                "score": 0.88453,
+                "alternative": "Алевриты",
+                "alternative_score": 0.76746,
+                "accepted": true
+              },
+              "lithology": "Глины",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 88%, отрыв 12%"
+            },
+            {
+              "y": 977.1,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1615,
+                  848,
+                  1801,
+                  973
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.77665,
+                "alternative": "Супеси",
+                "alternative_score": 0.74501,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 78%, отрыв 3% · требуется сверка"
+            },
+            {
+              "y": 993.1,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1615,
+                  980,
+                  1801,
+                  990
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · требуется сверка"
+            },
+            {
+              "y": 1013.2,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1615,
+                  997,
+                  1801,
+                  1009
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.89462,
+                "alternative": "Песчаники отсортированные литифицированные",
+                "alternative_score": 0.88943,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 89%, отрыв 1% · требуется сверка"
+            },
+            {
+              "y": 1033.0,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1615,
+                  1017,
+                  1801,
+                  1029
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · требуется сверка"
+            },
+            {
+              "y": 1066.3,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1615,
+                  1037,
+                  1801,
+                  1062
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.89866,
+                "alternative": "Супеси",
+                "alternative_score": 0.82901,
+                "accepted": true
+              },
+              "lithology": "Аргиллиты",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 90%, отрыв 7%"
+            },
+            {
+              "y": 1095.3,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1615,
+                  1070,
+                  1801,
+                  1091
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.85809,
+                "alternative": "Супеси",
+                "alternative_score": 0.82856,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 86%, отрыв 3% · требуется сверка"
+            },
+            {
+              "y": 1135.1,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  1615,
+                  1099,
+                  1801,
+                  1131
+                ],
+                "candidate": "Пески глинистые",
+                "score": 0.88314,
+                "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+                "alternative_score": 0.81691,
+                "accepted": true
+              },
+              "lithology": "Пески глинистые",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 88%, отрыв 7%"
+            }
+          ],
+          "ore_intervals": [
+            {
+              "top_depth_m": 65.65,
+              "bottom_depth_m": 66.25,
+              "thickness_m": 0.6,
+              "grade_percent": 0.008,
+              "metal_thickness": 0.0045,
+              "label_text": "65.65-66.25-0.60-0.008-0.0045",
+              "label_px": [
+                1699,
+                1441,
+                421,
+                22
+              ],
+              "category": null,
+              "source": "Подпись под стволом и цветной контур",
+              "contour_category": ">=0.01",
+              "contour_top_m": 65.575,
+              "contour_bottom_m": 66.592,
+              "review_issue": "Цвет контура и содержание в подписи требуют сверки"
+            }
+          ],
+          "contact_candidates_px": [
+            742.9,
+            843.6,
+            886.5,
+            977.1,
+            993.1,
+            1013.2,
+            1033.0,
+            1066.3,
+            1095.3,
+            1135.1
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7350",
+              "normalized": "7350",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1158.70",
+              "normalized": "1158.70",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "103.7",
+              "normalized": "103.7",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "18.0",
+              "normalized": "18.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                1805,
+                426
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Образцы из Разрез_1.xlsx"
+        },
+        {
+          "number": "7322",
+          "elevation_m": 1161.9,
+          "depth_m": 100.1,
+          "water_depth_m": 11.0,
+          "water_label_y": 455.5,
+          "ocr_text": {
+            "number": "7322",
+            "elevation_m": "1161.90",
+            "depth_m": "100.1",
+            "water_depth_m": "11.0"
+          },
+          "mouth_px": [
+            2290,
+            400
+          ],
+          "bottom_px": [
+            2302,
+            1188
+          ],
+          "contacts": [
+            {
+              "y": 727.4,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2102,
+                  404,
+                  2288,
+                  723
+                ],
+                "candidate": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "score": 0.67249,
+                "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "alternative_score": 0.61919,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 67%, отрыв 5% · требуется сверка"
+            },
+            {
+              "y": 818.7,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2106,
+                  731,
+                  2292,
+                  815
+                ],
+                "candidate": "Глины",
+                "score": 0.89675,
+                "alternative": "Алевриты",
+                "alternative_score": 0.76041,
+                "accepted": true
+              },
+              "lithology": "Глины",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 90%, отрыв 14%"
+            },
+            {
+              "y": 910.9,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2107,
+                  823,
+                  2293,
+                  907
+                ],
+                "candidate": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "score": 0.75645,
+                "alternative": "Базальты тонко- и мелкопористые",
+                "alternative_score": 0.60316,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 76%, отрыв 15% · требуется сверка"
+            },
+            {
+              "y": 975.0,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2108,
+                  915,
+                  2294,
+                  971
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.8678,
+                "alternative": "Песчаники отсортированные литифицированные",
+                "alternative_score": 0.79654,
+                "accepted": true
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 87%, отрыв 7%"
+            },
+            {
+              "y": 1029.2,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2109,
+                  979,
+                  2295,
+                  1025
+                ],
+                "candidate": "Пески глинистые",
+                "score": 0.81678,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.79242,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 82%, отрыв 2% · требуется сверка"
+            },
+            {
+              "y": 1171.3,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2111,
+                  1033,
+                  2297,
+                  1167
+                ],
+                "candidate": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+                "score": 0.75927,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.74495,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 76%, отрыв 1% · требуется сверка"
+            }
+          ],
+          "ore_intervals": [
+            {
+              "category": ">=0.01",
+              "top_depth_m": 68.088,
+              "bottom_depth_m": 68.596,
+              "source": "Цветной контур, приложение sample_xlsx"
+            },
+            {
+              "top_depth_m": 68.15,
+              "bottom_depth_m": 71.95,
+              "thickness_m": 3.8,
+              "grade_percent": 0.01,
+              "metal_thickness": 0.0361,
+              "label_text": "68.15-71.95-3.8-0.01-0.0361",
+              "label_px": [
+                2107,
+                1310,
+                383,
+                22
+              ],
+              "category": ">=0.01",
+              "source": "Подпись под стволом и цветной контур",
+              "contour_category": ">=0.01",
+              "contour_top_m": 71.264,
+              "contour_bottom_m": 72.153
+            }
+          ],
+          "contact_candidates_px": [
+            727.4,
+            818.7,
+            886.6,
+            910.9,
+            975.0,
+            1029.2,
+            1171.3
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7322",
+              "normalized": "7322",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1161.90",
+              "normalized": "1161.90",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "100.1",
+              "normalized": "100.1",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "11.0",
+              "normalized": "11.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                2290,
+                400
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Образцы из Разрез_1.xlsx"
+        },
+        {
+          "number": "7323",
+          "elevation_m": 1167.8,
+          "depth_m": 85.6,
+          "water_depth_m": 24.5,
+          "water_label_y": 517.8,
+          "ocr_text": {
+            "number": "7323",
+            "elevation_m": "1167.80",
+            "depth_m": "85.6",
+            "water_depth_m": "24.5"
+          },
+          "mouth_px": [
+            3021,
+            353
+          ],
+          "bottom_px": [
+            3022,
+            1028
+          ],
+          "contacts": [
+            {
+              "y": 716.2,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2831,
+                  357,
+                  3017,
+                  712
+                ],
+                "candidate": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "score": 0.85456,
+                "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "alternative_score": 0.78887,
+                "accepted": true
+              },
+              "lithology": "Базальты крупнопористые, пузыристые, шлаковидные",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 85%, отрыв 7%"
+            },
+            {
+              "y": 780.5,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2832,
+                  720,
+                  3018,
+                  776
+                ],
+                "candidate": "Глины",
+                "score": 0.87244,
+                "alternative": "Глинисто-дресвянистые отложения",
+                "alternative_score": 0.83216,
+                "accepted": true
+              },
+              "lithology": "Глины",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 87%, отрыв 4%"
+            },
+            {
+              "y": 828.9,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2832,
+                  784,
+                  3018,
+                  825
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.83413,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.77508,
+                "accepted": true
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 83%, отрыв 6%"
+            },
+            {
+              "y": 899.5,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2832,
+                  833,
+                  3018,
+                  896
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.82503,
+                "alternative": "Песчаники отсортированные литифицированные",
+                "alternative_score": 0.78222,
+                "accepted": true
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 83%, отрыв 4%"
+            },
+            {
+              "y": 935.7,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2832,
+                  904,
+                  3018,
+                  932
+                ],
+                "candidate": "Алевролиты",
+                "score": 0.93756,
+                "alternative": "Алевриты",
+                "alternative_score": 0.92041,
+                "accepted": false
+              },
+              "lithology": null,
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 94%, отрыв 2% · требуется сверка"
+            },
+            {
+              "y": 980.9,
+              "hatch_match": {
+                "method": "symbols",
+                "legend": "appendix23",
+                "region_px": [
+                  2832,
+                  940,
+                  3018,
+                  977
+                ],
+                "candidate": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+                "score": 0.9179,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.79724,
+                "accepted": true
+              },
+              "lithology": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+              "source": "Сопоставление отдельных знаков · приложение 23 · сходство 92%, отрыв 12%"
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            716.2,
+            780.5,
+            828.9,
+            887.1,
+            899.5,
+            935.7,
+            980.9
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7323",
+              "normalized": "7323",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1167.80",
+              "normalized": "1167.80",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "85.6",
+              "normalized": "85.6",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "24.5",
+              "normalized": "24.5",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                3021,
+                353
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Образцы из Разрез_1.xlsx"
+        }
+      ]
+    }
+  ],
+  "legend": "sample_xlsx",
+  "rock_method": "symbols"
+}

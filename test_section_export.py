@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from openpyxl import load_workbook
-from section_export import TEMPLATE, export_workbook
+from section_export import EXPORT_TEMPLATE, TEMPLATE, export_workbook
 from section_intervals import parse_interval, reconcile_intervals
 
 
@@ -84,7 +84,7 @@ class ExportTest(unittest.TestCase):
              "water_depth_m":0,"ore_intervals":intervals},
             {"number":"008","mouth_px":[20,10],"bottom_px":[20,110],"water_depth_m":None},
         ]}]}
-        template_sha = hashlib.sha256(TEMPLATE.read_bytes()).digest()
+        template_sha = hashlib.sha256(EXPORT_TEMPLATE.read_bytes()).digest()
         with tempfile.TemporaryDirectory() as temp:
             previous = None
             for name in ("first.xlsx", "second.xlsx"):
@@ -102,6 +102,7 @@ class ExportTest(unittest.TestCase):
                     previous = cells
                 finally:
                     book.close()
-            with self.assertRaises(ValueError):
-                export_workbook(project, TEMPLATE)
-        self.assertEqual(hashlib.sha256(TEMPLATE.read_bytes()).digest(), template_sha)
+            for protected in (EXPORT_TEMPLATE, TEMPLATE):
+                with self.assertRaises(ValueError):
+                    export_workbook(project, protected)
+        self.assertEqual(hashlib.sha256(EXPORT_TEMPLATE.read_bytes()).digest(), template_sha)

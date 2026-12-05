@@ -20,10 +20,10 @@ TOLERANCE_M = 0.25
 
 
 def marked_elevation(ref, y):
-    head_y = int(ref["mouth_y_px"])
+    head_y = float(ref["mouth_y_px"])
     head_m = float(ref["mouth_m"])
     delta_m = float(ref["reference_m"]) - head_m
-    span_px = int(ref["reference_y_px"]) - head_y
+    span_px = float(ref["reference_y_px"]) - head_y
     return head_m + (y - head_y) * delta_m / span_px
 
 
@@ -46,7 +46,7 @@ def read_export(path):
 
 
 def match_well(refs, predicted, manual_scale):
-    targets = [marked_elevation(ref, int(ref["floor_y_px"])) for ref in refs]
+    targets = [marked_elevation(ref, float(ref["floor_y_px"])) for ref in refs]
     heights = [marked_elevation(refs[0], p["y_px"]) if manual_scale else p["elevation_m"] for p in predicted]
     pairs = dict(ordered_floor_pairs(targets, heights, TOLERANCE_M))
     available = [i for i, z in enumerate(heights) if z is not None]
@@ -72,13 +72,13 @@ def score_contacts(project, exported, references):
     predictions = read_export(exported)
     matches = {"automatic":{}, "manual_vertical_reference":{}}
     for number in numbers:
-        refs = sorted((r for r in references if r["number"] == number), key=lambda r:int(r["floor_y_px"]))
+        refs = sorted((r for r in references if r["number"] == number), key=lambda r:float(r["floor_y_px"]))
         for method in matches:
             matches[method].update(match_well(refs, predictions.get(number, []), method == "manual_vertical_reference"))
     details = []
     for ref in references:
         number = ref["number"]
-        target_y = int(ref["floor_y_px"])
+        target_y = float(ref["floor_y_px"])
         row = {
             "number": number, "reference_y_px": target_y,
             "reference_elevation_m": round(marked_elevation(ref, target_y), 4),

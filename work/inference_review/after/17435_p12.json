@@ -1,0 +1,2093 @@
+{
+  "image": "..\\..\\..\\17435.pdf",
+  "image_size_px": [
+    4500,
+    1432
+  ],
+  "profiles": [
+    {
+      "name": "Профиль 1",
+      "bounds_px": [
+        75,
+        135,
+        4020,
+        850
+      ],
+      "vertical_m_per_px": null,
+      "wells": [
+        {
+          "number": "7888",
+          "elevation_m": 1126.24,
+          "depth_m": 126.6,
+          "water_depth_m": null,
+          "water_label_y": null,
+          "ocr_text": {
+            "number": "7888",
+            "elevation_m": "1126.24",
+            "depth_m": "126.6",
+            "water_depth_m": null
+          },
+          "mouth_px": [
+            1061,
+            329
+          ],
+          "bottom_px": [
+            1044,
+            680
+          ],
+          "contacts": [
+            {
+              "y": 347.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  329,
+                  347.1,
+                  1061,
+                  329,
+                  1044,
+                  680
+                ],
+                "region_px": [
+                  768,
+                  330,
+                  1354,
+                  346
+                ],
+                "candidate": "Алевриты",
+                "score": 0.97835,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.0014,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 98%, отрыв 97.7 п.п."
+            },
+            {
+              "y": 373.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  347.1,
+                  373.4,
+                  1061,
+                  329,
+                  1044,
+                  680
+                ],
+                "region_px": [
+                  767,
+                  349,
+                  1353,
+                  378
+                ],
+                "candidate": "Супеси",
+                "score": 0.59784,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.10308,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 60%, отрыв 49.5 п.п."
+            },
+            {
+              "y": 385.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  373.4,
+                  385.7,
+                  1061,
+                  329,
+                  1044,
+                  680
+                ],
+                "region_px": [
+                  766,
+                  367,
+                  1352,
+                  393
+                ],
+                "candidate": "Супеси",
+                "score": 0.41894,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.12595,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 42%, отрыв 29.3 п.п."
+            },
+            {
+              "y": 391.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  385.7,
+                  391.8,
+                  1061,
+                  329,
+                  1044,
+                  680
+                ],
+                "region_px": [
+                  766,
+                  379,
+                  1351,
+                  391
+                ],
+                "candidate": "Супеси",
+                "score": 0.66233,
+                "alternative": "Алевриты",
+                "alternative_score": 0.05105,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 66%, отрыв 61.1 п.п."
+            },
+            {
+              "y": 423.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  391.8,
+                  423.1,
+                  1061,
+                  329,
+                  1044,
+                  680
+                ],
+                "region_px": [
+                  764,
+                  395,
+                  1351,
+                  422
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.41941,
+                "alternative": "Песчаники метаморфизованные",
+                "alternative_score": 0.10986,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 42%, отрыв 31.0 п.п."
+            },
+            {
+              "y": 490.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  423.1,
+                  490.0,
+                  1061,
+                  329,
+                  1044,
+                  680
+                ],
+                "region_px": [
+                  761,
+                  424,
+                  1349,
+                  487
+                ],
+                "candidate": "Алевриты",
+                "score": 0.9593,
+                "alternative": "Супеси",
+                "alternative_score": 0.00457,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 96%, отрыв 95.5 п.п."
+            },
+            {
+              "y": 572.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  490.0,
+                  572.9,
+                  1061,
+                  329,
+                  1044,
+                  680
+                ],
+                "region_px": [
+                  757,
+                  488,
+                  1346,
+                  572
+                ],
+                "candidate": "Алевриты",
+                "score": 0.86145,
+                "alternative": "Супеси",
+                "alternative_score": 0.05924,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 86%, отрыв 80.2 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            347.3,
+            372.4,
+            385.7,
+            391.8,
+            423.1,
+            490.2,
+            572.9
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7888",
+              "normalized": "7888",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1126.24",
+              "normalized": "1126.24",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "126.6",
+              "normalized": "126.6",
+              "method": "Числа на нейтральном растре"
+            }
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 22 · обученная модель"
+        },
+        {
+          "number": "7861",
+          "elevation_m": 1139.1,
+          "depth_m": 145.6,
+          "water_depth_m": 18.8,
+          "water_label_y": 315.5,
+          "ocr_text": {
+            "number": "7861",
+            "elevation_m": "1139.10",
+            "depth_m": "145.6",
+            "water_depth_m": "18.8"
+          },
+          "mouth_px": [
+            1546,
+            265
+          ],
+          "bottom_px": [
+            1553,
+            715
+          ],
+          "contacts": [
+            {
+              "y": 271.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  265,
+                  271.7,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1254,
+                  266,
+                  1839,
+                  298
+                ],
+                "candidate": "Песчаники метаморфизованные",
+                "score": 0.09512,
+                "alternative": "Диориты",
+                "alternative_score": 0.08982,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Песчаники метаморфизованные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 10%, отрыв 0.5 п.п. · требуется сверка"
+            },
+            {
+              "y": 334.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  271.7,
+                  334.5,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1254,
+                  265,
+                  1840,
+                  341
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.26304,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.09783,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 26%, отрыв 16.5 п.п."
+            },
+            {
+              "y": 345.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  334.5,
+                  345.1,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1255,
+                  331,
+                  1840,
+                  356
+                ],
+                "candidate": "Алевриты",
+                "score": 0.81035,
+                "alternative": "Супеси",
+                "alternative_score": 0.04262,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 81%, отрыв 76.8 п.п."
+            },
+            {
+              "y": 356.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  345.1,
+                  356.0,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1255,
+                  345,
+                  1840,
+                  369
+                ],
+                "candidate": "Супеси",
+                "score": 0.71331,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.04354,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 71%, отрыв 67.0 п.п."
+            },
+            {
+              "y": 360.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  356.0,
+                  360.8,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1255,
+                  357,
+                  1840,
+                  371
+                ],
+                "candidate": "Супеси",
+                "score": 0.33843,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.16217,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 34%, отрыв 17.6 п.п."
+            },
+            {
+              "y": 392.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  360.8,
+                  392.1,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1255,
+                  342,
+                  1841,
+                  390
+                ],
+                "candidate": "Супеси",
+                "score": 0.82438,
+                "alternative": "Алевриты",
+                "alternative_score": 0.02983,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 82%, отрыв 79.5 п.п."
+            },
+            {
+              "y": 419.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  392.1,
+                  419.9,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "legend_checks": [
+                  "горизонтальные штрихи",
+                  "точки"
+                ],
+                "original_vote": [
+                  "Пески, песчаники разнозернистые слабосвязанные",
+                  0.14816024568345812
+                ],
+                "region_px": [
+                  1256,
+                  396,
+                  1841,
+                  420
+                ],
+                "candidate": "Супеси",
+                "score": 0.04232,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": true,
+                "review_reason": "исходный выбор модели расходится с составом штриховки"
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 4%, отрыв 4.2 п.п. · по легенде совпали горизонтальные штрихи, точки · требуется сверка"
+            },
+            {
+              "y": 472.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  419.9,
+                  472.0,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1256,
+                  423,
+                  1842,
+                  471
+                ],
+                "candidate": "Алевриты",
+                "score": 0.91585,
+                "alternative": "Супеси",
+                "alternative_score": 0.01744,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 92%, отрыв 89.8 п.п."
+            },
+            {
+              "y": 508.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  472.0,
+                  508.9,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1257,
+                  454,
+                  1843,
+                  514
+                ],
+                "candidate": "Супеси",
+                "score": 0.66535,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.08211,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 67%, отрыв 58.3 п.п."
+            },
+            {
+              "y": 567.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  508.9,
+                  567.6,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1258,
+                  493,
+                  1844,
+                  569
+                ],
+                "candidate": "Алевриты",
+                "score": 0.85217,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.04226,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 85%, отрыв 81.0 п.п."
+            },
+            {
+              "y": 666.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  567.6,
+                  666.1,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1259,
+                  567,
+                  1845,
+                  720
+                ],
+                "candidate": "Супеси",
+                "score": 0.41648,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.15638,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 42%, отрыв 26.0 п.п."
+            },
+            {
+              "y": 697.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  666.1,
+                  697.1,
+                  1546,
+                  265,
+                  1553,
+                  715
+                ],
+                "region_px": [
+                  1260,
+                  660,
+                  1846,
+                  695
+                ],
+                "candidate": "Коры выветривания пород кристаллического фундамента",
+                "score": 0.9499,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.00408,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Коры выветривания пород кристаллического фундамента",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 95%, отрыв 94.6 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            271.7,
+            334.5,
+            344.9,
+            356.0,
+            360.6,
+            392.1,
+            394.5,
+            420.1,
+            472.0,
+            508.9,
+            567.6,
+            665.1,
+            697.1
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7861",
+              "normalized": "7861",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "elevation_m": {
+              "raw_text": "1139.10",
+              "normalized": "1139.10",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "depth_m": {
+              "raw_text": "145.6",
+              "normalized": "145.6",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "18.8",
+              "normalized": "18.8",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 22 · обученная модель"
+        },
+        {
+          "number": "7805",
+          "elevation_m": 1145.81,
+          "depth_m": 171.8,
+          "water_depth_m": null,
+          "water_label_y": null,
+          "ocr_text": {
+            "number": "7805",
+            "elevation_m": "1145.81",
+            "depth_m": "171.8",
+            "water_depth_m": null
+          },
+          "mouth_px": [
+            2142,
+            273
+          ],
+          "bottom_px": [
+            2142,
+            763
+          ],
+          "contacts": [
+            {
+              "y": 350.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  273,
+                  350.6,
+                  2142,
+                  273,
+                  2142,
+                  763
+                ],
+                "region_px": [
+                  1850,
+                  262,
+                  2435,
+                  350
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.46363,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.07932,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 46%, отрыв 38.4 п.п."
+            },
+            {
+              "y": 369.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  350.6,
+                  369.6,
+                  2142,
+                  273,
+                  2142,
+                  763
+                ],
+                "region_px": [
+                  1850,
+                  346,
+                  2435,
+                  373
+                ],
+                "candidate": "Алевриты",
+                "score": 0.83078,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.09874,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 83%, отрыв 73.2 п.п."
+            },
+            {
+              "y": 392.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  369.6,
+                  392.0,
+                  2142,
+                  273,
+                  2142,
+                  763
+                ],
+                "region_px": [
+                  1850,
+                  364,
+                  2435,
+                  389
+                ],
+                "candidate": "Супеси",
+                "score": 0.72666,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.03907,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 73%, отрыв 68.8 п.п."
+            },
+            {
+              "y": 400.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  392.0,
+                  400.0,
+                  2142,
+                  273,
+                  2142,
+                  763
+                ],
+                "legend_checks": [
+                  "горизонтальные штрихи",
+                  "точки"
+                ],
+                "original_vote": [
+                  "Алевриты",
+                  0.3534040790465143
+                ],
+                "region_px": [
+                  1850,
+                  394,
+                  2435,
+                  402
+                ],
+                "candidate": "Супеси",
+                "score": 0.28096,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": true,
+                "review_reason": "исходный выбор модели расходится с составом штриховки"
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 28%, отрыв 28.1 п.п. · по легенде совпали горизонтальные штрихи, точки · требуется сверка"
+            },
+            {
+              "y": 416.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  400.0,
+                  416.9,
+                  2142,
+                  273,
+                  2142,
+                  763
+                ],
+                "region_px": [
+                  1850,
+                  402,
+                  2435,
+                  418
+                ],
+                "candidate": "Коры выветривания пород кристаллического фундамента",
+                "score": 0.18216,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.11019,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Коры выветривания пород кристаллического фундамента",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 18%, отрыв 7.2 п.п. · требуется сверка"
+            },
+            {
+              "y": 443.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  416.9,
+                  443.9,
+                  2142,
+                  273,
+                  2142,
+                  763
+                ],
+                "region_px": [
+                  1850,
+                  420,
+                  2435,
+                  441
+                ],
+                "candidate": "Супеси",
+                "score": 0.38578,
+                "alternative": "Алевриты",
+                "alternative_score": 0.17392,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 39%, отрыв 21.2 п.п."
+            },
+            {
+              "y": 522.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  443.9,
+                  522.7,
+                  2142,
+                  273,
+                  2142,
+                  763
+                ],
+                "region_px": [
+                  1850,
+                  421,
+                  2435,
+                  520
+                ],
+                "candidate": "Алевриты",
+                "score": 0.72632,
+                "alternative": "Супеси",
+                "alternative_score": 0.1368,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 73%, отрыв 59.0 п.п."
+            },
+            {
+              "y": 697.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  522.7,
+                  697.0,
+                  2142,
+                  273,
+                  2142,
+                  763
+                ],
+                "region_px": [
+                  1932,
+                  554,
+                  2136,
+                  666
+                ],
+                "candidate": "Алевриты",
+                "score": 0.98352,
+                "alternative": "Глины",
+                "alternative_score": 0.00101,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 98%, отрыв 98.3 п.п."
+            },
+            {
+              "y": 732.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  697.0,
+                  732.6,
+                  2142,
+                  273,
+                  2142,
+                  763
+                ],
+                "legend_checks": [
+                  "горизонтальные штрихи",
+                  "точки"
+                ],
+                "original_vote": [
+                  "Коры выветривания пород кристаллического фундамента",
+                  0.24507207092311648
+                ],
+                "region_px": [
+                  1850,
+                  701,
+                  2435,
+                  732
+                ],
+                "candidate": "Супеси",
+                "score": 0.10962,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": true,
+                "review_reason": "исходный выбор модели расходится с составом штриховки"
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 11%, отрыв 11.0 п.п. · по легенде совпали горизонтальные штрихи, точки · требуется сверка"
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            350.6,
+            369.8,
+            392.0,
+            400.0,
+            416.9,
+            443.6,
+            521.5,
+            696.3,
+            733.1
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7805",
+              "normalized": "7805",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1145.81",
+              "normalized": "1145.81",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "171.8",
+              "normalized": "171.8",
+              "method": "Числа на нейтральном растре"
+            }
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 22 · обученная модель"
+        },
+        {
+          "number": "7862",
+          "elevation_m": 1142.27,
+          "depth_m": 149.9,
+          "water_depth_m": null,
+          "water_label_y": null,
+          "ocr_text": {
+            "number": "7862",
+            "elevation_m": "1142.27",
+            "depth_m": "149.9",
+            "water_depth_m": null
+          },
+          "mouth_px": [
+            2583,
+            263
+          ],
+          "bottom_px": [
+            2573,
+            694
+          ],
+          "contacts": [
+            {
+              "y": 328.2,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  263,
+                  328.2,
+                  2583,
+                  263,
+                  2573,
+                  694
+                ],
+                "legend_checks": [
+                  "горизонтальные штрихи",
+                  "точки"
+                ],
+                "original_vote": [
+                  "Коры выветривания пород кристаллического фундамента",
+                  0.36769733391702175
+                ],
+                "region_px": [
+                  2289,
+                  258,
+                  2876,
+                  330
+                ],
+                "candidate": "Супеси",
+                "score": 0.13979,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": true,
+                "review_reason": "исходный выбор модели расходится с составом штриховки"
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 14%, отрыв 14.0 п.п. · по легенде совпали горизонтальные штрихи, точки · требуется сверка"
+            },
+            {
+              "y": 354.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  328.2,
+                  354.9,
+                  2583,
+                  263,
+                  2573,
+                  694
+                ],
+                "region_px": [
+                  2289,
+                  313,
+                  2874,
+                  353
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.4167,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.08677,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 42%, отрыв 33.0 п.п."
+            },
+            {
+              "y": 377.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  354.9,
+                  377.1,
+                  2583,
+                  263,
+                  2573,
+                  694
+                ],
+                "region_px": [
+                  2288,
+                  356,
+                  2874,
+                  375
+                ],
+                "candidate": "Алевриты",
+                "score": 0.94282,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.00426,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 94%, отрыв 93.9 п.п."
+            },
+            {
+              "y": 386.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  377.1,
+                  386.0,
+                  2583,
+                  263,
+                  2573,
+                  694
+                ],
+                "region_px": [
+                  2288,
+                  373,
+                  2873,
+                  385
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.32584,
+                "alternative": "Песчаники метаморфизованные",
+                "alternative_score": 0.06435,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 33%, отрыв 26.1 п.п."
+            },
+            {
+              "y": 392.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  386.0,
+                  392.0,
+                  2583,
+                  263,
+                  2573,
+                  694
+                ],
+                "region_px": [
+                  2288,
+                  384,
+                  2873,
+                  392
+                ],
+                "candidate": "Алевриты",
+                "score": 0.79666,
+                "alternative": "Супеси",
+                "alternative_score": 0.02973,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 80%, отрыв 76.7 п.п."
+            },
+            {
+              "y": 404.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  392.0,
+                  404.0,
+                  2583,
+                  263,
+                  2573,
+                  694
+                ],
+                "region_px": [
+                  2288,
+                  394,
+                  2873,
+                  403
+                ],
+                "candidate": "Алевриты",
+                "score": 0.90408,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.01076,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 90%, отрыв 89.3 п.п."
+            },
+            {
+              "y": 422.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  404.0,
+                  422.1,
+                  2583,
+                  263,
+                  2573,
+                  694
+                ],
+                "region_px": [
+                  2287,
+                  403,
+                  2873,
+                  420
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.39894,
+                "alternative": "Песчаники метаморфизованные",
+                "alternative_score": 0.10522,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 40%, отрыв 29.4 п.п."
+            },
+            {
+              "y": 687.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  422.1,
+                  687.5,
+                  2583,
+                  263,
+                  2573,
+                  694
+                ],
+                "region_px": [
+                  2366,
+                  470,
+                  2570,
+                  640
+                ],
+                "candidate": "Алевриты",
+                "score": 0.98749,
+                "alternative": "Глины",
+                "alternative_score": 0.0008,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 99%, отрыв 98.7 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            328.2,
+            353.7,
+            377.3,
+            386.2,
+            392.0,
+            404.0,
+            422.1,
+            526.9,
+            531.2,
+            684.0
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7862",
+              "normalized": "7862",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1142.27",
+              "normalized": "1142.27",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "149.9",
+              "normalized": "149.9",
+              "method": "Числа на нейтральном растре"
+            }
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 22 · обученная модель"
+        },
+        {
+          "number": "7857",
+          "elevation_m": 1137.19,
+          "depth_m": 139.4,
+          "water_depth_m": null,
+          "water_label_y": null,
+          "ocr_text": {
+            "number": "7857",
+            "elevation_m": "1137.19",
+            "depth_m": "139.4",
+            "water_depth_m": null
+          },
+          "mouth_px": [
+            3020,
+            299
+          ],
+          "bottom_px": [
+            3014,
+            704
+          ],
+          "contacts": [
+            {
+              "y": 309.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  299,
+                  309.8,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2728,
+                  278,
+                  3313,
+                  309
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.4698,
+                "alternative": "Песчаники метаморфизованные",
+                "alternative_score": 0.06414,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 47%, отрыв 40.6 п.п."
+            },
+            {
+              "y": 333.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  309.8,
+                  333.1,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2727,
+                  310,
+                  3313,
+                  331
+                ],
+                "candidate": "Алевриты",
+                "score": 0.8546,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.05151,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 85%, отрыв 80.3 п.п."
+            },
+            {
+              "y": 380.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  333.1,
+                  380.6,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2727,
+                  331,
+                  3312,
+                  382
+                ],
+                "candidate": "Супеси",
+                "score": 0.75345,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.03652,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 75%, отрыв 71.7 п.п."
+            },
+            {
+              "y": 392.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  380.6,
+                  392.0,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2727,
+                  380,
+                  3312,
+                  391
+                ],
+                "candidate": "Алевриты",
+                "score": 0.85143,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.03655,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 85%, отрыв 81.5 п.п."
+            },
+            {
+              "y": 404.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  392.0,
+                  404.8,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2726,
+                  389,
+                  3312,
+                  420
+                ],
+                "candidate": "Супеси",
+                "score": 0.26876,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.15021,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 27%, отрыв 11.9 п.п."
+            },
+            {
+              "y": 457.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  404.8,
+                  457.1,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2726,
+                  402,
+                  3311,
+                  460
+                ],
+                "candidate": "Алевриты",
+                "score": 0.87924,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.05578,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 88%, отрыв 82.3 п.п."
+            },
+            {
+              "y": 488.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  457.1,
+                  488.8,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2725,
+                  454,
+                  3311,
+                  486
+                ],
+                "candidate": "Алевриты",
+                "score": 0.73454,
+                "alternative": "Супеси",
+                "alternative_score": 0.1116,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 73%, отрыв 62.3 п.п."
+            },
+            {
+              "y": 501.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  488.8,
+                  501.5,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2725,
+                  486,
+                  3310,
+                  512
+                ],
+                "candidate": "Алевриты",
+                "score": 0.62868,
+                "alternative": "Супеси",
+                "alternative_score": 0.07008,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 63%, отрыв 55.9 п.п."
+            },
+            {
+              "y": 505.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  501.5,
+                  505.4,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2725,
+                  500,
+                  3310,
+                  509
+                ],
+                "candidate": "Коры выветривания пород кристаллического фундамента",
+                "score": 0.26423,
+                "alternative": "Гранодиориты",
+                "alternative_score": 0.09333,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Коры выветривания пород кристаллического фундамента",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 26%, отрыв 17.1 п.п."
+            },
+            {
+              "y": 609.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  505.4,
+                  609.8,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2723,
+                  482,
+                  3310,
+                  645
+                ],
+                "candidate": "Алевриты",
+                "score": 0.98045,
+                "alternative": "Супеси",
+                "alternative_score": 0.00136,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 98%, отрыв 97.9 п.п."
+            },
+            {
+              "y": 648.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  609.8,
+                  648.9,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2723,
+                  608,
+                  3308,
+                  676
+                ],
+                "candidate": "Коры выветривания пород кристаллического фундамента",
+                "score": 0.12612,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.10591,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Коры выветривания пород кристаллического фундамента",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 13%, отрыв 2.0 п.п. · требуется сверка"
+            },
+            {
+              "y": 697.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  648.9,
+                  697.0,
+                  3020,
+                  299,
+                  3014,
+                  704
+                ],
+                "region_px": [
+                  2722,
+                  625,
+                  3308,
+                  695
+                ],
+                "candidate": "Коры выветривания пород кристаллического фундамента",
+                "score": 0.74488,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.02818,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Коры выветривания пород кристаллического фундамента",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 74%, отрыв 71.7 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            309.6,
+            333.1,
+            380.8,
+            392.0,
+            404.6,
+            457.1,
+            485.3,
+            489.0,
+            500.0,
+            505.4,
+            609.5,
+            648.9,
+            696.3
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7857",
+              "normalized": "7857",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1137.19",
+              "normalized": "1137.19",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "139.4",
+              "normalized": "139.4",
+              "method": "Числа на нейтральном растре"
+            }
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 22 · обученная модель"
+        },
+        {
+          "number": "7863",
+          "elevation_m": 1142.32,
+          "depth_m": 126.7,
+          "water_depth_m": 8.0,
+          "water_label_y": 275.5,
+          "ocr_text": {
+            "number": "7863",
+            "elevation_m": "1142.32",
+            "depth_m": "126.7",
+            "water_depth_m": "8.0"
+          },
+          "mouth_px": [
+            3648,
+            272
+          ],
+          "bottom_px": [
+            3661,
+            631
+          ],
+          "contacts": [
+            {
+              "y": 353.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  272,
+                  353.0,
+                  3648,
+                  272,
+                  3661,
+                  631
+                ],
+                "region_px": [
+                  3356,
+                  264,
+                  3944,
+                  352
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.1969,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.18338,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 20%, отрыв 1.4 п.п. · требуется сверка"
+            },
+            {
+              "y": 365.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  353.0,
+                  365.0,
+                  3648,
+                  272,
+                  3661,
+                  631
+                ],
+                "region_px": [
+                  3359,
+                  355,
+                  3944,
+                  367
+                ],
+                "candidate": "Алевриты",
+                "score": 0.81873,
+                "alternative": "Дресвянисто-гравелистые отложения",
+                "alternative_score": 0.03136,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 82%, отрыв 78.7 п.п."
+            },
+            {
+              "y": 392.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  365.0,
+                  392.0,
+                  3648,
+                  272,
+                  3661,
+                  631
+                ],
+                "region_px": [
+                  3359,
+                  366,
+                  3945,
+                  389
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.15183,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.10665,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 15%, отрыв 4.5 п.п. · требуется сверка"
+            },
+            {
+              "y": 417.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  392.0,
+                  417.8,
+                  3648,
+                  272,
+                  3661,
+                  631
+                ],
+                "region_px": [
+                  3360,
+                  396,
+                  3946,
+                  416
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.25536,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.16478,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 26%, отрыв 9.1 п.п."
+            },
+            {
+              "y": 428.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  417.8,
+                  428.1,
+                  3648,
+                  272,
+                  3661,
+                  631
+                ],
+                "region_px": [
+                  3361,
+                  414,
+                  3947,
+                  431
+                ],
+                "candidate": "Алевриты",
+                "score": 0.77744,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.03144,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 78%, отрыв 74.6 п.п."
+            },
+            {
+              "y": 437.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  428.1,
+                  437.5,
+                  3648,
+                  272,
+                  3661,
+                  631
+                ],
+                "region_px": [
+                  3362,
+                  427,
+                  3947,
+                  437
+                ],
+                "candidate": "Коры выветривания пород кристаллического фундамента",
+                "score": 0.14706,
+                "alternative": "Песчаники метаморфизованные",
+                "alternative_score": 0.10049,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Коры выветривания пород кристаллического фундамента",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 15%, отрыв 4.7 п.п. · требуется сверка"
+            },
+            {
+              "y": 510.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  437.5,
+                  510.1,
+                  3648,
+                  272,
+                  3661,
+                  631
+                ],
+                "legend_checks": [
+                  "горизонтальные штрихи",
+                  "точки"
+                ],
+                "original_vote": [
+                  "Алевриты",
+                  0.5624317766891586
+                ],
+                "region_px": [
+                  3362,
+                  421,
+                  3950,
+                  509
+                ],
+                "candidate": "Супеси",
+                "score": 0.23911,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": true,
+                "review_reason": "исходный выбор модели расходится с составом штриховки"
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 24%, отрыв 23.9 п.п. · по легенде совпали горизонтальные штрихи, точки · требуется сверка"
+            },
+            {
+              "y": 615.3,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  510.1,
+                  615.3,
+                  3648,
+                  272,
+                  3661,
+                  631
+                ],
+                "region_px": [
+                  3365,
+                  514,
+                  3953,
+                  623
+                ],
+                "candidate": "Алевриты",
+                "score": 0.87709,
+                "alternative": "Супеси",
+                "alternative_score": 0.04907,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 88%, отрыв 82.8 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            352.8,
+            365.0,
+            392.0,
+            417.0,
+            428.1,
+            437.7,
+            506.6,
+            510.2,
+            614.3,
+            616.0
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7863",
+              "normalized": "7863",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1142.32",
+              "normalized": "1142.32",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "126.7",
+              "normalized": "126.7",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "8.0",
+              "normalized": "8.0",
+              "method": "Отдельная строка измерения"
+            }
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 22 · обученная модель"
+        }
+      ]
+    }
+  ],
+  "legend": "appendix22",
+  "rock_method": "auto",
+  "pdf_page": 12,
+  "pdf_max_dim": 4500
+}

@@ -1,0 +1,102 @@
+{
+  "seed": 12731,
+  "variants_per_swatch": 300,
+  "catalogs": {
+    "appendix17": {
+      "swatches": 27,
+      "synthetic_generated": 8100,
+      "synthetic_with_ink": 7993,
+      "field_regions": 5,
+      "field_variants_generated": 160,
+      "field_variants_with_ink": 150,
+      "training_vectors": 8197
+    },
+    "appendix22": {
+      "swatches": 19,
+      "synthetic_generated": 5700,
+      "synthetic_with_ink": 5621,
+      "field_regions": 4,
+      "field_variants_generated": 128,
+      "field_variants_with_ink": 127,
+      "training_vectors": 5791
+    },
+    "appendix30": {
+      "swatches": 22,
+      "synthetic_generated": 6600,
+      "synthetic_with_ink": 6535,
+      "field_regions": 6,
+      "field_variants_generated": 192,
+      "field_variants_with_ink": 188,
+      "training_vectors": 6779
+    },
+    "appendix13": {
+      "swatches": 25,
+      "synthetic_generated": 7500,
+      "synthetic_with_ink": 7383,
+      "field_regions": 4,
+      "field_variants_generated": 128,
+      "field_variants_with_ink": 128,
+      "training_vectors": 7560
+    },
+    "appendix9": {
+      "swatches": 19,
+      "synthetic_generated": 5700,
+      "synthetic_with_ink": 5626,
+      "field_regions": 4,
+      "field_variants_generated": 128,
+      "field_variants_with_ink": 118,
+      "training_vectors": 5787
+    },
+    "appendix23": {
+      "swatches": 30,
+      "synthetic_generated": 9000,
+      "synthetic_with_ink": 8938,
+      "field_regions": 19,
+      "field_variants_generated": 608,
+      "field_variants_with_ink": 592,
+      "training_vectors": 9670
+    },
+    "appendix10": {
+      "swatches": 30,
+      "synthetic_generated": 9000,
+      "synthetic_with_ink": 8776,
+      "field_regions": 0,
+      "field_variants_generated": 0,
+      "field_variants_with_ink": 0,
+      "training_vectors": 8806
+    }
+  },
+  "training_pages": [
+    "17363/10",
+    "17435/10",
+    "17905/10",
+    "18108/10",
+    "18118/10",
+    "folder3/11",
+    "folder3/2",
+    "folder3/3",
+    "folder3/5",
+    "folder3/7"
+  ],
+  "field_region_count": 42,
+  "weights_sha256": "6cb8a3cd3b2f05f3e3db1681109d6d97bd7d2864cbddc008cb46050582828e31",
+  "input_sha256": {
+    "legend/geology_model.npz": "514756d3de9c91c70f70480224ce5d8e6f991afae8e870a2e6b625254090d134",
+    "legend/new_geology.npz": "c1b4ebae3b6731c4c57823a75066df16e4b29b45ea8489815b8e21e46000cbc5",
+    "legend/appendix10.png": "89200b3f57b3e9e752badaf7c961d2efe86e0e4b35c37212f5f6f59ed6d9d581",
+    "legend/appendix10.txt": "a556343dafa2318d0a42b8edbde10e298de90079f3e5a43fa90f951cbc461bb8",
+    "validation/folder3_regions.csv": "94f159b4b59c29b1fb175f20f2fb5e6171d16f22fb4ec3ddb1fc62411d1a391f",
+    "validation/numbered_regions.csv": "dada8961d84da944c774ed4d41745d0ce5a80d3294feb1c5b13a4abde85b5109",
+    "validation/new_geology_sources.json": "85c78f850e7841b799ab84a3e5cf1cb43ff8a6f7693ed78456ca5c65c4873c92",
+    "section_synthetic_model.py": "a962811fdb87abdbf39541edb95a79945a0bd126eab3a6c46a8687c8bf0a0d7d",
+    "tools/train_synthetic_model.py": "40514ff099b892272e30f2d00ab836146c65050fe26b3ba3bf4d6068e2edcb8b"
+  },
+  "input_pdfs_sha256": {
+    "17363": "6fc983405db4d91af9d813815a6dde1f739c5aa709792b342103315f05eeabc7",
+    "17435": "eeac3053156aea381e373ed689161fa8965508741c6663b2c8308ac5bced4bc4",
+    "17905": "69b937c8d27e66442750c6f4c99d39fd2c2488ae07f8695a8318f19d25118831",
+    "18108": "bfd9ce0fffd517f2b6a5d3c3fa289546668633b9dce5d61305321f215417cc50",
+    "18118": "b10cd5309a792416fb2514988096b01c013d00df5b66981d20f84165cc3a9e32",
+    "folder3": "ee0d84d50a2cb3ed764cdf05765198dd5f56ebc4461fe1073039422d55fba509"
+  }
+}

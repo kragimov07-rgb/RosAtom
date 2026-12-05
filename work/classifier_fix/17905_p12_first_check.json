@@ -1,0 +1,199 @@
+{
+  "phase": "Первый прогон по заранее отмеченным интервалам до исправления чтения горизонтали",
+  "automatic": {
+    "matched_floors": 2,
+    "contacts_with_elevation": 6,
+    "matched_floor_and_rock": 2,
+    "fraction": 0.3333333333333333
+  },
+  "manual_vertical_reference": {
+    "matched_floors": 6,
+    "contacts_with_elevation": 6,
+    "matched_floor_and_rock": 6,
+    "fraction": 1.0
+  },
+  "source_sha256": "69b937c8d27e66442750c6f4c99d39fd2c2488ae07f8695a8318f19d25118831",
+  "reference_sha256": "3d8860594cb8d32f37b6a181755c972f7c5d76855a87936bc1230094b3ead790",
+  "contacts": [
+    {
+      "number": "7940",
+      "reference_y_px": 674.3,
+      "reference_elevation_m": 1137.8223,
+      "reference_lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+      "recognized_depth_m": 124.3,
+      "scale_calibration": null,
+      "automatic": {
+        "matched_floor": false,
+        "matched_floor_and_rock": false,
+        "closest": {
+          "layer": 1,
+          "y_px": 674,
+          "elevation_m": 1138.0952,
+          "absolute_error_m": 0.2729,
+          "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+        }
+      },
+      "manual_vertical_reference": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 1,
+          "y_px": 674,
+          "elevation_m": 1137.8685,
+          "absolute_error_m": 0.0463,
+          "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+        }
+      }
+    },
+    {
+      "number": "7940",
+      "reference_y_px": 700.2,
+      "reference_elevation_m": 1133.8272,
+      "reference_lithology": "Алевриты",
+      "recognized_depth_m": 124.3,
+      "scale_calibration": null,
+      "automatic": {
+        "matched_floor": false,
+        "matched_floor_and_rock": false,
+        "closest": {
+          "layer": 2,
+          "y_px": 700,
+          "elevation_m": 1134.0905,
+          "absolute_error_m": 0.2633,
+          "lithology": "Алевриты"
+        }
+      },
+      "manual_vertical_reference": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 2,
+          "y_px": 700,
+          "elevation_m": 1133.858,
+          "absolute_error_m": 0.0309,
+          "lithology": "Алевриты"
+        }
+      }
+    },
+    {
+      "number": "7940",
+      "reference_y_px": 719.2,
+      "reference_elevation_m": 1130.8964,
+      "reference_lithology": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+      "recognized_depth_m": 124.3,
+      "scale_calibration": null,
+      "automatic": {
+        "matched_floor": false,
+        "matched_floor_and_rock": false,
+        "closest": {
+          "layer": 3,
+          "y_px": 719,
+          "elevation_m": 1131.1639,
+          "absolute_error_m": 0.2675,
+          "lithology": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения"
+        }
+      },
+      "manual_vertical_reference": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 3,
+          "y_px": 719,
+          "elevation_m": 1130.9273,
+          "absolute_error_m": 0.0309,
+          "lithology": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения"
+        }
+      }
+    },
+    {
+      "number": "7940",
+      "reference_y_px": 878.5,
+      "reference_elevation_m": 1106.3243,
+      "reference_lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+      "recognized_depth_m": 124.3,
+      "scale_calibration": null,
+      "automatic": {
+        "matched_floor": false,
+        "matched_floor_and_rock": false,
+        "closest": {
+          "layer": 4,
+          "y_px": 878.6,
+          "elevation_m": 1106.5812,
+          "absolute_error_m": 0.2569,
+          "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+        }
+      },
+      "manual_vertical_reference": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 4,
+          "y_px": 878.6,
+          "elevation_m": 1106.3089,
+          "absolute_error_m": 0.0154,
+          "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+        }
+      }
+    },
+    {
+      "number": "7944",
+      "reference_y_px": 671.3,
+      "reference_elevation_m": 1138.3398,
+      "reference_lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+      "recognized_depth_m": 100.3,
+      "scale_calibration": null,
+      "automatic": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 1,
+          "y_px": 671,
+          "elevation_m": 1138.2351,
+          "absolute_error_m": 0.1047,
+          "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+        }
+      },
+      "manual_vertical_reference": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 1,
+          "y_px": 671,
+          "elevation_m": 1138.3862,
+          "absolute_error_m": 0.0463,
+          "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+        }
+      }
+    },
+    {
+      "number": "7944",
+      "reference_y_px": 722.5,
+      "reference_elevation_m": 1130.4309,
+      "reference_lithology": "Алевриты",
+      "recognized_depth_m": 100.3,
+      "scale_calibration": null,
+      "automatic": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 2,
+          "y_px": 722.7,
+          "elevation_m": 1130.2819,
+          "absolute_error_m": 0.149,
+          "lithology": "Алевриты"
+        }
+      },
+      "manual_vertical_reference": {
+        "matched_floor": true,
+        "matched_floor_and_rock": true,
+        "closest": {
+          "layer": 2,
+          "y_px": 722.7,
+          "elevation_m": 1130.4,
+          "absolute_error_m": 0.0309,
+          "lithology": "Алевриты"
+        }
+      }
+    }
+  ]
+}

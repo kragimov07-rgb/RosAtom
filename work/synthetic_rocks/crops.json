@@ -1,0 +1,78 @@
+{
+  "method": "Один и тот же файл весов. Для условия full_only функция crop_views временно подменена на lambda image: [image]. В условии multicrop штатное голосование по полному фрагменту и до пяти вырезок. Совпадение точного названия с ручной разметкой проверено на тех же полях, каждый штатный ответ сверен с fields.json.",
+  "weights_sha256": "6cb8a3cd3b2f05f3e3db1681109d6d97bd7d2864cbddc008cb46050582828e31",
+  "fields_report_sha256": "7938d0c788ca36283eb5e278350d0912ed0dd86095018e14953ab8b749a4882f",
+  "pages": 33,
+  "summary": {
+    "regions": 85,
+    "full_only_correct": 73,
+    "multicrop_correct": 75,
+    "both_correct": 72,
+    "both_wrong": 9,
+    "fixed_by_multicrop": 3,
+    "lost_by_multicrop": 1,
+    "changed_to_other_wrong": 0
+  },
+  "changed_predictions": [
+    {
+      "source": "17435",
+      "page": 19,
+      "bbox": [
+        3574,
+        667,
+        3666,
+        713
+      ],
+      "reference_width": "native PDF width",
+      "reference": "Песчаники метаморфизованные",
+      "full_only": "Гнейсы биотитовые, биотит-амфиболовые",
+      "multicrop": "Песчаники метаморфизованные",
+      "effect": "fixed_by_multicrop"
+    },
+    {
+      "source": "17905",
+      "page": 15,
+      "bbox": [
+        161,
+        390,
+        256,
+        405
+      ],
+      "reference_width": "1200",
+      "reference": "Песчано-дресвянистые отложения",
+      "full_only": "Песчано-дресвянистые отложения",
+      "multicrop": "Пески, песчаники разнозернистые слабосвязанные",
+      "effect": "lost_by_multicrop"
+    },
+    {
+      "source": "18108",
+      "page": 21,
+      "bbox": [
+        1300,
+        950,
+        1700,
+        1110
+      ],
+      "reference_width": "4500",
+      "reference": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+      "full_only": "Базальты крупнопористые, пузырчатые, иногда шлаковидные",
+      "multicrop": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)",
+      "effect": "fixed_by_multicrop"
+    },
+    {
+      "source": "18118",
+      "page": 26,
+      "bbox": [
+        1940,
+        572,
+        2325,
+        604
+      ],
+      "reference_width": "4500",
+      "reference": "Туфы разнообломочные, туфобрекчии, конглобрекчии",
+      "full_only": "Галечно-гравийные отложения",
+      "multicrop": "Туфы разнообломочные, туфобрекчии, конглобрекчии",
+      "effect": "fixed_by_multicrop"
+    }
+  ]
+}

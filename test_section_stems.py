@@ -4,10 +4,27 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from section_cv import NumericReading, label_candidates, offsets_below_tick, read_offset_footer, recover_depth, trace_labeled_trunk
+from section_cv import NumericReading, detect_profile, label_candidates, offsets_below_tick, read_offset_footer, recover_depth, trace_labeled_trunk
 
 
 class StemTest(unittest.TestCase):
+    def test_selected_profile_translates_surface_marker_with_well(self):
+        image = np.full((300, 400, 3), 255, np.uint8)
+        detected = dict(number="7", mouth_px=[55, 30], surface_marker_px=[55, 30],
+                        bottom_px=[55, 180], elevation_m=120, depth_m=30,
+                        water_depth_m=4, water_label_y=50, ocr_text={})
+        def find_well(crop, engine, wells, lines):
+            wells.append(detected)
+        with patch("section_cv.detect_trunks", return_value=[]), \
+                patch("section_cv.inclined_candidates", return_value=[]), \
+                patch("section_cv.recover_by_label", side_effect=find_well), \
+                patch("section_cv.refine_symbols"), patch("section_cv.contact_candidates", return_value=[80]):
+            well, = detect_profile(image, None, [100, 25, 350, 260])
+        self.assertEqual(well["surface_marker_px"], [155, 55])
+        self.assertEqual(well["surface_marker_px"], well["mouth_px"])
+        self.assertEqual(well["bottom_px"], [155, 205])
+        self.assertEqual(well["contact_candidates_px"], [105])
+
     def test_fragmented_grid_cross_next_to_footer(self):
         image = np.full((500,220,3),255,np.uint8)
         cv2.line(image,(110,30),(110,155),(0,0,0),1)

@@ -1,0 +1,2014 @@
+{
+  "image": "..\\..\\Разрез_1.jpg",
+  "image_size_px": [
+    4859,
+    2167
+  ],
+  "profiles": [
+    {
+      "name": "Профиль 1",
+      "bounds_px": null,
+      "vertical_m_per_px": null,
+      "wells": [
+        {
+          "number": "7320",
+          "elevation_m": 1145.5,
+          "depth_m": 89.5,
+          "water_depth_m": 14.0,
+          "water_label_y": 607.0,
+          "ocr_text": {
+            "number": "7320",
+            "elevation_m": "1145.50",
+            "depth_m": "89.5",
+            "water_depth_m": "14.0"
+          },
+          "mouth_px": [
+            633,
+            529
+          ],
+          "bottom_px": [
+            634,
+            1234
+          ],
+          "contacts": [
+            {
+              "y": 717.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  529,
+                  717.4,
+                  633,
+                  529,
+                  634,
+                  1234
+                ],
+                "region_px": [
+                  405,
+                  563,
+                  627,
+                  683
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.75079,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.01462,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 75%, отрыв 73.6 п.п."
+            },
+            {
+              "y": 772.3,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  717.4,
+                  772.3,
+                  633,
+                  529,
+                  634,
+                  1234
+                ],
+                "legend_checks": [
+                  "горизонтальные штрихи",
+                  "точки"
+                ],
+                "original_vote": [
+                  "Аргиллиты",
+                  0.12920873542316258
+                ],
+                "region_px": [
+                  317,
+                  720,
+                  950,
+                  780
+                ],
+                "candidate": "Супеси",
+                "score": 0.03653,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": true,
+                "review_reason": "исходный выбор модели расходится с составом штриховки"
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 4%, отрыв 3.7 п.п. · по легенде совпали горизонтальные штрихи, точки · требуется сверка"
+            },
+            {
+              "y": 844.2,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  772.3,
+                  844.2,
+                  633,
+                  529,
+                  634,
+                  1234
+                ],
+                "region_px": [
+                  317,
+                  725,
+                  950,
+                  849
+                ],
+                "candidate": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "score": 0.41702,
+                "alternative": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+                "alternative_score": 0.04624,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Песчано-дресвянистые отложения с примесью пеплового материала",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 42%, отрыв 37.1 п.п."
+            },
+            {
+              "y": 933.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  844.2,
+                  933.4,
+                  633,
+                  529,
+                  634,
+                  1234
+                ],
+                "region_px": [
+                  317,
+                  847,
+                  951,
+                  950
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.23842,
+                "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+                "alternative_score": 0.07113,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 24%, отрыв 16.7 п.п. · требуется сверка"
+            },
+            {
+              "y": 979.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  933.4,
+                  979.6,
+                  633,
+                  529,
+                  634,
+                  1234
+                ],
+                "region_px": [
+                  318,
+                  923,
+                  951,
+                  982
+                ],
+                "candidate": "Глины",
+                "score": 0.7758,
+                "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+                "alternative_score": 0.02037,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Глины",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 78%, отрыв 75.5 п.п."
+            },
+            {
+              "y": 1075.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  979.6,
+                  1075.0,
+                  633,
+                  529,
+                  634,
+                  1234
+                ],
+                "region_px": [
+                  318,
+                  978,
+                  951,
+                  1074
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.71194,
+                "alternative": "Супеси",
+                "alternative_score": 0.03695,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Аргиллиты",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 71%, отрыв 67.5 п.п."
+            },
+            {
+              "y": 1135.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1075.0,
+                  1135.1,
+                  633,
+                  529,
+                  634,
+                  1234
+                ],
+                "region_px": [
+                  318,
+                  1077,
+                  951,
+                  1235
+                ],
+                "candidate": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "score": 0.2808,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.096,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Песчано-дресвянистые отложения с примесью пеплового материала",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 28%, отрыв 18.5 п.п."
+            },
+            {
+              "y": 1198.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1135.1,
+                  1198.5,
+                  633,
+                  529,
+                  634,
+                  1234
+                ],
+                "region_px": [
+                  318,
+                  1068,
+                  951,
+                  1237
+                ],
+                "candidate": "Гранодиориты",
+                "score": 0.42374,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.11672,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Гранодиориты",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 42%, отрыв 30.7 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            717.4,
+            772.0,
+            843.9,
+            886.5,
+            932.4,
+            978.8,
+            1014.0,
+            1033.2,
+            1053.6,
+            1074.5,
+            1132.9,
+            1198.5
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7320",
+              "normalized": "7320",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1145.50",
+              "normalized": "1145.50",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "89.5",
+              "normalized": "89.5",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "14.0",
+              "normalized": "14.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                633,
+                529
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Приложение 23 · обученная модель",
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, хлоритизированные",
+              "top_y_px": 1076.5,
+              "bottom_y_px": 1111.5,
+              "color_hex": "#E4F3F2",
+              "legend_color_hex": "#E4F2F2",
+              "source": "Геохимические типы осадков · Папка 3.pdf, стр. 1 · приложение 23 · заливка по обе стороны ствола",
+              "review": false
+            }
+          ],
+          "overlay_legend": "appendix23"
+        },
+        {
+          "number": "7351",
+          "elevation_m": 1149.5,
+          "depth_m": 104.4,
+          "water_depth_m": 11.0,
+          "water_label_y": 552.0,
+          "ocr_text": {
+            "number": "7351",
+            "elevation_m": "1149.50",
+            "depth_m": "104.4",
+            "water_depth_m": "11.0"
+          },
+          "mouth_px": [
+            1030,
+            497
+          ],
+          "bottom_px": [
+            1005,
+            1319
+          ],
+          "contacts": [
+            {
+              "y": 724.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  497,
+                  724.0,
+                  1030,
+                  497,
+                  1005,
+                  1319
+                ],
+                "region_px": [
+                  799,
+                  538,
+                  1021,
+                  683
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.5746,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.01914,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 57%, отрыв 55.5 п.п."
+            },
+            {
+              "y": 853.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  724.0,
+                  853.4,
+                  1030,
+                  497,
+                  1005,
+                  1319
+                ],
+                "region_px": [
+                  703,
+                  719,
+                  1340,
+                  855
+                ],
+                "candidate": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "score": 0.32405,
+                "alternative": "Пески глинистые",
+                "alternative_score": 0.08461,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Песчано-дресвянистые отложения с примесью пеплового материала",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 32%, отрыв 23.9 п.п."
+            },
+            {
+              "y": 961.3,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  853.4,
+                  961.3,
+                  1030,
+                  497,
+                  1005,
+                  1319
+                ],
+                "region_px": [
+                  700,
+                  850,
+                  1336,
+                  967
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.24489,
+                "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+                "alternative_score": 0.12807,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 24%, отрыв 11.7 п.п. · требуется сверка"
+            },
+            {
+              "y": 972.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  961.3,
+                  972.8,
+                  1030,
+                  497,
+                  1005,
+                  1319
+                ],
+                "region_px": [
+                  700,
+                  937,
+                  1333,
+                  977
+                ],
+                "candidate": "Глины",
+                "score": 0.80924,
+                "alternative": "Глинисто-дресвянистые отложения",
+                "alternative_score": 0.01702,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Глины",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 81%, отрыв 79.2 п.п."
+            },
+            {
+              "y": 1073.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  972.8,
+                  1073.9,
+                  1030,
+                  497,
+                  1005,
+                  1319
+                ],
+                "region_px": [
+                  696,
+                  960,
+                  1333,
+                  1072
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.35565,
+                "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+                "alternative_score": 0.19801,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Аргиллиты",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 36%, отрыв 15.8 п.п."
+            },
+            {
+              "y": 1142.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1073.9,
+                  1142.7,
+                  1030,
+                  497,
+                  1005,
+                  1319
+                ],
+                "region_px": [
+                  694,
+                  1072,
+                  1329,
+                  1155
+                ],
+                "candidate": "Пески глинистые",
+                "score": 0.73354,
+                "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "alternative_score": 0.02258,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески глинистые",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 73%, отрыв 71.1 п.п."
+            },
+            {
+              "y": 1244.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1142.7,
+                  1244.7,
+                  1030,
+                  497,
+                  1005,
+                  1319
+                ],
+                "region_px": [
+                  691,
+                  1078,
+                  1327,
+                  1252
+                ],
+                "candidate": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "score": 0.44252,
+                "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+                "alternative_score": 0.05583,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Песчано-дресвянистые отложения с примесью пеплового материала",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 44%, отрыв 38.7 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            723.5,
+            853.4,
+            887.1,
+            961.6,
+            972.3,
+            993.4,
+            1013.5,
+            1033.3,
+            1073.2,
+            1142.4,
+            1245.2
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7351",
+              "normalized": "7351",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1149.50",
+              "normalized": "1149.50",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "104.4",
+              "normalized": "104.4",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "11.0",
+              "normalized": "11.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                1030,
+                497
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Приложение 23 · обученная модель",
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Окисленные, лимонитизированные",
+              "top_y_px": 1154.5,
+              "bottom_y_px": 1187.5,
+              "color_hex": "#FFFCC7",
+              "legend_color_hex": "#FFFCC7",
+              "source": "Геохимические типы осадков · Папка 3.pdf, стр. 1 · приложение 23 · заливка по обе стороны ствола",
+              "review": true,
+              "review_reason": "У ствола видна узкая окрашенная полоса. Её границы требуют сверки."
+            },
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, хлоритизированные",
+              "top_y_px": 1192.5,
+              "bottom_y_px": 1240.5,
+              "color_hex": "#E4F3F2",
+              "legend_color_hex": "#E4F2F2",
+              "source": "Геохимические типы осадков · Папка 3.pdf, стр. 1 · приложение 23 · заливка по обе стороны ствола",
+              "review": true,
+              "review_reason": "У ствола видна узкая окрашенная полоса. Её границы требуют сверки."
+            }
+          ],
+          "overlay_legend": "appendix23"
+        },
+        {
+          "number": "7321",
+          "elevation_m": 1154.6,
+          "depth_m": 101.1,
+          "water_depth_m": 11.0,
+          "water_label_y": 507.5,
+          "ocr_text": {
+            "number": "7321",
+            "elevation_m": "1154.60",
+            "depth_m": "101.1",
+            "water_depth_m": "11.0"
+          },
+          "mouth_px": [
+            1508,
+            458
+          ],
+          "bottom_px": [
+            1515,
+            1253
+          ],
+          "contacts": [
+            {
+              "y": 739.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  458,
+                  739.0,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1281,
+                  509,
+                  1503,
+                  688
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.72545,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.03632,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 73%, отрыв 68.9 п.п."
+            },
+            {
+              "y": 766.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  739.0,
+                  766.5,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1194,
+                  726,
+                  1828,
+                  833
+                ],
+                "candidate": "Глины",
+                "score": 0.20754,
+                "alternative": "Глинисто-дресвянистые отложения",
+                "alternative_score": 0.06288,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Глины",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 21%, отрыв 14.5 п.п. · требуется сверка"
+            },
+            {
+              "y": 780.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  766.5,
+                  780.5,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1195,
+                  725,
+                  1828,
+                  857
+                ],
+                "candidate": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "score": 0.23259,
+                "alternative": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+                "alternative_score": 0.09298,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Песчано-дресвянистые отложения с примесью пеплового материала",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 23%, отрыв 14.0 п.п. · требуется сверка"
+            },
+            {
+              "y": 811.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  780.5,
+                  811.6,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1195,
+                  780,
+                  1828,
+                  844
+                ],
+                "candidate": "Глины",
+                "score": 0.21842,
+                "alternative": "Глинисто-дресвянистые отложения",
+                "alternative_score": 0.04573,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Глины",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 22%, отрыв 17.3 п.п. · требуется сверка"
+            },
+            {
+              "y": 841.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  811.6,
+                  841.1,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1195,
+                  726,
+                  1828,
+                  854
+                ],
+                "candidate": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "score": 0.27659,
+                "alternative": "Пески глинистые",
+                "alternative_score": 0.13184,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Песчано-дресвянистые отложения с примесью пеплового материала",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 28%, отрыв 14.5 п.п."
+            },
+            {
+              "y": 948.2,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  841.1,
+                  948.2,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1195,
+                  845,
+                  1829,
+                  965
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.1661,
+                "alternative": "Базальты тонко- и мелкопористые",
+                "alternative_score": 0.06226,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 17%, отрыв 10.4 п.п. · требуется сверка"
+            },
+            {
+              "y": 978.2,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  948.2,
+                  978.2,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1196,
+                  943,
+                  1830,
+                  976
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.18173,
+                "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+                "alternative_score": 0.0442,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 18%, отрыв 13.8 п.п. · требуется сверка"
+            },
+            {
+              "y": 1073.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  978.2,
+                  1073.4,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1197,
+                  976,
+                  1830,
+                  1071
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.67928,
+                "alternative": "Супеси",
+                "alternative_score": 0.0293,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Аргиллиты",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 68%, отрыв 65.0 п.п."
+            },
+            {
+              "y": 1145.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1073.4,
+                  1145.6,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1197,
+                  1068,
+                  1831,
+                  1156
+                ],
+                "candidate": "Пески глинистые",
+                "score": 0.8007,
+                "alternative": "Базальты тонко- и мелкопористые",
+                "alternative_score": 0.01106,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески глинистые",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 80%, отрыв 79.0 п.п."
+            },
+            {
+              "y": 1189.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1145.6,
+                  1189.4,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1198,
+                  1094,
+                  1831,
+                  1246
+                ],
+                "candidate": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "score": 0.43222,
+                "alternative": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+                "alternative_score": 0.04746,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Песчано-дресвянистые отложения с примесью пеплового материала",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 43%, отрыв 38.5 п.п."
+            },
+            {
+              "y": 1230.2,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1189.4,
+                  1230.2,
+                  1508,
+                  458,
+                  1515,
+                  1253
+                ],
+                "region_px": [
+                  1198,
+                  1190,
+                  1832,
+                  1252
+                ],
+                "candidate": "Алевролиты",
+                "score": 0.60656,
+                "alternative": "Алевриты",
+                "alternative_score": 0.14415,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевролиты",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 61%, отрыв 46.2 п.п."
+            }
+          ],
+          "ore_intervals": [
+            {
+              "top_depth_m": 89.25,
+              "bottom_depth_m": 90.45,
+              "thickness_m": 1.2,
+              "grade_percent": 0.015,
+              "metal_thickness": 0.0183,
+              "label_text": "89.25-90.45-1.20-0.015-0.0183",
+              "label_px": [
+                1218,
+                1441,
+                421,
+                22
+              ],
+              "category": ">=0.01",
+              "source": "Подпись под стволом и цветной контур",
+              "contour_category": ">=0.01",
+              "contour_top_m": 89.146,
+              "contour_bottom_m": 90.672
+            }
+          ],
+          "contact_candidates_px": [
+            738.5,
+            765.7,
+            779.3,
+            810.4,
+            829.3,
+            840.3,
+            886.5,
+            947.2,
+            978.2,
+            1013.6,
+            1034.0,
+            1052.9,
+            1073.6,
+            1145.1,
+            1188.4,
+            1218.7,
+            1230.7
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7321",
+              "normalized": "7321",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1154.60",
+              "normalized": "1154.60",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "101.1",
+              "normalized": "101.1",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "11.0",
+              "normalized": "11.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                1508,
+                458
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Приложение 23 · обученная модель",
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, хлоритизированные",
+              "top_y_px": 1180.5,
+              "bottom_y_px": 1221.5,
+              "color_hex": "#E5F2F2",
+              "legend_color_hex": "#E4F2F2",
+              "source": "Геохимические типы осадков · Папка 3.pdf, стр. 1 · приложение 23 · заливка по обе стороны ствола",
+              "review": true,
+              "review_reason": "У ствола видна узкая окрашенная полоса. Её границы требуют сверки."
+            }
+          ],
+          "overlay_legend": "appendix23"
+        },
+        {
+          "number": "7350",
+          "elevation_m": 1158.7,
+          "depth_m": 103.7,
+          "water_depth_m": 18.0,
+          "water_label_y": 532.0,
+          "ocr_text": {
+            "number": "7350",
+            "elevation_m": "1158.70",
+            "depth_m": "103.7",
+            "water_depth_m": "18.0"
+          },
+          "mouth_px": [
+            1805,
+            426
+          ],
+          "bottom_px": [
+            1805,
+            1242
+          ],
+          "contacts": [
+            {
+              "y": 742.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  426,
+                  742.9,
+                  1805,
+                  426,
+                  1805,
+                  1242
+                ],
+                "region_px": [
+                  1577,
+                  483,
+                  1799,
+                  686
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.2877,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.10211,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 29%, отрыв 18.6 п.п."
+            },
+            {
+              "y": 844.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  742.9,
+                  844.1,
+                  1805,
+                  426,
+                  1805,
+                  1242
+                ],
+                "region_px": [
+                  1489,
+                  741,
+                  2122,
+                  843
+                ],
+                "candidate": "Глины",
+                "score": 0.44568,
+                "alternative": "Глинисто-дресвянистые отложения",
+                "alternative_score": 0.15967,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Глины",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 45%, отрыв 28.6 п.п."
+            },
+            {
+              "y": 977.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  844.1,
+                  977.8,
+                  1805,
+                  426,
+                  1805,
+                  1242
+                ],
+                "region_px": [
+                  1489,
+                  827,
+                  2122,
+                  975
+                ],
+                "candidate": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+                "score": 0.21771,
+                "alternative": "Базальты тонко- и мелкопористые",
+                "alternative_score": 0.05902,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 22%, отрыв 15.9 п.п. · требуется сверка"
+            },
+            {
+              "y": 1066.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  977.8,
+                  1066.0,
+                  1805,
+                  426,
+                  1805,
+                  1242
+                ],
+                "region_px": [
+                  1489,
+                  981,
+                  2122,
+                  1071
+                ],
+                "candidate": "Аргиллиты",
+                "score": 0.38172,
+                "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+                "alternative_score": 0.10768,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Аргиллиты",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 38%, отрыв 27.4 п.п."
+            },
+            {
+              "y": 1096.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1066.0,
+                  1096.0,
+                  1805,
+                  426,
+                  1805,
+                  1242
+                ],
+                "region_px": [
+                  1489,
+                  1058,
+                  2122,
+                  1146
+                ],
+                "candidate": "Пески глинистые",
+                "score": 0.53233,
+                "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+                "alternative_score": 0.02881,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески глинистые",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 53%, отрыв 50.4 п.п."
+            },
+            {
+              "y": 1138.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1096.0,
+                  1138.4,
+                  1805,
+                  426,
+                  1805,
+                  1242
+                ],
+                "region_px": [
+                  1489,
+                  1028,
+                  2122,
+                  1232
+                ],
+                "candidate": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "score": 0.18326,
+                "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+                "alternative_score": 0.18277,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Песчано-дресвянистые отложения с примесью пеплового материала",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 18%, отрыв 0.0 п.п. · требуется сверка"
+            }
+          ],
+          "ore_intervals": [
+            {
+              "top_depth_m": 65.65,
+              "bottom_depth_m": 66.25,
+              "thickness_m": 0.6,
+              "grade_percent": 0.008,
+              "metal_thickness": 0.0045,
+              "label_text": "65.65-66.25-0.60-0.008-0.0045",
+              "label_px": [
+                1699,
+                1441,
+                421,
+                22
+              ],
+              "category": null,
+              "source": "Подпись под стволом и цветной контур",
+              "contour_category": ">=0.01",
+              "contour_top_m": 65.575,
+              "contour_bottom_m": 66.592,
+              "review_issue": "Цвет контура и содержание в подписи требуют сверки"
+            }
+          ],
+          "contact_candidates_px": [
+            742.9,
+            843.6,
+            886.5,
+            977.1,
+            993.1,
+            1013.2,
+            1033.0,
+            1066.3,
+            1095.3,
+            1135.1
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7350",
+              "normalized": "7350",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1158.70",
+              "normalized": "1158.70",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "103.7",
+              "normalized": "103.7",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "18.0",
+              "normalized": "18.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                1805,
+                426
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Приложение 23 · обученная модель",
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, хлоритизированные",
+              "top_y_px": 1118.5,
+              "bottom_y_px": 1130.5,
+              "color_hex": "#E4F3F2",
+              "legend_color_hex": "#E4F2F2",
+              "source": "Геохимические типы осадков · Папка 3.pdf, стр. 1 · приложение 23 · заливка по обе стороны ствола",
+              "review": true,
+              "review_reason": "У ствола видна узкая окрашенная полоса. Её границы требуют сверки."
+            }
+          ],
+          "overlay_legend": "appendix23"
+        },
+        {
+          "number": "7322",
+          "elevation_m": 1161.9,
+          "depth_m": 100.1,
+          "water_depth_m": 11.0,
+          "water_label_y": 455.5,
+          "ocr_text": {
+            "number": "7322",
+            "elevation_m": "1161.90",
+            "depth_m": "100.1",
+            "water_depth_m": "11.0"
+          },
+          "mouth_px": [
+            2290,
+            400
+          ],
+          "bottom_px": [
+            2302,
+            1188
+          ],
+          "contacts": [
+            {
+              "y": 727.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  400,
+                  727.9,
+                  2290,
+                  400,
+                  2302,
+                  1188
+                ],
+                "region_px": [
+                  2064,
+                  459,
+                  2286,
+                  669
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.49711,
+                "alternative": "Базальты тонко- и мелкопористые",
+                "alternative_score": 0.08691,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 50%, отрыв 41.0 п.п."
+            },
+            {
+              "y": 819.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  727.9,
+                  819.7,
+                  2290,
+                  400,
+                  2302,
+                  1188
+                ],
+                "region_px": [
+                  1979,
+                  730,
+                  2613,
+                  831
+                ],
+                "candidate": "Глины",
+                "score": 0.85563,
+                "alternative": "Глинисто-дресвянистые отложения",
+                "alternative_score": 0.01245,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Глины",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 86%, отрыв 84.3 п.п."
+            },
+            {
+              "y": 911.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  819.7,
+                  911.7,
+                  2290,
+                  400,
+                  2302,
+                  1188
+                ],
+                "region_px": [
+                  1980,
+                  814,
+                  2615,
+                  929
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.25232,
+                "alternative": "Базальты тонко- и мелкопористые",
+                "alternative_score": 0.0774,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 25%, отрыв 17.5 п.п."
+            },
+            {
+              "y": 977.2,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  911.7,
+                  977.2,
+                  2290,
+                  400,
+                  2302,
+                  1188
+                ],
+                "region_px": [
+                  1982,
+                  886,
+                  2616,
+                  975
+                ],
+                "candidate": "Пески глинистые",
+                "score": 0.16076,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.15681,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Пески глинистые",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 16%, отрыв 0.4 п.п. · требуется сверка"
+            },
+            {
+              "y": 1030.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  977.2,
+                  1030.4,
+                  2290,
+                  400,
+                  2302,
+                  1188
+                ],
+                "region_px": [
+                  1983,
+                  951,
+                  2617,
+                  1103
+                ],
+                "candidate": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+                "score": 0.12328,
+                "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "alternative_score": 0.10233,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 12%, отрыв 2.1 п.п. · требуется сверка"
+            },
+            {
+              "y": 1171.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1030.4,
+                  1171.8,
+                  2290,
+                  400,
+                  2302,
+                  1188
+                ],
+                "region_px": [
+                  1984,
+                  988,
+                  2619,
+                  1175
+                ],
+                "candidate": "Коры выветривания пород кристаллического фундамента",
+                "score": 0.30693,
+                "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+                "alternative_score": 0.08736,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Коры выветривания пород кристаллического фундамента",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 31%, отрыв 22.0 п.п."
+            }
+          ],
+          "ore_intervals": [
+            {
+              "category": ">=0.01",
+              "top_depth_m": 68.088,
+              "bottom_depth_m": 68.596,
+              "source": "Цветной контур, приложение 23"
+            },
+            {
+              "top_depth_m": 68.15,
+              "bottom_depth_m": 71.95,
+              "thickness_m": 3.8,
+              "grade_percent": 0.01,
+              "metal_thickness": 0.0361,
+              "label_text": "68.15-71.95-3.8-0.01-0.0361",
+              "label_px": [
+                2107,
+                1310,
+                383,
+                22
+              ],
+              "category": ">=0.01",
+              "source": "Подпись под стволом и цветной контур",
+              "contour_category": ">=0.01",
+              "contour_top_m": 71.264,
+              "contour_bottom_m": 72.153
+            }
+          ],
+          "contact_candidates_px": [
+            727.4,
+            818.7,
+            886.6,
+            910.9,
+            975.0,
+            1029.2,
+            1171.3
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7322",
+              "normalized": "7322",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1161.90",
+              "normalized": "1161.90",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "100.1",
+              "normalized": "100.1",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "11.0",
+              "normalized": "11.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                2290,
+                400
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Приложение 23 · обученная модель",
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, хлоритизированные",
+              "top_y_px": 1014.5,
+              "bottom_y_px": 1023.5,
+              "color_hex": "#E5F3F2",
+              "legend_color_hex": "#E4F2F2",
+              "source": "Геохимические типы осадков · Папка 3.pdf, стр. 1 · приложение 23 · заливка по обе стороны ствола",
+              "review": true
+            }
+          ],
+          "overlay_legend": "appendix23"
+        },
+        {
+          "number": "7323",
+          "elevation_m": 1167.8,
+          "depth_m": 85.6,
+          "water_depth_m": 24.5,
+          "water_label_y": 517.8,
+          "ocr_text": {
+            "number": "7323",
+            "elevation_m": "1167.80",
+            "depth_m": "85.6",
+            "water_depth_m": "24.5"
+          },
+          "mouth_px": [
+            3021,
+            353
+          ],
+          "bottom_px": [
+            3022,
+            1028
+          ],
+          "contacts": [
+            {
+              "y": 717.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  353,
+                  717.0,
+                  3021,
+                  353,
+                  3022,
+                  1028
+                ],
+                "region_px": [
+                  2793,
+                  419,
+                  3015,
+                  651
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.83557,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.00757,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 84%, отрыв 82.8 п.п."
+            },
+            {
+              "y": 781.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  717.0,
+                  781.8,
+                  3021,
+                  353,
+                  3022,
+                  1028
+                ],
+                "region_px": [
+                  2706,
+                  706,
+                  3339,
+                  802
+                ],
+                "candidate": "Глины",
+                "score": 0.7806,
+                "alternative": "Глинисто-дресвянистые отложения",
+                "alternative_score": 0.01926,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Глины",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 78%, отрыв 76.1 п.п."
+            },
+            {
+              "y": 830.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  781.8,
+                  830.1,
+                  3021,
+                  353,
+                  3022,
+                  1028
+                ],
+                "region_px": [
+                  2706,
+                  783,
+                  3339,
+                  869
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.76955,
+                "alternative": "Алевролиты",
+                "alternative_score": 0.11067,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 77%, отрыв 65.9 п.п."
+            },
+            {
+              "y": 899.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  830.1,
+                  899.0,
+                  3021,
+                  353,
+                  3022,
+                  1028
+                ],
+                "region_px": [
+                  2706,
+                  826,
+                  3339,
+                  936
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.19773,
+                "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+                "alternative_score": 0.07617,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 20%, отрыв 12.2 п.п. · требуется сверка"
+            },
+            {
+              "y": 936.2,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  899.0,
+                  936.2,
+                  3021,
+                  353,
+                  3022,
+                  1028
+                ],
+                "region_px": [
+                  2706,
+                  838,
+                  3339,
+                  973
+                ],
+                "candidate": "Алевролиты",
+                "score": 0.25895,
+                "alternative": "Аргиллиты",
+                "alternative_score": 0.15487,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевролиты",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 26%, отрыв 10.4 п.п."
+            },
+            {
+              "y": 982.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix23",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  936.2,
+                  982.9,
+                  3021,
+                  353,
+                  3022,
+                  1028
+                ],
+                "region_px": [
+                  2706,
+                  830,
+                  3339,
+                  1085
+                ],
+                "candidate": "Коры выветривания пород кристаллического фундамента",
+                "score": 0.45418,
+                "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+                "alternative_score": 0.03659,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Коры выветривания пород кристаллического фундамента",
+              "source": "Текстуры из легенды · приложение 23 · доля голосов 45%, отрыв 41.8 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            716.2,
+            780.5,
+            828.9,
+            887.1,
+            899.5,
+            935.7,
+            980.9
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7323",
+              "normalized": "7323",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1167.80",
+              "normalized": "1167.80",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "85.6",
+              "normalized": "85.6",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "24.5",
+              "normalized": "24.5",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                110,
+                887.4999999999997,
+                3437,
+                887.4999999999997
+              ],
+              "y_at_mouth_x_px": 887.4999999999997,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                3021,
+                353
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7634,
+              "label_box_px": [
+                109,
+                866,
+                226,
+                884
+              ]
+            }
+          ],
+          "interpretation": "Автоматическая интерпретация · Приложение 23 · обученная модель",
+          "overlays": [],
+          "overlay_legend": "appendix23"
+        }
+      ]
+    }
+  ],
+  "legend": "appendix23",
+  "rock_method": "auto"
+}

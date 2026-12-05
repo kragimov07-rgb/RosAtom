@@ -18,3 +18,9 @@ Thumbs.db
 desktop.ini
 .DS_Store
 ~$*
+
+# Опциональный ИИ-ревизор и его секреты (не коммитятся)
+llm_reviewer/
+.env
+.env.*
+!.env.example

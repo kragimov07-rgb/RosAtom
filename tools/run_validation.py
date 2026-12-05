@@ -45,7 +45,7 @@ def register_demo(output):
 
 def validation_cases():
     return [
-        ("sample", ROOT/"Разрез_1.jpg", ["--legend","sample_xlsx"], []),
+        ("sample", ROOT/"Разрез_1.jpg", ["--legend","auto"], []),
         ("part1_p01", ROOT/"полная 1 папка .pdf", ["--page","1","--max-dim","4497","--legend","appendix10"],
          [(180,85,3100,920),(130,980,4310,1900),(240,2100,3430,3120)]),
         ("part2_p03", ROOT/"папка 2.pdf", ["--page","3","--max-dim","4200"], [(60,60,4100,1400)]),
@@ -80,8 +80,12 @@ def main(output, only=None, score_only=False):
     if only in (None,"part1_p01") and (output/"part1_p01.json").is_file():
         register_demo(output)
     if only in (None,"sample") and (output/"sample.json").is_file():
-        from sample_catalog import evaluate
-        lithology = evaluate(json.loads((output/"sample.json").read_text(encoding="utf-8")), .25)
+        from check_new_wells import score_contacts
+        import csv
+        with (ROOT/"validation/lithology_sample_visual.csv").open(encoding="utf-8",newline="") as stream:
+            references = list(csv.DictReader(stream))
+        lithology = score_contacts(json.loads((output/"sample.json").read_text(encoding="utf-8")),
+                                  output/"sample.xlsx",references)
         print(lithology, flush=True)
         (output/"lithology.json").write_text(json.dumps(lithology,ensure_ascii=False,indent=2),encoding="utf-8")
 

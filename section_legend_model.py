@@ -23,6 +23,19 @@ def model():
         return {key: data[key] for key in data.files}
 
 
+@lru_cache(maxsize=7)
+def legend_swatches(key):
+    """Названия и образцы BGR в исходном порядке строк выбранной легенды."""
+    if key == "appendix10":
+        path = MODEL_PATH.with_name("appendix10.txt")
+        names = path.read_text(encoding="utf-8").splitlines()
+        atlas = cv2.imdecode(np.frombuffer(path.with_suffix(".png").read_bytes(), np.uint8), cv2.IMREAD_COLOR)
+        return names, np.stack(np.vsplit(atlas, len(names)))
+    with np.load(MODEL_PATH.with_name("new_geology.npz"), allow_pickle=False) as atlas:
+        selected = atlas["sources"] == SOURCES[key]
+        return atlas["names"][selected].tolist(), atlas["bgr"][selected]
+
+
 def legend_layout(page):
     """Миниатюра основной части листа с образцами и расшифровками без рамки и штампа."""
     w, h = page.size
@@ -57,10 +70,11 @@ def match_layout(page, references):
 def identify_archive(path, archive=None):
     path = Path(path)
     if path.suffix.casefold() in (".jpg", ".jpeg"):
-        # У этого учебного растра отдельная XLSX с породами. Она применима только к оригиналу.
+        # На оригинальном листе прямо указано приложение 23. Переименование JPG
+        # сохраняет выбор легенды, другой файл с тем же именем его не наследует.
         with path.open("rb") as stream:
             if hashlib.file_digest(stream,"sha256").hexdigest()=="1efe107ee080d4e078b9dec12b4b3af072f6c56949f8eb92f980414c948ecc7f":
-                return "sample_xlsx"
+                return "appendix23"
     if path.suffix.casefold() != ".pdf" or not LAYOUT_PATH.is_file():
         return None
     archive = open_archive(path) if archive is None else archive
@@ -124,36 +138,56 @@ def predict(image, key, trained=None):
     return predict_patches([image], key, trained)
 
 
-def predict_patches(patches, key, trained=None):
+def patch_class_scores(patches, key, trained=None):
     data = model() if trained is None else trained
     descriptors = [describe(patch, data["vocabulary"]) for patch in patches if patch.size]
     valid = [item for item in descriptors if item.any()]
     if not valid:
-        return None
+        return data[key+"_names"], None
     scores = kernel(np.stack(valid),data[key+"_examples"]) @ data[key+"_weights"]
-    return str(data[key+"_names"][np.argmax(scores.mean(axis=0))])
+    return data[key+"_names"], scores.mean(axis=0)
+
+
+def predict_patches(patches, key, trained=None):
+    names, scores = patch_class_scores(patches, key, trained)
+    return str(names[np.argmax(scores)]) if scores is not None else None
+
+
+def layer_patch_box(image, well, start, end):
+    x1, top = well["mouth_px"]
+    x2, bottom = well["bottom_px"]
+    center = (start+end)/2
+    x = round(x1 + (x2-x1)*(center-top)/(bottom-top))
+    margin = min((end-start)*.20, 4)
+    a = max(0, round(start+margin))
+    b = min(image.shape[0], max(a+1,round(end-margin)))
+    # Каротаж обычно справа. Если слева нет места, берём участок справа.
+    l,r = (max(0,x-190), max(0,x-4)) if x>=40 else (x+4,min(image.shape[1],x+190))
+    return l,a,r,b
+
+
+def layer_patch(image, well, start, end):
+    l,a,r,b = layer_patch_box(image,well,start,end)
+    return image[a:b,l:r]
 
 
 def contacts_for_legend(image, well, key):
-    x1, top = well["mouth_px"]
-    x2, bottom = well["bottom_px"]
+    from section_tectonics import clean_tectonic_patch
+    top, bottom = well["mouth_px"][1], well["bottom_px"][1]
     start = top
     result = []
     for end in sorted(set(well.get("contact_candidates_px", []))):
         if not start < end <= bottom:
             continue
-        center = (start+end)/2
-        x = round(x1 + (x2-x1)*(center-top)/(bottom-top))
+        l,a,r,b = layer_patch_box(image,well,start,end)
         margin = min((end-start)*.20, 4)
-        a = max(0, round(start+margin))
-        b = min(image.shape[0], max(a+1,round(end-margin)))
-        # Каротаж обычно справа. Если слева нет места, берём участок справа.
-        l,r = (max(0,x-190), max(0,x-4)) if x>=40 else (x+4,min(image.shape[1],x+190))
         # У тонкого слоя сдвиг на ширину штриха может обрезать знак штриховки.
         # Три окна используют запас до границ слоя и усредняют оценки пород.
         shift = min(2, round(margin), a, image.shape[0]-b) if b-a < 32 else 0
         offsets = (-shift, 0, shift) if shift else (0,)
-        rock = predict_patches([image[a+i:b+i,l:r] for i in offsets], key)
+        patches = [clean_tectonic_patch(image[a+i:b+i,l:r], (l,a+i,r,b+i), well.get("overlays",()))
+                   for i in offsets]
+        rock = predict_patches(patches, key)
         result.append({"y":end, "lithology":rock, "source":"Модель штриховок · приложение "+key.removeprefix("appendix")})
         start = end
     return result

@@ -1,0 +1,91 @@
+{
+  "code_evaluated": {
+    "section_beds.py": "0a985d5294422b3c825e3b08292dd39fb04cc564673cc3aadd73c2bbbc7ed6d6",
+    "section_cv.py": "b410cef2030e7de16a298521642aec0e48130b6738c680ac0e0dc33acab7f187",
+    "section_calibration.py": "f2729300690a0deb73cc24aa0032cc51aaa68e5799e48768ce1ac2c61014a0df",
+    "section_geology.py": "71098b3440f0bac1a4d9cefb4c4f24d6b39e4e64b6feec8b55a172791f47ab70",
+    "section_synthetic_model.py": "8854ea42a49a4d98148ce5e764582ebdbdfbed43a613be7a52481cdb038d82b0",
+    "section_hatch_match.py": "6e34d63dcc6467a443f2771fec912cc11e9b63ac9e72085b28effe7da14c6b5c",
+    "section_legend_evidence.py": "86cd3c65df9b724b626646bc26f8f9bf902eb1bc0584c9683bc8592583381965",
+    "section_legend_model.py": "4f42aebb876b617d65abdbe5953d489cc8fc7947205206cbef4d6ce15bcde20f",
+    "section_app.py": "81f437f493ee967f807353e2b661f38e4a4e54fd147a7e53807ddc4a2433f94f"
+  },
+  "partial_sheets": {
+    "sample": {
+      "total": 11,
+      "before": 10,
+      "after": 11,
+      "fixed": 1,
+      "lost": 0
+    },
+    "17905_p11": {
+      "total": 4,
+      "before": 4,
+      "after": 4,
+      "fixed": 0,
+      "lost": 0
+    },
+    "17905_p12": {
+      "total": 6,
+      "before": 6,
+      "after": 6,
+      "fixed": 0,
+      "lost": 0
+    },
+    "17905_p14": {
+      "total": 9,
+      "before": 6,
+      "after": 8,
+      "fixed": 2,
+      "lost": 0
+    },
+    "18118_p14": {
+      "total": 8,
+      "before": 7,
+      "after": 5,
+      "fixed": 0,
+      "lost": 2
+    }
+  },
+  "field_crops": {
+    "total": 85,
+    "before": 75,
+    "after": 75,
+    "fixed": 0,
+    "lost": 0
+  },
+  "holdout_17905_p13": {
+    "joint": {
+      "total": 6,
+      "before": 5,
+      "after": 5,
+      "fixed": 0,
+      "lost": 0
+    },
+    "fixed_intervals": {
+      "total": 6,
+      "before": 5,
+      "after": 5,
+      "fixed": 0,
+      "lost": 0
+    }
+  },
+  "geometry_17905_p13": {
+    "before": {
+      "tp": 8,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.7272727272727273,
+      "recall": 1.0,
+      "f1": 0.8421052631578947
+    },
+    "after": {
+      "tp": 8,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.7272727272727273,
+      "recall": 1.0,
+      "f1": 0.8421052631578947
+    }
+  }
+}

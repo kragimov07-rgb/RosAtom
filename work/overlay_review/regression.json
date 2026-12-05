@@ -1,0 +1,37 @@
+{
+  "sample": {
+    "total": 11,
+    "before": 11,
+    "after": 11,
+    "lost": 0,
+    "fixed": 0
+  },
+  "17905_p11": {
+    "total": 4,
+    "before": 4,
+    "after": 4,
+    "lost": 0,
+    "fixed": 0
+  },
+  "17905_p12": {
+    "total": 6,
+    "before": 6,
+    "after": 6,
+    "lost": 0,
+    "fixed": 0
+  },
+  "17905_p14": {
+    "total": 9,
+    "before": 8,
+    "after": 8,
+    "lost": 0,
+    "fixed": 0
+  },
+  "18118_p14": {
+    "total": 8,
+    "before": 6,
+    "after": 7,
+    "lost": 0,
+    "fixed": 1
+  }
+}

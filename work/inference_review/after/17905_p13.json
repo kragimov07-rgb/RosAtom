@@ -1,0 +1,600 @@
+{
+  "image": "..\\..\\..\\17905.pdf",
+  "image_size_px": [
+    4500,
+    2437
+  ],
+  "profiles": [
+    {
+      "name": "Профиль 1",
+      "bounds_px": [
+        90,
+        130,
+        3420,
+        1165
+      ],
+      "vertical_m_per_px": null,
+      "wells": [
+        {
+          "number": "7943",
+          "elevation_m": 1201.0,
+          "depth_m": 92.4,
+          "water_depth_m": null,
+          "water_label_y": null,
+          "ocr_text": {
+            "number": "7943",
+            "elevation_m": "1201.00",
+            "depth_m": "92.4",
+            "water_depth_m": null
+          },
+          "mouth_px": [
+            1560,
+            299
+          ],
+          "bottom_px": [
+            1560,
+            978
+          ],
+          "contacts": [
+            {
+              "y": 309.2,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  299,
+                  309.2,
+                  1560,
+                  299,
+                  1560,
+                  978
+                ],
+                "region_px": [
+                  1268,
+                  299,
+                  1853,
+                  308
+                ],
+                "candidate": "Алевриты",
+                "score": 0.54114,
+                "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "alternative_score": 0.04676,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 54%, отрыв 49.4 п.п."
+            },
+            {
+              "y": 662.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  309.2,
+                  662.6,
+                  1560,
+                  299,
+                  1560,
+                  978
+                ],
+                "region_px": [
+                  1350,
+                  373,
+                  1554,
+                  599
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.98026,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.00097,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 98%, отрыв 97.9 п.п."
+            },
+            {
+              "y": 665.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  662.6,
+                  665.5,
+                  1560,
+                  299,
+                  1560,
+                  978
+                ],
+                "region_px": [
+                  1268,
+                  370,
+                  1269,
+                  371
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false,
+                "review_reason": ""
+              },
+              "lithology": null,
+              "source": "Текстуры из легенды · приложение 30 · требуется сверка"
+            },
+            {
+              "y": 767.3,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  665.5,
+                  767.3,
+                  1560,
+                  299,
+                  1560,
+                  978
+                ],
+                "region_px": [
+                  1268,
+                  663,
+                  1853,
+                  784
+                ],
+                "candidate": "Алевриты",
+                "score": 0.81675,
+                "alternative": "Пески алевритистые",
+                "alternative_score": 0.02045,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 82%, отрыв 79.6 п.п."
+            },
+            {
+              "y": 788.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  767.3,
+                  788.8,
+                  1560,
+                  299,
+                  1560,
+                  978
+                ],
+                "region_px": [
+                  1268,
+                  771,
+                  1853,
+                  789
+                ],
+                "candidate": "Гравелисто-галечные отложения",
+                "score": 0.21705,
+                "alternative": "Диориты",
+                "alternative_score": 0.09456,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Гравелисто-галечные отложения",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 22%, отрыв 12.2 п.п. · требуется сверка"
+            },
+            {
+              "y": 805.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  788.8,
+                  805.9,
+                  1560,
+                  299,
+                  1560,
+                  978
+                ],
+                "region_px": [
+                  1268,
+                  786,
+                  1853,
+                  804
+                ],
+                "candidate": "Алевриты",
+                "score": 0.92276,
+                "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "alternative_score": 0.00386,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 92%, отрыв 91.9 п.п."
+            },
+            {
+              "y": 917.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  805.9,
+                  917.1,
+                  1560,
+                  299,
+                  1560,
+                  978
+                ],
+                "region_px": [
+                  1268,
+                  799,
+                  1853,
+                  944
+                ],
+                "candidate": "Гравелисто-галечные отложения",
+                "score": 0.20153,
+                "alternative": "Пески алевритистые",
+                "alternative_score": 0.07532,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Гравелисто-галечные отложения",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 20%, отрыв 12.6 п.п. · требуется сверка"
+            }
+          ],
+          "ore_intervals": [],
+          "surface_marker_px": [
+            1560,
+            299
+          ],
+          "contact_candidates_px": [
+            309.2,
+            661.8,
+            668.3,
+            712.3,
+            735.2,
+            756.1,
+            765.8,
+            772.0,
+            787.8,
+            790.0,
+            804.7,
+            916.9
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7943",
+              "normalized": "7943",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1201.00",
+              "normalized": "1201.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "92.4",
+              "normalized": "92.4",
+              "method": "Числа на нейтральном растре"
+            }
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 30 · обученная модель"
+        },
+        {
+          "number": "7939",
+          "elevation_m": 1204.0,
+          "depth_m": 109.4,
+          "water_depth_m": null,
+          "water_label_y": null,
+          "ocr_text": {
+            "number": "7939",
+            "elevation_m": "1204.00",
+            "depth_m": "109.4",
+            "water_depth_m": null
+          },
+          "mouth_px": [
+            2926,
+            277
+          ],
+          "bottom_px": [
+            2926,
+            1081
+          ],
+          "contacts": [
+            {
+              "y": 309.2,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  277,
+                  309.2,
+                  2926,
+                  277,
+                  2926,
+                  1081
+                ],
+                "region_px": [
+                  2634,
+                  276,
+                  3219,
+                  307
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.98625,
+                "alternative": "Коры выветривания пород кристаллического фундамента",
+                "alternative_score": 0.0008,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 99%, отрыв 98.5 п.п."
+            },
+            {
+              "y": 644.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  309.2,
+                  644.4,
+                  2926,
+                  277,
+                  2926,
+                  1081
+                ],
+                "region_px": [
+                  2716,
+                  370,
+                  2920,
+                  584
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.96785,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.00158,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 97%, отрыв 96.6 п.п."
+            },
+            {
+              "y": 666.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  644.4,
+                  666.4,
+                  2926,
+                  277,
+                  2926,
+                  1081
+                ],
+                "region_px": [
+                  2634,
+                  640,
+                  3219,
+                  666
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.43285,
+                "alternative": "Туфопесчаники разнозернистые",
+                "alternative_score": 0.04809,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 43%, отрыв 38.5 п.п."
+            },
+            {
+              "y": 734.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  666.4,
+                  734.8,
+                  2926,
+                  277,
+                  2926,
+                  1081
+                ],
+                "region_px": [
+                  2634,
+                  662,
+                  3219,
+                  732
+                ],
+                "candidate": "Алевриты",
+                "score": 0.9551,
+                "alternative": "Пески алевритистые",
+                "alternative_score": 0.00253,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 96%, отрыв 95.3 п.п."
+            },
+            {
+              "y": 761.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  734.8,
+                  761.1,
+                  2926,
+                  277,
+                  2926,
+                  1081
+                ],
+                "region_px": [
+                  2634,
+                  738,
+                  3219,
+                  778
+                ],
+                "candidate": "Пески алевритистые",
+                "score": 0.5606,
+                "alternative": "Пески глинистые",
+                "alternative_score": 0.02808,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески алевритистые",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 56%, отрыв 53.3 п.п."
+            },
+            {
+              "y": 820.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  761.1,
+                  820.9,
+                  2926,
+                  277,
+                  2926,
+                  1081
+                ],
+                "region_px": [
+                  2634,
+                  733,
+                  3219,
+                  892
+                ],
+                "candidate": "Пески алевритистые",
+                "score": 0.60264,
+                "alternative": "Галечно-песчаные отложения",
+                "alternative_score": 0.11115,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески алевритистые",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 60%, отрыв 49.1 п.п."
+            },
+            {
+              "y": 966.3,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  820.9,
+                  966.3,
+                  2926,
+                  277,
+                  2926,
+                  1081
+                ],
+                "region_px": [
+                  2634,
+                  824,
+                  3219,
+                  983
+                ],
+                "candidate": "Гравелисто-галечные отложения",
+                "score": 0.51593,
+                "alternative": "Галечно-песчаные отложения",
+                "alternative_score": 0.06194,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Гравелисто-галечные отложения",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 52%, отрыв 45.4 п.п."
+            },
+            {
+              "y": 1041.3,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  966.3,
+                  1041.3,
+                  2926,
+                  277,
+                  2926,
+                  1081
+                ],
+                "region_px": [
+                  2634,
+                  938,
+                  3219,
+                  1039
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false,
+                "review_reason": ""
+              },
+              "lithology": null,
+              "source": "Текстуры из легенды · приложение 30 · требуется сверка"
+            }
+          ],
+          "ore_intervals": [],
+          "surface_marker_px": [
+            2926,
+            277
+          ],
+          "contact_candidates_px": [
+            309.2,
+            644.4,
+            665.6,
+            671.1,
+            690.3,
+            712.2,
+            733.8,
+            759.6,
+            771.4,
+            819.6,
+            966.3,
+            971.0,
+            1041.3
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7939",
+              "normalized": "7939",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1204.00",
+              "normalized": "1204.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "109.4",
+              "normalized": "109.4",
+              "method": "Числа на нейтральном растре"
+            }
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 30 · обученная модель"
+        }
+      ]
+    }
+  ],
+  "legend": "appendix30",
+  "rock_method": "auto",
+  "pdf_page": 13,
+  "pdf_max_dim": 4500
+}

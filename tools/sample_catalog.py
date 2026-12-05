@@ -1,4 +1,4 @@
-"""Подготовить каталог примеров из предоставленного XLSX и измерить качество по скважинам."""
+"""Воспроизвести отозванный эксперимент с ошибочными ответами организаторов."""
 
 import argparse
 import json
@@ -157,4 +157,8 @@ def evaluate(project, tolerance):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sample_project", type=Path)
-    build(parser.parse_args().sample_project)
+    parser.add_argument("--historical", action="store_true", help="Воспроизвести архивный результат по ошибочной таблице")
+    args = parser.parse_args()
+    if not args.historical:
+        parser.exit(2, "Ответы в Разрез_1.xlsx отозваны. Текущую модель обучает tools/train_synthetic_model.py.\n")
+    build(args.sample_project)

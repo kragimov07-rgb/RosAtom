@@ -172,6 +172,7 @@ def refine_symbols(image, engine, well):
     head_top=max(0,y-70)
     head=ink[head_top:min(height,y+100)]
     best=(.60,None)
+    down_marker = None
     for radius in (4,5,6,7,8,10,12):
         rise=round(radius*2.7)
         symbol=np.zeros((rise+5,2*radius+5),np.uint8)
@@ -183,9 +184,27 @@ def refine_symbols(image, engine, well):
         cx=strip_left+pos[0]+radius+2
         if value>best[0] and abs(cx-x)<25:
             best=(value,(cx,head_top+pos[1]+rise+2))
+    # На части листов вершина треугольника смотрит вниз на поверхность.
+    # Горизонтальный штрих у вершины с двух сторон отличает её от цифр в подписи.
+    for radius in (4,5,6,7,8,10,12):
+        rise = round(2.4*radius)
+        symbol = np.zeros((rise+5,2*radius+5),np.uint8)
+        cv2.polylines(symbol,[np.int32([[2,2],[radius+2,rise+2],[2*radius+2,2]])],True,255,1,cv2.LINE_AA)
+        if min(np.subtract(head.shape,symbol.shape)) < 0:
+            continue
+        scores = cv2.matchTemplate(head,symbol,cv2.TM_CCOEFF_NORMED)
+        for py,px in zip(*np.where(scores>max(.68,best[0]))):
+            cy,cx = int(py+rise+2),int(px+radius+2)
+            sides = [head[cy-2:cy+3,max(0,cx-18):max(0,cx-7)],head[cy-2:cy+3,cx+8:cx+19]]
+            if (abs(cx+strip_left-x)<25 and scores[py,px]>best[0]
+                    and all(s.size and (s.max(axis=0)>29).mean()>=.75 for s in sides)):
+                best = (scores[py,px],(cx+strip_left,cy+head_top))
+                down_marker = best[1]
     if best[1] and best[1][1]<by:
         x,y=best[1]
         well["mouth_px"]=[x,y]
+        if down_marker == best[1]:
+            well["surface_marker_px"] = [x,y]
 
     start=max(0,y+round((by-y)*.45))
     stop=min(height,by+max(80,round((by-y)*2.8)))
@@ -345,7 +364,47 @@ def depth_matches_scale(text, expected):
     return text is not None and float(text)>0 and (expected is None or abs(float(text)-expected)<=max(2,.15*expected))
 
 
-def recover_depth(image, engine, well, scale, ink_threshold=216, *, try_grid=False):
+def printed_depth_on_grid(engine, patch, expected):
+    """Прочитать ряд цифр с общей базовой линией среди диагональной штриховки."""
+    _,labels,stats,_ = cv2.connectedComponentsWithStats(np.uint8(patch<178))
+    digits = [i for i,(x,y,w,h,area) in enumerate(stats[1:],1)
+              if 6 <= h <= 38 and .22*h <= w <= 1.05*h and area >= .23*w*h]
+    seen = set()
+    for i in digits:
+        _,y,_,h,_ = stats[i]
+        group = [j for j in digits if abs(stats[j,1]-y)<=max(2,.15*h)
+                 and abs(stats[j,3]-h)<=max(2,.2*h)]
+        if len(group)<3 or tuple(group) in seen:
+            continue
+        seen.add(tuple(group))
+        ordered = sorted(group,key=lambda j:stats[j,0])
+        if any(stats[b,0]-(stats[a,0]+stats[a,2]) > h for a,b in zip(ordered,ordered[1:])):
+            continue
+        left = stats[ordered[0],0]
+        right = stats[ordered[-1],0]+stats[ordered[-1],2]
+        top = min(stats[j,1] for j in group)
+        bottom = max(stats[j,1]+stats[j,3] for j in group)
+        points = [j for j,(x,dy,w,dh,area) in enumerate(stats[1:],1) if left < x < right
+                  and max(w,dh)<=.4*h and abs(dy+dh-bottom)<=.20*h]
+        if not points:
+            continue
+        mask = np.uint8(np.isin(labels,[*group,*points]))
+        mask = cv2.dilate(mask,np.ones((3,3),np.uint8))
+        line = np.where(mask,patch,255)[max(0,top-2):bottom+2,max(0,left-2):right+2]
+        reads = []
+        for size in (26,36):
+            tile = cv2.resize(line,(round(line.shape[1]*size/line.shape[0]),size),interpolation=cv2.INTER_CUBIC)
+            tile = cv2.copyMakeBorder(tile,3,3,4,4,cv2.BORDER_CONSTANT,value=255)
+            result,_ = engine.text_recognizer([cv2.cvtColor(tile,cv2.COLOR_GRAY2BGR)])
+            if result and result[0][1] >= .72:
+                reads.append(NumericReading(result[0][0],"Цифры под засечкой на штриховке"))
+        if (len(reads)==2 and reads[0]==reads[1] and re.fullmatch(r"\d{1,4}\.\d{1,2}",reads[0])
+                and depth_matches_scale(reads[0],expected)):
+            return reads[0]
+    return None
+
+
+def recover_depth(image, engine, well, scale, ink_threshold=216, *, try_grid=False, crossing_grid=False):
     """Найти засечку с подписью под ней и проверить глубину по соседним стволам."""
     x, y = well["mouth_px"]
     bx, by = well["bottom_px"]
@@ -369,7 +428,12 @@ def recover_depth(image, engine, well, scale, ink_threshold=216, *, try_grid=Fal
         # У засечки ствол подходит сверху, а сразу под ней остаётся просвет до цифр.
         center = slice(max(0,cx-3), cx+4)
         stem = ink[b-14:b,center].any(axis=1).mean()
-        if stem < .75 or ink[b+h:b+h+4,center].any(axis=1).mean() > .5:
+        continues = ink[b+h:b+h+4,center].any(axis=1).mean() > .5
+        if continues and crossing_grid and scale:
+            # Наклонный штрих может пересечь засечку у центра, но при удалении
+            # ниже неё не продолжает ось. Подпись ещё проверяется по высотной шкале.
+            continues = ink[b+h:b+h+8,cx-1:cx+2].any(axis=1).mean() > .65
+        if stem < .75 or continues:
             continue
         true_x, true_y = cx+left, cy+top
         if abs(true_x-x) > max(18, (true_y-y)*.10):
@@ -385,6 +449,8 @@ def recover_depth(image, engine, well, scale, ink_threshold=216, *, try_grid=Fal
         if value is None:
             value = read_decimal_line(engine, label)
         expected = (cy+top-y)*scale if scale else None
+        if crossing_grid and not depth_matches_scale(value,expected):
+            value = printed_depth_on_grid(engine,label,expected)
         if not depth_matches_scale(value, expected):
             for ax,ay,aw,ah in offsets_below_tick(gray,cx,cy,w):
                 value=read_header_line(engine,image,(ax+left,ay+top,aw,ah),False)
@@ -441,7 +507,7 @@ def read_offset_footer(image, engine, well, scale):
     return True
 
 
-def contact_candidates(image, line):
+def contact_candidates(image, line, score_threshold=0.18):
     """Intersect the trunk with continuous neutral strokes supported on both sides."""
     x1, y1, x2, y2 = line
     height = y2 - y1
@@ -476,7 +542,7 @@ def contact_candidates(image, line):
     a,b = side_scores
     score = .35*np.maximum(a,b)+.65*np.minimum(a,b)
     local_max = cv2.dilate(score[:,None],np.ones((5,1),np.uint8)).ravel()
-    peaks = np.flatnonzero((score==local_max)&(score>=.18))
+    peaks = np.flatnonzero((score==local_max)&(score>=score_threshold))
     # У однотонной толстой линии несколько соседних строк могут иметь один максимум.
     groups = np.split(peaks, np.flatnonzero(np.diff(peaks) > 1) + 1) if peaks.size else []
     result = []
@@ -686,9 +752,10 @@ def detect_profile(image, engine, bounds=None):
             recover_water(crop, engine, well)
         contacts=contact_candidates(crop,(*well["mouth_px"],*well["bottom_px"]))
         well["contact_candidates_px"] = [round(y + top, 1) for y in contacts]
-        for field in ("mouth_px", "bottom_px"):
-            well[field][0] += left
-            well[field][1] += top
+        for field in ("mouth_px", "bottom_px", "surface_marker_px"):
+            if field in well:
+                x, y = well[field]
+                well[field] = [x + left, y + top]
         if well["water_label_y"] is not None:
             well["water_label_y"] += top
         well["ocr_evidence"] = {

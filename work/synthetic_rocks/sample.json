@@ -1,0 +1,2793 @@
+{
+  "legend": "appendix23",
+  "tolerance_m": 0.25,
+  "known_map_pixels_per_50m": 394,
+  "reference_sha256": "c38c3508f338382dea4e044720e80233b20f6bdcc940fc7d0cce5d7f598ded4a",
+  "source_sha256": "1efe107ee080d4e078b9dec12b4b3af072f6c56949f8eb92f980414c948ecc7f",
+  "workbook_sha256": "162f0df34e329b65b6477cfe6192f03645deb245d516897e36f4180f118b6571",
+  "summary": {
+    "known": {
+      "reference_count": 78,
+      "predicted_count": 78,
+      "exact_catalog_answers_among_paired": 30,
+      "paired": 78,
+      "original_correct": 26,
+      "synthetic_correct": 0,
+      "both_correct": 0,
+      "both_wrong": 52,
+      "fixed_by_synthetic": 0,
+      "lost_by_synthetic": 26,
+      "synthetic_named_among_paired": 75
+    },
+    "automatic": {
+      "reference_count": 78,
+      "predicted_count": 58,
+      "exact_catalog_answers_among_paired": 21,
+      "paired": 48,
+      "original_correct": 22,
+      "synthetic_correct": 0,
+      "both_correct": 0,
+      "both_wrong": 26,
+      "fixed_by_synthetic": 0,
+      "lost_by_synthetic": 22,
+      "synthetic_named_among_paired": 44
+    }
+  },
+  "wells": {
+    "7320": {
+      "known": {
+        "reference_count": 12,
+        "predicted_count": 12,
+        "exact_catalog_answers_among_paired": 3,
+        "paired": 12,
+        "original_correct": 4,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 8,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 4,
+        "synthetic_named_among_paired": 11
+      },
+      "automatic": {
+        "reference_count": 12,
+        "predicted_count": 11,
+        "exact_catalog_answers_among_paired": 3,
+        "paired": 9,
+        "original_correct": 2,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 7,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 2,
+        "synthetic_named_among_paired": 7
+      }
+    },
+    "7321": {
+      "known": {
+        "reference_count": 18,
+        "predicted_count": 18,
+        "exact_catalog_answers_among_paired": 7,
+        "paired": 18,
+        "original_correct": 9,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 9,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 9,
+        "synthetic_named_among_paired": 17
+      },
+      "automatic": {
+        "reference_count": 18,
+        "predicted_count": 16,
+        "exact_catalog_answers_among_paired": 6,
+        "paired": 15,
+        "original_correct": 9,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 6,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 9,
+        "synthetic_named_among_paired": 14
+      }
+    },
+    "7322": {
+      "known": {
+        "reference_count": 10,
+        "predicted_count": 10,
+        "exact_catalog_answers_among_paired": 4,
+        "paired": 10,
+        "original_correct": 2,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 8,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 2,
+        "synthetic_named_among_paired": 10
+      },
+      "automatic": {
+        "reference_count": 10,
+        "predicted_count": 6,
+        "exact_catalog_answers_among_paired": 3,
+        "paired": 5,
+        "original_correct": 1,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 4,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 1,
+        "synthetic_named_among_paired": 5
+      }
+    },
+    "7323": {
+      "known": {
+        "reference_count": 10,
+        "predicted_count": 10,
+        "exact_catalog_answers_among_paired": 5,
+        "paired": 10,
+        "original_correct": 1,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 9,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 1,
+        "synthetic_named_among_paired": 10
+      },
+      "automatic": {
+        "reference_count": 10,
+        "predicted_count": 6,
+        "exact_catalog_answers_among_paired": 2,
+        "paired": 4,
+        "original_correct": 1,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 3,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 1,
+        "synthetic_named_among_paired": 4
+      }
+    },
+    "7350": {
+      "known": {
+        "reference_count": 11,
+        "predicted_count": 11,
+        "exact_catalog_answers_among_paired": 5,
+        "paired": 11,
+        "original_correct": 3,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 8,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 3,
+        "synthetic_named_among_paired": 11
+      },
+      "automatic": {
+        "reference_count": 11,
+        "predicted_count": 9,
+        "exact_catalog_answers_among_paired": 2,
+        "paired": 6,
+        "original_correct": 3,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 3,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 3,
+        "synthetic_named_among_paired": 6
+      }
+    },
+    "7351": {
+      "known": {
+        "reference_count": 17,
+        "predicted_count": 17,
+        "exact_catalog_answers_among_paired": 6,
+        "paired": 17,
+        "original_correct": 7,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 10,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 7,
+        "synthetic_named_among_paired": 16
+      },
+      "automatic": {
+        "reference_count": 17,
+        "predicted_count": 10,
+        "exact_catalog_answers_among_paired": 5,
+        "paired": 9,
+        "original_correct": 6,
+        "synthetic_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 3,
+        "fixed_by_synthetic": 0,
+        "lost_by_synthetic": 6,
+        "synthetic_named_among_paired": 8
+      }
+    }
+  },
+  "rows": [
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 2,
+      "observed_floor_m": 1121.633333333333,
+      "reference_floor_m": 1121.633333333333,
+      "region_px": [
+        443,
+        533,
+        629,
+        713
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 2,
+      "observed_floor_m": 1115.412765957447,
+      "reference_floor_m": 1115.412765957447,
+      "region_px": [
+        443,
+        721,
+        629,
+        762
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 2,
+      "observed_floor_m": 1114.651063829787,
+      "reference_floor_m": 1114.651063829787,
+      "region_px": [
+        443,
+        767,
+        629,
+        771
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения"
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 2,
+      "observed_floor_m": 1112.492907801418,
+      "reference_floor_m": 1112.492907801418,
+      "region_px": [
+        443,
+        775,
+        629,
+        786
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 2,
+      "observed_floor_m": 1105.637588652482,
+      "reference_floor_m": 1105.637588652482,
+      "region_px": [
+        443,
+        793,
+        629,
+        839
+      ],
+      "reference": "Гранодиориты",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 2,
+      "observed_floor_m": 1094.339007092199,
+      "reference_floor_m": 1094.339007092199,
+      "region_px": [
+        444,
+        847,
+        630,
+        928
+      ],
+      "reference": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 2,
+      "observed_floor_m": 1089.768794326241,
+      "reference_floor_m": 1089.768794326241,
+      "region_px": [
+        444,
+        936,
+        630,
+        964
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 2,
+      "observed_floor_m": 1088.372340425532,
+      "reference_floor_m": 1088.372340425532,
+      "region_px": [
+        444,
+        970,
+        630,
+        977
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения"
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 2,
+      "observed_floor_m": 1084.056028368794,
+      "reference_floor_m": 1084.056028368794,
+      "region_px": [
+        444,
+        983,
+        630,
+        1009
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 2,
+      "observed_floor_m": 1078.978014184397,
+      "reference_floor_m": 1078.978014184397,
+      "region_px": [
+        444,
+        1017,
+        630,
+        1049
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 11,
+      "reference_layer": 11,
+      "xlsx_row": 2,
+      "observed_floor_m": 1076.312056737589,
+      "reference_floor_m": 1076.312056737589,
+      "region_px": [
+        444,
+        1057,
+        630,
+        1070
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 12,
+      "reference_layer": 12,
+      "xlsx_row": 2,
+      "observed_floor_m": 1068.948936170213,
+      "reference_floor_m": 1068.948936170213,
+      "region_px": [
+        444,
+        1078,
+        630,
+        1128
+      ],
+      "reference": "Граниты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 2,
+      "observed_floor_m": 1121.5826,
+      "reference_floor_m": 1121.633333333333,
+      "region_px": [
+        443,
+        533,
+        629,
+        713
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 3,
+      "xlsx_row": 2,
+      "observed_floor_m": 1114.6511,
+      "reference_floor_m": 1114.651063829787,
+      "region_px": [
+        443,
+        721,
+        629,
+        768
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": 5,
+      "xlsx_row": 2,
+      "observed_floor_m": 1105.5233,
+      "reference_floor_m": 1105.637588652482,
+      "region_px": [
+        443,
+        776,
+        629,
+        840
+      ],
+      "reference": "Гранодиориты",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Песчано-дресвянистые отложения с примесью пеплового материала"
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": 6,
+      "xlsx_row": 2,
+      "observed_floor_m": 1094.2882,
+      "reference_floor_m": 1094.339007092199,
+      "region_px": [
+        444,
+        848,
+        630,
+        928
+      ],
+      "reference": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": 8,
+      "xlsx_row": 2,
+      "observed_floor_m": 1088.3977,
+      "reference_floor_m": 1088.372340425532,
+      "region_px": [
+        444,
+        936,
+        630,
+        975
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": 9,
+      "xlsx_row": 2,
+      "observed_floor_m": 1083.9291,
+      "reference_floor_m": 1084.056028368794,
+      "region_px": [
+        444,
+        983,
+        630,
+        1010
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 7,
+      "reference_layer": null,
+      "xlsx_row": 2,
+      "observed_floor_m": 1081.4916,
+      "reference_floor_m": null,
+      "region_px": [
+        444,
+        1018,
+        630,
+        1029
+      ],
+      "reference": null,
+      "matched_floor": false,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 8,
+      "reference_layer": 10,
+      "xlsx_row": 2,
+      "observed_floor_m": 1078.9018,
+      "reference_floor_m": 1078.978014184397,
+      "region_px": [
+        444,
+        1037,
+        630,
+        1050
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 9,
+      "reference_layer": 11,
+      "xlsx_row": 2,
+      "observed_floor_m": 1076.2486,
+      "reference_floor_m": 1076.312056737589,
+      "region_px": [
+        444,
+        1058,
+        630,
+        1070
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 10,
+      "reference_layer": 12,
+      "xlsx_row": 2,
+      "observed_floor_m": 1068.8347,
+      "reference_floor_m": 1068.948936170213,
+      "region_px": [
+        444,
+        1078,
+        630,
+        1129
+      ],
+      "reference": "Граниты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 11,
+      "reference_layer": null,
+      "xlsx_row": 2,
+      "observed_floor_m": 1060.5067,
+      "reference_floor_m": null,
+      "region_px": [
+        444,
+        1137,
+        630,
+        1194
+      ],
+      "reference": null,
+      "matched_floor": false,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Гранодиориты"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 3,
+      "observed_floor_m": 1120.818681318681,
+      "reference_floor_m": 1120.818681318681,
+      "region_px": [
+        837,
+        501,
+        1023,
+        719
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 3,
+      "observed_floor_m": 1120.181318681319,
+      "reference_floor_m": 1120.181318681319,
+      "region_px": [
+        833,
+        724,
+        1019,
+        727
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 3,
+      "observed_floor_m": 1119.798901098901,
+      "reference_floor_m": 1119.798901098901,
+      "region_px": [
+        833,
+        729,
+        1019,
+        730
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Коры выветривания пород кристаллического фундамента"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 3,
+      "observed_floor_m": 1116.102197802198,
+      "reference_floor_m": 1116.102197802198,
+      "region_px": [
+        832,
+        735,
+        1018,
+        756
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 3,
+      "observed_floor_m": 1114.445054945055,
+      "reference_floor_m": 1114.445054945055,
+      "region_px": [
+        832,
+        763,
+        1018,
+        771
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 3,
+      "observed_floor_m": 1113.68021978022,
+      "reference_floor_m": 1113.68021978022,
+      "region_px": [
+        832,
+        774,
+        1018,
+        778
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Гнейсы биотитовые, биотит-амфиболовые, амфиболиты"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 3,
+      "observed_floor_m": 1112.023076923077,
+      "reference_floor_m": 1112.023076923077,
+      "region_px": [
+        831,
+        782,
+        1017,
+        790
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 3,
+      "observed_floor_m": 1107.943956043956,
+      "reference_floor_m": 1107.943956043956,
+      "region_px": [
+        831,
+        796,
+        1017,
+        820
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 3,
+      "observed_floor_m": 1104.374725274725,
+      "reference_floor_m": 1104.374725274725,
+      "region_px": [
+        830,
+        828,
+        1016,
+        849
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 3,
+      "observed_floor_m": 1090.607692307692,
+      "reference_floor_m": 1090.607692307692,
+      "region_px": [
+        828,
+        857,
+        1014,
+        957
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 11,
+      "reference_layer": 11,
+      "xlsx_row": 3,
+      "observed_floor_m": 1089.078021978022,
+      "reference_floor_m": 1089.078021978022,
+      "region_px": [
+        826,
+        963,
+        1012,
+        971
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 12,
+      "reference_layer": 12,
+      "xlsx_row": 3,
+      "observed_floor_m": 1086.401098901099,
+      "reference_floor_m": 1086.401098901099,
+      "region_px": [
+        825,
+        977,
+        1011,
+        990
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 13,
+      "reference_layer": 13,
+      "xlsx_row": 3,
+      "observed_floor_m": 1081.302197802198,
+      "reference_floor_m": 1081.302197802198,
+      "region_px": [
+        824,
+        998,
+        1010,
+        1030
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 14,
+      "reference_layer": 14,
+      "xlsx_row": 3,
+      "observed_floor_m": 1076.203296703297,
+      "reference_floor_m": 1076.203296703297,
+      "region_px": [
+        823,
+        1038,
+        1009,
+        1071
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 15,
+      "reference_layer": 15,
+      "xlsx_row": 3,
+      "observed_floor_m": 1067.535164835165,
+      "reference_floor_m": 1067.535164835165,
+      "region_px": [
+        821,
+        1079,
+        1007,
+        1139
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 16,
+      "reference_layer": 16,
+      "xlsx_row": 3,
+      "observed_floor_m": 1058.612087912088,
+      "reference_floor_m": 1058.612087912088,
+      "region_px": [
+        819,
+        1147,
+        1005,
+        1209
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Песчано-дресвянистые отложения с примесью пеплового материала"
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 17,
+      "reference_layer": 17,
+      "xlsx_row": 3,
+      "observed_floor_m": 1054.660439560439,
+      "reference_floor_m": 1054.660439560439,
+      "region_px": [
+        818,
+        1217,
+        1004,
+        1240
+      ],
+      "reference": "Гранодиориты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Глинисто-песчано-дресвянистые отложения (хлидолиты)"
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 3,
+      "observed_floor_m": 1120.7328,
+      "reference_floor_m": 1120.818681318681,
+      "region_px": [
+        837,
+        501,
+        1023,
+        720
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 9,
+      "xlsx_row": 3,
+      "observed_floor_m": 1104.2346,
+      "reference_floor_m": 1104.374725274725,
+      "region_px": [
+        831,
+        728,
+        1017,
+        849
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Песчано-дресвянистые отложения с примесью пеплового материала"
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": 10,
+      "xlsx_row": 3,
+      "observed_floor_m": 1090.4924,
+      "reference_floor_m": 1090.607692307692,
+      "region_px": [
+        828,
+        857,
+        1014,
+        958
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": 11,
+      "xlsx_row": 3,
+      "observed_floor_m": 1089.1334,
+      "reference_floor_m": 1089.078021978022,
+      "region_px": [
+        826,
+        964,
+        1012,
+        970
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": 12,
+      "xlsx_row": 3,
+      "observed_floor_m": 1086.4536,
+      "reference_floor_m": 1086.401098901099,
+      "region_px": [
+        825,
+        976,
+        1011,
+        989
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": null,
+      "xlsx_row": 3,
+      "observed_floor_m": 1083.9007,
+      "reference_floor_m": null,
+      "region_px": [
+        825,
+        997,
+        1011,
+        1010
+      ],
+      "reference": null,
+      "matched_floor": false,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 7,
+      "reference_layer": 13,
+      "xlsx_row": 3,
+      "observed_floor_m": 1081.386,
+      "reference_floor_m": 1081.302197802198,
+      "region_px": [
+        824,
+        1017,
+        1010,
+        1029
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 8,
+      "reference_layer": 14,
+      "xlsx_row": 3,
+      "observed_floor_m": 1076.3184,
+      "reference_floor_m": 1076.203296703297,
+      "region_px": [
+        823,
+        1037,
+        1009,
+        1069
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 9,
+      "reference_layer": 15,
+      "xlsx_row": 3,
+      "observed_floor_m": 1067.5295,
+      "reference_floor_m": 1067.535164835165,
+      "region_px": [
+        821,
+        1077,
+        1007,
+        1138
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 10,
+      "reference_layer": 17,
+      "xlsx_row": 3,
+      "observed_floor_m": 1054.4731,
+      "reference_floor_m": 1054.660439560439,
+      "region_px": [
+        819,
+        1146,
+        1005,
+        1241
+      ],
+      "reference": "Гранодиориты",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Песчано-дресвянистые отложения с примесью пеплового материала"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 4,
+      "observed_floor_m": 1119.074937027708,
+      "reference_floor_m": 1119.074937027708,
+      "region_px": [
+        1319,
+        462,
+        1505,
+        734
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 4,
+      "observed_floor_m": 1115.637027707809,
+      "reference_floor_m": 1115.637027707809,
+      "region_px": [
+        1321,
+        742,
+        1507,
+        761
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 4,
+      "observed_floor_m": 1113.854408060453,
+      "reference_floor_m": 1113.854408060453,
+      "region_px": [
+        1321,
+        768,
+        1507,
+        776
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Диориты"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 4,
+      "observed_floor_m": 1109.90717884131,
+      "reference_floor_m": 1109.90717884131,
+      "region_px": [
+        1321,
+        783,
+        1507,
+        806
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 4,
+      "observed_floor_m": 1107.997229219143,
+      "reference_floor_m": 1107.997229219143,
+      "region_px": [
+        1321,
+        813,
+        1507,
+        822
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 4,
+      "observed_floor_m": 1107.61523929471,
+      "reference_floor_m": 1107.61523929471,
+      "region_px": [
+        1321,
+        826,
+        1507,
+        828
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Базальты крупнопористые, пузыристые, шлаковидные"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 4,
+      "observed_floor_m": 1106.087279596977,
+      "reference_floor_m": 1106.087279596977,
+      "region_px": [
+        1321,
+        831,
+        1507,
+        838
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 4,
+      "observed_floor_m": 1092.462972292191,
+      "reference_floor_m": 1092.462972292191,
+      "region_px": [
+        1322,
+        844,
+        1508,
+        944
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 4,
+      "observed_floor_m": 1090.935012594458,
+      "reference_floor_m": 1090.935012594458,
+      "region_px": [
+        1322,
+        950,
+        1508,
+        957
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 4,
+      "observed_floor_m": 1088.643073047859,
+      "reference_floor_m": 1088.643073047859,
+      "region_px": [
+        1322,
+        963,
+        1508,
+        974
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 11,
+      "reference_layer": 11,
+      "xlsx_row": 4,
+      "observed_floor_m": 1084.05919395466,
+      "reference_floor_m": 1084.05919395466,
+      "region_px": [
+        1323,
+        982,
+        1509,
+        1010
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 12,
+      "reference_layer": 12,
+      "xlsx_row": 4,
+      "observed_floor_m": 1078.965994962216,
+      "reference_floor_m": 1078.965994962216,
+      "region_px": [
+        1323,
+        1018,
+        1509,
+        1050
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 13,
+      "reference_layer": 13,
+      "xlsx_row": 4,
+      "observed_floor_m": 1076.419395465995,
+      "reference_floor_m": 1076.419395465995,
+      "region_px": [
+        1323,
+        1058,
+        1509,
+        1070
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 14,
+      "reference_layer": 14,
+      "xlsx_row": 4,
+      "observed_floor_m": 1074.891435768262,
+      "reference_floor_m": 1074.891435768262,
+      "region_px": [
+        1323,
+        1076,
+        1509,
+        1084
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 15,
+      "reference_layer": 15,
+      "xlsx_row": 4,
+      "observed_floor_m": 1067.251637279597,
+      "reference_floor_m": 1067.251637279597,
+      "region_px": [
+        1324,
+        1090,
+        1510,
+        1142
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 16,
+      "reference_layer": 16,
+      "xlsx_row": 4,
+      "observed_floor_m": 1061.77644836272,
+      "reference_floor_m": 1061.77644836272,
+      "region_px": [
+        1324,
+        1150,
+        1510,
+        1185
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 17,
+      "reference_layer": 17,
+      "xlsx_row": 4,
+      "observed_floor_m": 1057.956549118388,
+      "reference_floor_m": 1057.956549118388,
+      "region_px": [
+        1325,
+        1193,
+        1511,
+        1216
+      ],
+      "reference": "Алевриты с фрагментами растительной органики",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 18,
+      "reference_layer": 18,
+      "xlsx_row": 4,
+      "observed_floor_m": 1056.555919395466,
+      "reference_floor_m": 1056.555919395466,
+      "region_px": [
+        1325,
+        1222,
+        1511,
+        1228
+      ],
+      "reference": "Пески разнозернистые, с прослоями алевритистых",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Гнейсы биотитовые, биотит-амфиболовые, амфиболиты"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 4,
+      "observed_floor_m": 1118.9289,
+      "reference_floor_m": 1119.074937027708,
+      "region_px": [
+        1319,
+        462,
+        1505,
+        734
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 4,
+      "observed_floor_m": 1115.4698,
+      "reference_floor_m": 1115.637027707809,
+      "region_px": [
+        1321,
+        742,
+        1507,
+        762
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 4,
+      "observed_floor_m": 1113.7403,
+      "reference_floor_m": 1113.854408060453,
+      "region_px": [
+        1321,
+        768,
+        1507,
+        777
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 4,
+      "observed_floor_m": 1109.7854,
+      "reference_floor_m": 1109.90717884131,
+      "region_px": [
+        1321,
+        783,
+        1507,
+        806
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": 6,
+      "xlsx_row": 4,
+      "observed_floor_m": 1107.3818,
+      "reference_floor_m": 1107.61523929471,
+      "region_px": [
+        1321,
+        814,
+        1507,
+        826
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": 7,
+      "xlsx_row": 4,
+      "observed_floor_m": 1105.983,
+      "reference_floor_m": 1106.087279596977,
+      "region_px": [
+        1321,
+        832,
+        1507,
+        838
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 7,
+      "reference_layer": 8,
+      "xlsx_row": 4,
+      "observed_floor_m": 1092.3885,
+      "reference_floor_m": 1092.462972292191,
+      "region_px": [
+        1322,
+        844,
+        1508,
+        943
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 8,
+      "reference_layer": 10,
+      "xlsx_row": 4,
+      "observed_floor_m": 1088.4463,
+      "reference_floor_m": 1088.643073047859,
+      "region_px": [
+        1322,
+        951,
+        1508,
+        974
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 9,
+      "reference_layer": 11,
+      "xlsx_row": 4,
+      "observed_floor_m": 1083.9445,
+      "reference_floor_m": 1084.05919395466,
+      "region_px": [
+        1323,
+        982,
+        1509,
+        1010
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 10,
+      "reference_layer": null,
+      "xlsx_row": 4,
+      "observed_floor_m": 1081.3502,
+      "reference_floor_m": null,
+      "region_px": [
+        1323,
+        1018,
+        1509,
+        1030
+      ],
+      "reference": null,
+      "matched_floor": false,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 11,
+      "reference_layer": 12,
+      "xlsx_row": 4,
+      "observed_floor_m": 1078.9467,
+      "reference_floor_m": 1078.965994962216,
+      "region_px": [
+        1323,
+        1038,
+        1509,
+        1049
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Гнейсы биотитовые, биотит-амфиболовые, амфиболиты"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 12,
+      "reference_layer": 13,
+      "xlsx_row": 4,
+      "observed_floor_m": 1076.3143,
+      "reference_floor_m": 1076.419395465995,
+      "region_px": [
+        1323,
+        1057,
+        1509,
+        1070
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 13,
+      "reference_layer": 15,
+      "xlsx_row": 4,
+      "observed_floor_m": 1067.2216,
+      "reference_floor_m": 1067.251637279597,
+      "region_px": [
+        1324,
+        1078,
+        1510,
+        1141
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 14,
+      "reference_layer": 16,
+      "xlsx_row": 4,
+      "observed_floor_m": 1061.7152,
+      "reference_floor_m": 1061.77644836272,
+      "region_px": [
+        1324,
+        1149,
+        1510,
+        1184
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 15,
+      "reference_layer": 17,
+      "xlsx_row": 4,
+      "observed_floor_m": 1057.8619,
+      "reference_floor_m": 1057.956549118388,
+      "region_px": [
+        1325,
+        1192,
+        1511,
+        1215
+      ],
+      "reference": "Алевриты с фрагментами растительной органики",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 16,
+      "reference_layer": 18,
+      "xlsx_row": 4,
+      "observed_floor_m": 1056.3359,
+      "reference_floor_m": 1056.555919395466,
+      "region_px": [
+        1325,
+        1221,
+        1511,
+        1228
+      ],
+      "reference": "Пески разнозернистые, с прослоями алевритистых",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 5,
+      "observed_floor_m": 1118.541666666667,
+      "reference_floor_m": 1118.541666666667,
+      "region_px": [
+        1615,
+        430,
+        1801,
+        738
+      ],
+      "reference": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 5,
+      "observed_floor_m": 1114.09375,
+      "reference_floor_m": 1114.09375,
+      "region_px": [
+        1615,
+        746,
+        1801,
+        773
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 5,
+      "observed_floor_m": 1107.358333333333,
+      "reference_floor_m": 1107.358333333333,
+      "region_px": [
+        1615,
+        781,
+        1801,
+        827
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 5,
+      "observed_floor_m": 1105.70625,
+      "reference_floor_m": 1105.70625,
+      "region_px": [
+        1615,
+        833,
+        1801,
+        841
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Гнейсы биотитовые, биотит-амфиболовые, амфиболиты"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 5,
+      "observed_floor_m": 1093.252083333333,
+      "reference_floor_m": 1093.252083333333,
+      "region_px": [
+        1615,
+        848,
+        1801,
+        938
+      ],
+      "reference": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 5,
+      "observed_floor_m": 1088.677083333333,
+      "reference_floor_m": 1088.677083333333,
+      "region_px": [
+        1615,
+        946,
+        1801,
+        974
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 5,
+      "observed_floor_m": 1077.49375,
+      "reference_floor_m": 1077.49375,
+      "region_px": [
+        1615,
+        982,
+        1801,
+        1062
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 5,
+      "observed_floor_m": 1073.554166666667,
+      "reference_floor_m": 1073.554166666667,
+      "region_px": [
+        1615,
+        1070,
+        1801,
+        1093
+      ],
+      "reference": "Пески разнозернистые, с прослоями алевритистых",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 5,
+      "observed_floor_m": 1071.775,
+      "reference_floor_m": 1071.775,
+      "region_px": [
+        1615,
+        1100,
+        1801,
+        1108
+      ],
+      "reference": "Алевриты с фрагментами растительной органики",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 5,
+      "observed_floor_m": 1068.470833333333,
+      "reference_floor_m": 1068.470833333333,
+      "region_px": [
+        1615,
+        1115,
+        1801,
+        1133
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 11,
+      "reference_layer": 11,
+      "xlsx_row": 5,
+      "observed_floor_m": 1068.089583333333,
+      "reference_floor_m": 1068.089583333333,
+      "region_px": [
+        1615,
+        1138,
+        1801,
+        1139
+      ],
+      "reference": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+      "matched_floor": true,
+      "original": "Кора выветривания диоритов",
+      "synthetic": "Коры выветривания пород кристаллического фундамента"
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 5,
+      "observed_floor_m": 1118.4273,
+      "reference_floor_m": 1118.541666666667,
+      "region_px": [
+        1615,
+        430,
+        1801,
+        739
+      ],
+      "reference": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 4,
+      "xlsx_row": 5,
+      "observed_floor_m": 1105.63,
+      "reference_floor_m": 1105.70625,
+      "region_px": [
+        1615,
+        747,
+        1801,
+        840
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": 6,
+      "xlsx_row": 5,
+      "observed_floor_m": 1088.6644,
+      "reference_floor_m": 1088.677083333333,
+      "region_px": [
+        1615,
+        848,
+        1801,
+        973
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем"
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": null,
+      "xlsx_row": 5,
+      "observed_floor_m": 1086.631,
+      "reference_floor_m": null,
+      "region_px": [
+        1615,
+        980,
+        1801,
+        990
+      ],
+      "reference": null,
+      "matched_floor": false,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": null,
+      "xlsx_row": 5,
+      "observed_floor_m": 1084.0767,
+      "reference_floor_m": null,
+      "region_px": [
+        1615,
+        997,
+        1801,
+        1009
+      ],
+      "reference": null,
+      "matched_floor": false,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Гнейсы биотитовые, биотит-амфиболовые, амфиболиты"
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": null,
+      "xlsx_row": 5,
+      "observed_floor_m": 1081.5604,
+      "reference_floor_m": null,
+      "region_px": [
+        1615,
+        1017,
+        1801,
+        1029
+      ],
+      "reference": null,
+      "matched_floor": false,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": null
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 5,
+      "observed_floor_m": 1077.3285,
+      "reference_floor_m": 1077.49375,
+      "region_px": [
+        1615,
+        1037,
+        1801,
+        1062
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Аргиллиты"
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 5,
+      "observed_floor_m": 1073.6431,
+      "reference_floor_m": 1073.554166666667,
+      "region_px": [
+        1615,
+        1070,
+        1801,
+        1091
+      ],
+      "reference": "Пески разнозернистые, с прослоями алевритистых",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 9,
+      "reference_layer": 10,
+      "xlsx_row": 5,
+      "observed_floor_m": 1068.5852,
+      "reference_floor_m": 1068.470833333333,
+      "region_px": [
+        1615,
+        1099,
+        1801,
+        1131
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 6,
+      "observed_floor_m": 1120.329808917198,
+      "reference_floor_m": 1120.329808917198,
+      "region_px": [
+        2102,
+        404,
+        2288,
+        724
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 6,
+      "observed_floor_m": 1108.725859872612,
+      "reference_floor_m": 1108.725859872612,
+      "region_px": [
+        2106,
+        732,
+        2292,
+        815
+      ],
+      "reference": "Граниты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 6,
+      "observed_floor_m": 1096.866878980892,
+      "reference_floor_m": 1096.866878980892,
+      "region_px": [
+        2107,
+        823,
+        2293,
+        908
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 6,
+      "observed_floor_m": 1088.705859872612,
+      "reference_floor_m": 1088.705859872612,
+      "region_px": [
+        2108,
+        916,
+        2294,
+        973
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 6,
+      "observed_floor_m": 1086.665605095541,
+      "reference_floor_m": 1086.665605095541,
+      "region_px": [
+        2109,
+        980,
+        2295,
+        990
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Коры выветривания пород кристаллического фундамента"
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 6,
+      "observed_floor_m": 1082.585095541401,
+      "reference_floor_m": 1082.585095541401,
+      "region_px": [
+        2109,
+        997,
+        2295,
+        1021
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 6,
+      "observed_floor_m": 1081.82,
+      "reference_floor_m": 1081.82,
+      "region_px": [
+        2110,
+        1026,
+        2296,
+        1030
+      ],
+      "reference": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Гранодиориты"
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 6,
+      "observed_floor_m": 1081.437452229299,
+      "reference_floor_m": 1081.437452229299,
+      "region_px": [
+        2110,
+        1032,
+        2296,
+        1033
+      ],
+      "reference": "Кора выветривания диоритов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Коры выветривания пород кристаллического фундамента"
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 6,
+      "observed_floor_m": 1078.122038216561,
+      "reference_floor_m": 1078.122038216561,
+      "region_px": [
+        2110,
+        1038,
+        2296,
+        1056
+      ],
+      "reference": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Пески глинистые"
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 6,
+      "observed_floor_m": 1063.585222929936,
+      "reference_floor_m": 1063.585222929936,
+      "region_px": [
+        2111,
+        1064,
+        2297,
+        1171
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые"
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 6,
+      "observed_floor_m": 1120.3102,
+      "reference_floor_m": 1120.329808917198,
+      "region_px": [
+        2102,
+        404,
+        2288,
+        723
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 6,
+      "observed_floor_m": 1108.7123,
+      "reference_floor_m": 1108.725859872612,
+      "region_px": [
+        2106,
+        731,
+        2292,
+        815
+      ],
+      "reference": "Граниты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 6,
+      "observed_floor_m": 1097.0001,
+      "reference_floor_m": 1096.866878980892,
+      "region_px": [
+        2107,
+        823,
+        2293,
+        907
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 6,
+      "observed_floor_m": 1088.8575,
+      "reference_floor_m": 1088.705859872612,
+      "region_px": [
+        2108,
+        915,
+        2294,
+        971
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": 7,
+      "xlsx_row": 6,
+      "observed_floor_m": 1081.9724,
+      "reference_floor_m": 1081.82,
+      "region_px": [
+        2109,
+        979,
+        2295,
+        1025
+      ],
+      "reference": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем"
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": null,
+      "xlsx_row": 6,
+      "observed_floor_m": 1063.9214,
+      "reference_floor_m": null,
+      "region_px": [
+        2111,
+        1033,
+        2297,
+        1167
+      ],
+      "reference": null,
+      "matched_floor": false,
+      "original": "Пески разнозернистые, с прослоями алевритистых",
+      "synthetic": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые"
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 7,
+      "observed_floor_m": 1154.826448736998,
+      "reference_floor_m": 1154.826448736998,
+      "region_px": [
+        2831,
+        357,
+        3017,
+        451
+      ],
+      "reference": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 7,
+      "observed_floor_m": 1134.730163447251,
+      "reference_floor_m": 1134.730163447251,
+      "region_px": [
+        2831,
+        459,
+        3017,
+        610
+      ],
+      "reference": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 7,
+      "observed_floor_m": 1121.629420505201,
+      "reference_floor_m": 1121.629420505201,
+      "region_px": [
+        2831,
+        618,
+        3017,
+        713
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 7,
+      "observed_floor_m": 1117.686478454681,
+      "reference_floor_m": 1117.686478454681,
+      "region_px": [
+        2832,
+        721,
+        3018,
+        744
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 7,
+      "observed_floor_m": 1113.361961367013,
+      "reference_floor_m": 1113.361961367013,
+      "region_px": [
+        2832,
+        752,
+        3018,
+        778
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 7,
+      "observed_floor_m": 1107.129569093611,
+      "reference_floor_m": 1107.129569093611,
+      "region_px": [
+        2832,
+        786,
+        3018,
+        827
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 7,
+      "observed_floor_m": 1098.353343239227,
+      "reference_floor_m": 1098.353343239227,
+      "region_px": [
+        2832,
+        835,
+        3018,
+        896
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 7,
+      "observed_floor_m": 1094.283209509658,
+      "reference_floor_m": 1094.283209509658,
+      "region_px": [
+        2832,
+        904,
+        3018,
+        928
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 7,
+      "observed_floor_m": 1093.774442793462,
+      "reference_floor_m": 1093.774442793462,
+      "region_px": [
+        2832,
+        933,
+        3018,
+        936
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 7,
+      "observed_floor_m": 1093.392867756315,
+      "reference_floor_m": 1093.392867756315,
+      "region_px": [
+        2832,
+        937,
+        3018,
+        939
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 3,
+      "xlsx_row": 7,
+      "observed_floor_m": 1121.7409,
+      "reference_floor_m": 1121.629420505201,
+      "region_px": [
+        2831,
+        357,
+        3017,
+        712
+      ],
+      "reference": "Пески разнозернистые слабосвязанные",
+      "matched_floor": true,
+      "original": "Кора выветривания гранитов",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 5,
+      "xlsx_row": 7,
+      "observed_floor_m": 1113.5867,
+      "reference_floor_m": 1113.361961367013,
+      "region_px": [
+        2832,
+        720,
+        3018,
+        776
+      ],
+      "reference": "Кора выветривания гранитов",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Глины"
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": null,
+      "xlsx_row": 7,
+      "observed_floor_m": 1107.4488,
+      "reference_floor_m": null,
+      "region_px": [
+        2832,
+        784,
+        3018,
+        825
+      ],
+      "reference": null,
+      "matched_floor": false,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Базальты массивные тонкозернистые и скрытокристаллические"
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": 7,
+      "xlsx_row": 7,
+      "observed_floor_m": 1098.4957,
+      "reference_floor_m": 1098.353343239227,
+      "region_px": [
+        2832,
+        833,
+        3018,
+        896
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Пески, песчаники разнозернистые слабосвязанные"
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": 9,
+      "xlsx_row": 7,
+      "observed_floor_m": 1093.905,
+      "reference_floor_m": 1093.774442793462,
+      "region_px": [
+        2832,
+        904,
+        3018,
+        932
+      ],
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Алевролиты"
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": null,
+      "xlsx_row": 7,
+      "observed_floor_m": 1088.173,
+      "reference_floor_m": null,
+      "region_px": [
+        2832,
+        940,
+        3018,
+        977
+      ],
+      "reference": null,
+      "matched_floor": false,
+      "original": "Пески разнозернистые слабосвязанные",
+      "synthetic": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые"
+    }
+  ],
+  "weights_sha256": "6cb8a3cd3b2f05f3e3db1681109d6d97bd7d2864cbddc008cb46050582828e31"
+}

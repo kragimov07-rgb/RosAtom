@@ -15,7 +15,7 @@ from packaging.utils import canonicalize_name
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from section_export import TEMPLATE, export_workbook
+from section_export import EXPORT_TEMPLATE, export_workbook
 from section_source import PDF_MAX_DIM, read_sheet, source_path
 
 
@@ -54,11 +54,11 @@ def add_tree(archive, directory, target, exclude=()):
         dirs[:] = [name for name in sorted(dirs) if name not in {"__pycache__", *exclude}]
         for name in sorted(filenames):
             file = Path(current, name)
-            if file.suffix.lower() not in {".pyc", ".pdb"}:
+            if name not in exclude and file.suffix.lower() not in {".pyc", ".pdb"}:
                 archive.write(file, target/file.relative_to(directory))
 
 
-def add_demo(archive, project_file, staging):
+def add_demo(archive, project_file, staging, folder="demo"):
     project = json.loads(project_file.read_text(encoding="utf-8-sig"))
     source = source_path(project_file, project)
     if source.suffix.lower() == ".pdf":
@@ -68,18 +68,18 @@ def add_demo(archive, project_file, staging):
         if not ok:
             raise ValueError("Не удалось подготовить лист для демонстрации.")
         name = "sheet.png"
-        archive.writestr("demo/"+name, png.tobytes())
+        archive.writestr(folder+"/"+name, png.tobytes())
     else:
         name = "sheet" + source.suffix.lower()
-        archive.write(source, "demo/"+name)
+        archive.write(source, folder+"/"+name)
     project["image"] = name
-    archive.writestr("demo/review.json", json.dumps(project, ensure_ascii=False, indent=2))
-    result = staging/"result.xlsx"
+    archive.writestr(folder+"/review.json", json.dumps(project, ensure_ascii=False, indent=2))
+    result = staging/(folder+".xlsx")
     export_workbook(project, result)
-    archive.write(result, "demo/result.xlsx")
+    archive.write(result, folder+"/result.xlsx")
 
 
-def build(output, site, demo):
+def build(output, site, demo, sample=None):
     if sys.platform != "win32" or platform.machine().lower() not in ("amd64","x86_64") or sys.maxsize<=2**32:
         raise ValueError("Соберите пакет в Windows x64 с локальным 64-разрядным Python и Tk.")
     runtime = Path(sys.base_prefix)
@@ -107,12 +107,16 @@ def build(output, site, demo):
                 archive.write(site/rel, Path("runtime/Lib/site-packages")/rel)
             for file in sorted(ROOT.glob("section_*.py")):
                 archive.write(file, file.name)
-            for name in ("axcore", "legend"):
-                add_tree(archive, ROOT/name, Path(name))
-            for file in (TEMPLATE, ROOT/"start_app.cmd", ROOT/"README.md"):
+            add_tree(archive, ROOT/"axcore", Path("axcore"))
+            add_tree(archive, ROOT/"legend", Path("legend"), exclude=("sample_xlsx.npz",))
+            archive.write(EXPORT_TEMPLATE, EXPORT_TEMPLATE.relative_to(ROOT))
+            for file in (ROOT/"start_app.cmd", ROOT/"README.md"):
                 archive.write(file, file.name)
             if demo:
                 add_demo(archive, demo, staging)
+            if sample:
+                add_demo(archive,sample,staging,"sample")
+                archive.write(ROOT/"open_sample.cmd","open_sample.cmd")
         (staging/"bundle.zip").replace(output)
     print(f"{output} · {output.stat().st_size/1024**2:.1f} МиБ")
 
@@ -122,5 +126,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--packages", type=Path, default=Path(sys.prefix)/"Lib/site-packages")
     parser.add_argument("--demo", type=Path, help="Сохранённая разметка для демонстрации")
+    parser.add_argument("--sample", type=Path, help="Учебный JPG с разметкой по легенде приложения 23")
     args = parser.parse_args()
-    build(args.output, args.packages, args.demo)
+    build(args.output, args.packages, args.demo, args.sample)

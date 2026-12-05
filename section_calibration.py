@@ -40,10 +40,13 @@ def vertical_scale(well, profile_scale=None):
     """Вертикальные метры на пиксель. Масштаб, явно заданный геологом, имеет приоритет."""
     if profile_scale is not None:
         return profile_scale
+    calibration = well.get("scale_calibration") or {}
+    if calibration.get("source") == HORIZON_SOURCE:
+        return calibration["m_per_px"]
     own = own_vertical_scale(well)
     if own is not None:
         return own
-    return (well.get("scale_calibration") or {}).get("m_per_px")
+    return calibration.get("m_per_px")
 
 
 def _from_neighbors(wells):
@@ -161,6 +164,99 @@ def _surface_row(gray, x, y, span):
     return int(round(top + float(np.median(hits))))
 
 
+def _triangle_surface(gray, x, y, span):
+    """Найти нижнюю вершину знака устья и измерить пересечение с линией рельефа."""
+    from section_beds import _crossing_signal
+
+    x, y = round(x), round(y)
+    radius = min(74,max(16,round(.13*span)))
+    reach = min(35,max(13,round(.06*span)))
+    left, top = max(0,x-reach-12), max(0,y-radius-28)
+    crop = gray[top:min(gray.shape[0],y+radius+7),left:min(gray.shape[1],x+reach+13)]
+    if min(crop.shape,default=0)<15:
+        return None
+    ink = cv2.morphologyEx(crop,cv2.MORPH_BLACKHAT,np.ones((13,1),np.uint8))
+    center = x-left
+    best = None
+    for half in range(3,min(15,max(6,round(.028*span)))+1):
+        for height in {round(1.7*half),round(2.2*half)}:
+            # Последние два ряда на чертеже сливаются с рельефом и стволом.
+            stamp = np.zeros((height+5,2*half+7),np.uint8)
+            cv2.polylines(stamp,[np.int32([[3,2],[half+3,height+2],[2*half+3,2]])],
+                          True,255,1,cv2.LINE_AA)
+            stamp = stamp[:height]
+            slack = max(2,min(6,round(half/2)))
+            l, r = max(0,center-half-3-slack), min(crop.shape[1],center+half+4+slack)
+            if stamp.shape[1]>r-l or stamp.shape[0]>len(ink):
+                continue
+            matches = cv2.matchTemplate(ink[:,l:r],stamp,cv2.TM_CCOEFF_NORMED)
+            _,quality,_,(xx,yy) = cv2.minMaxLoc(matches)
+            tip_y = yy+height+2
+            offset = tip_y+top-y
+            if (quality>=.65 and -max(5,.015*span)<=offset<=radius
+                    and (best is None or quality>best[0])):
+                best = (quality,l+xx+half+3,tip_y)
+    if best is None:
+        return None
+    _, mx, tip = best
+    offsets = np.arange(-3,3.01,.25,dtype=np.float32)
+    scores = _crossing_signal(ink.astype(np.float32)/255,mx,tip,offsets,reach*5,both_sides=True)
+    if not scores.size or scores.max()<.15:
+        return None
+    peak = int(scores.argmax())
+    if peak in (0,len(scores)-1):
+        return None
+    lo = hi = peak
+    while lo and scores[lo-1]>=.88*scores[peak]:
+        lo-=1
+    while hi+1<len(scores) and scores[hi+1]>=.88*scores[peak]:
+        hi+=1
+    shift = np.average(offsets[lo:hi+1],weights=scores[lo:hi+1])
+    return round(float(top+tip+shift))
+
+
+def recover_surface_markers(wells, image):
+    """Дополнить только подписанные горизонтали с неподтверждённым устьем."""
+    gray = None
+    found = False
+    for well in wells:
+        missing = [a for a in well.get("height_references",[])
+                   if a.get("surface_y_px") is None and a["observed_mouth_px"]==well["mouth_px"]]
+        if not missing or well.get("labels_reviewed") or not _geometry(well):
+            continue
+        if gray is None:
+            gray = cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
+        surface = _triangle_surface(gray,*well["mouth_px"],_geometry(well)[0])
+        if surface is not None:
+            for anchor in missing:
+                anchor.update(surface_y_px=surface, surface_source="Вершина треугольника на линии рельефа")
+            found = True
+    return found
+
+
+def _horizon_extent(ink, start, end, slope, intercept, mouths):
+    """Продлить измеренную горизонталь за надпись, только если штрих виден за скважиной."""
+    height, width = ink.shape
+    for mouth in sorted(mouths):
+        x = round(mouth)
+        if start <= x <= end:
+            continue
+        direction = -1 if x < start else 1
+        gap = start - x if direction < 0 else x - end
+        if gap > .05*width:
+            return None
+        # Сам ствол даёт тёмный пиксель при любой высоте. Проверяем продолжение
+        # с внешней стороны ствола вдоль того же наклона.
+        xs = x + direction*np.arange(3, max(12, round(.01*width))+1)
+        ys = np.rint(xs*slope + intercept).astype(int)
+        if xs.min() < 0 or xs.max() >= width or ys.min() < 1 or ys.max()+1 >= height:
+            return None
+        supported = np.any(ink[ys[None,:]+np.arange(-1,2)[:,None], xs], axis=0)
+        if supported.mean() < .75:
+            return None
+    return min(start, round(min(mouths))), max(end, round(max(mouths)))
+
+
 def _find_horizons(image, engine, bounds, wells):
     x0, y0, x2, y2 = bounds or (0, 0, image.shape[1], image.shape[0])
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
@@ -175,7 +271,7 @@ def _find_horizons(image, engine, bounds, wells):
     if len(mouths) < 2:
         return
     for index, (x, y, w, h, _) in enumerate(stats[1:], 1):
-        if w < 0.4*width or h > max(4, w*0.009) or x > min(mouths) or x+w < max(mouths):
+        if w < 0.4*width or h > max(4, w*0.009):
             continue
         # По центрам штриха оцениваем малый наклон отсканированного листа.
         points = []
@@ -189,18 +285,33 @@ def _find_horizons(image, engine, bounds, wells):
         slope, intercept = np.polyfit(xx, yy, 1)
         if np.max(np.abs(yy - (xx*slope + intercept))) > max(2, width*0.0007):
             continue
+        extent = _horizon_extent(ink, x, x+w-1, slope, intercept, mouths)
+        if extent is None:
+            continue
         line_y = round(x*slope + intercept)
+        label_x0 = x0
         label = _read_label(region, int(x), line_y, width, engine)
+        if label is None and x > .015*width:
+            # На ряде разрезов подпись слева от начала черты.
+            label = _read_label(region,max(0,int(x)-round(.095*width)),line_y,width,engine)
+        if label is None and x0 > 0 and x < .11*width:
+            # Рамка профиля может обрезать подпись на поле листа. Читаем поле
+            # только для горизонтали, которая уже прослежена через все скважины.
+            label_x0 = max(0, x0 + int(x) - round(.11*width))
+            label = _read_label(gray[y0:y2, label_x0:x2], 0, line_y, width, engine)
         if label is None:
             continue
         elevation, text, confidence, box = label
-        line = [int(x+x0), float(x*slope+intercept+y0), int(x+x0+w-1), float((x+w-1)*slope+intercept+y0)]
+        left, right = extent
+        line = [int(left+x0), float(left*slope+intercept+y0), int(right+x0), float(right*slope+intercept+y0)]
         for well in wells:
             geom = _geometry(well)
             if not geom or not _finite(well.get("elevation_m")):
                 continue
             mx, my = well["mouth_px"]
             surface_y = _surface_row(gray, mx, my, geom[0])
+            if surface_y is None and well.get("surface_marker_px") == [mx,my]:
+                surface_y = my
             at_well = float((mx-x0)*slope + intercept + y0)
             # Подтверждённая OCR горизонталь может пересекать наклонную поверхность.
             # Без отдельного измерения поверхности её используем только как линию разметки.
@@ -211,13 +322,15 @@ def _find_horizons(image, engine, bounds, wells):
                 "z_m": elevation, "line_px": line, "y_at_mouth_x_px": at_well,
                 "surface_y_px": surface_y, "observed_mouth_px": list(well["mouth_px"]),
                 "label": text, "confidence": round(confidence, 4),
-                "label_box_px": [box[0]+x0, box[1]+y0, box[2]+x0, box[3]+y0],
+                "label_box_px": [box[0]+label_x0, box[1]+y0, box[2]+label_x0, box[3]+y0],
             })
 
 
-def _from_horizons(wells):
+def _from_horizons(wells, refine_known):
     for well in wells:
-        if vertical_scale(well) is not None or not _finite(well.get("elevation_m")):
+        own = own_vertical_scale(well)
+        if (not _finite(well.get("elevation_m"))
+                or (own is not None and not (refine_known or well.get("prefer_signed_scale")))):
             continue
         candidates = []
         for anchor in well.get("height_references", []):
@@ -233,9 +346,10 @@ def _from_horizons(wells):
             if not _finite(rate) or rate <= 0:
                 continue
             supporting = []
+            same_line = set()
             for other in wells:
-                own = own_vertical_scale(other)
-                if own is None or other["number"] == well["number"] or abs(other["mouth_px"][0]-x) < 0.1*dy:
+                neighbor_depth_scale = own_vertical_scale(other)
+                if other.get("number") == well.get("number") or abs(other["mouth_px"][0]-x) < 0.1*dy:
                     continue
                 for evidence in other.get("height_references", []):
                     if (evidence["line_px"] != anchor["line_px"] or evidence["surface_y_px"] is None
@@ -248,15 +362,28 @@ def _from_horizons(wells):
                     if delta_y <= 0:
                         continue
                     neighbor_rate = (other["elevation_m"] - evidence["z_m"]) / delta_y
+                    if abs(neighbor_rate - rate) <= .02*rate:
+                        same_line.add(str(other["number"]))
                     # Отдельная подписанная скважина подтверждает высоту линии и порядок масштаба.
-                    if abs(neighbor_rate - rate) <= 0.02*rate and abs(own-rate) <= 0.1*rate:
+                    depth_scale = neighbor_depth_scale if neighbor_depth_scale is not None else own
+                    two_depths = (own is not None and neighbor_depth_scale is not None
+                                  and abs(own-rate) <= .05*rate
+                                  and abs(neighbor_depth_scale-neighbor_rate) <= .05*neighbor_rate)
+                    tolerance = .05 if two_depths else .02
+                    if (depth_scale is not None and abs(neighbor_rate - rate) <= tolerance*rate
+                            and abs(depth_scale-rate) <= 0.1*rate):
                         supporting.append(str(other["number"]))
-            if supporting:
+            depth_conflict = own is not None and abs(own-rate) > .10*rate
+            if len(same_line) >= 2 and not well.get("labels_reviewed"):
+                candidates.append((rate, anchor, sorted(same_line)))
+            elif supporting and not depth_conflict:
                 candidates.append((rate, anchor, supporting))
         if not candidates or max(c[0] for c in candidates) > 1.02*min(c[0] for c in candidates):
             continue
         rate, anchor, supporting = max(candidates, key=lambda c: c[1]["y_at_mouth_x_px"]-c[1]["surface_y_px"])
         well["mouth_px"] = [well["mouth_px"][0], anchor["surface_y_px"]]
+        if own is not None:
+            well["prefer_signed_scale"] = True
         well["scale_calibration"] = {
             "m_per_px": rate, "source": HORIZON_SOURCE, "reference_wells": supporting,
             "reference_y_px": anchor["y_at_mouth_x_px"], "reference_z_m": anchor["z_m"],
@@ -264,14 +391,61 @@ def _from_horizons(wells):
         }
 
 
+def _check_signed_depths(wells, image, engine, bounds):
+    from section_cv import contact_candidates, recover_depth
+
+    l,t,r,b = bounds or (0,0,image.shape[1],image.shape[0])
+    crop = image[t:b,l:r]
+    for well in wells:
+        calibration = well.get("scale_calibration",{})
+        if calibration.get("source") != HORIZON_SOURCE or well.get("labels_reviewed"):
+            continue
+        scale = calibration["m_per_px"]
+        geom = _geometry(well)
+        if not geom or geom[1] > .1*geom[0]:
+            continue
+        depth = well.get("depth_m")
+        if depth is not None and abs(depth-scale*geom[0]) <= max(2,.12*scale*geom[0]):
+            continue
+        # Повторно читаем подпись под физической засечкой. Число должно
+        # согласоваться с независимо измеренной вертикальной шкалой.
+        draft = dict(well,depth_m=None,ocr_text=dict(well.get("ocr_text",{})))
+        for field in ("mouth_px","bottom_px"):
+            x,y = well[field]
+            draft[field] = [x-l,y-t]
+        for threshold in (216,170):
+            recover_depth(crop,engine,draft,scale,threshold,try_grid=True,crossing_grid=True)
+            if draft["depth_m"] is not None:
+                break
+        evidence = well.setdefault("ocr_evidence",{}).setdefault("depth_m",{})
+        if draft["depth_m"] is None:
+            if depth is not None:
+                evidence.update(rejected_raw=well["ocr_text"].get("depth_m"),reason="Не согласуется с подписанной шкалой")
+                well["depth_m"] = well["ocr_text"]["depth_m"] = None
+            continue
+        value = draft["ocr_text"]["depth_m"]
+        if depth is not None:
+            evidence["previous_raw"] = well["ocr_text"].get("depth_m")
+        evidence.update(raw_text=getattr(value,"raw",str(value)), normalized=str(value),
+                        method="Подпись под засечкой с проверкой по высотной горизонтали")
+        well["depth_m"], well["ocr_text"]["depth_m"] = float(value),str(value)
+        bx,by = draft["bottom_px"]
+        well["bottom_px"] = [bx+l,by+t]
+        well["prefer_signed_scale"] = True
+        positions = contact_candidates(crop,(*draft["mouth_px"],bx,by))
+        well["contact_candidates_px"] = [round(y+t,1) for y in positions]
+
+
 def apply_profile_calibration(wells, image=None, engine=None, bounds=None, *, read_horizons=False):
     """Пересчитать масштаб по текущим геометрии, подписям и сохранённым опорам."""
     _from_neighbors(wells)
     unresolved = any(_geometry(w) and vertical_scale(w) is None and _finite(w.get("elevation_m")) for w in wells)
-    if not unresolved and not read_horizons:
-        return
-    if image is not None and engine is not None:
+    if (unresolved or read_horizons) and image is not None and engine is not None:
         for well in wells:
             well.pop("height_references", None)
         _find_horizons(image, engine, bounds, wells)
-    _from_horizons(wells)
+    if image is not None and (unresolved or read_horizons):
+        recover_surface_markers(wells,image)
+    _from_horizons(wells, refine_known=read_horizons)
+    if read_horizons and image is not None and engine is not None:
+        _check_signed_depths(wells,image,engine,bounds)

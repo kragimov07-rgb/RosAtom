@@ -1,0 +1,897 @@
+{
+  "image": "..\\..\\..\\18118.pdf",
+  "image_size_px": [
+    4200,
+    2150
+  ],
+  "profiles": [
+    {
+      "name": "Профиль 1",
+      "bounds_px": [
+        35,
+        315,
+        3600,
+        1035
+      ],
+      "vertical_m_per_px": null,
+      "wells": [
+        {
+          "number": "8315",
+          "elevation_m": 1126.5,
+          "depth_m": 60.6,
+          "water_depth_m": 6.0,
+          "water_label_y": 501.5,
+          "ocr_text": {
+            "number": "8315",
+            "elevation_m": "1126.50",
+            "depth_m": "60.6",
+            "water_depth_m": "6.0"
+          },
+          "mouth_px": [
+            527,
+            490
+          ],
+          "bottom_px": [
+            527,
+            941
+          ],
+          "contacts": [
+            {
+              "y": 517.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  490,
+                  517.1,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "region_px": [
+                  254,
+                  492,
+                  801,
+                  515
+                ],
+                "candidate": "Алевриты",
+                "score": 0.36872,
+                "alternative": "Галечники",
+                "alternative_score": 0.10299,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 37%, отрыв 26.6 п.п."
+            },
+            {
+              "y": 540.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  517.1,
+                  540.0,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "region_px": [
+                  254,
+                  490,
+                  801,
+                  538
+                ],
+                "candidate": "Галечно-гравийные отложения",
+                "score": 0.45655,
+                "alternative": "Галечники",
+                "alternative_score": 0.12547,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Галечно-гравийные отложения",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 46%, отрыв 33.1 п.п."
+            },
+            {
+              "y": 548.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  540.0,
+                  548.9,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "region_px": [
+                  254,
+                  490,
+                  801,
+                  554
+                ],
+                "candidate": "Пески алевритистые, слабосвязанные",
+                "score": 0.42979,
+                "alternative": "Галечно-песчаные отложения, слабосвязанные",
+                "alternative_score": 0.18944,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески алевритистые, слабосвязанные",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 43%, отрыв 24.0 п.п."
+            },
+            {
+              "y": 579.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  548.9,
+                  579.8,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "region_px": [
+                  254,
+                  546,
+                  801,
+                  588
+                ],
+                "candidate": "Алевриты",
+                "score": 0.47196,
+                "alternative": "Галечники",
+                "alternative_score": 0.05744,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 47%, отрыв 41.5 п.п."
+            },
+            {
+              "y": 586.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  579.8,
+                  586.5,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "region_px": [
+                  254,
+                  573,
+                  801,
+                  591
+                ],
+                "candidate": "Пески алевритистые, слабосвязанные",
+                "score": 0.34933,
+                "alternative": "Алевриты",
+                "alternative_score": 0.20607,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески алевритистые, слабосвязанные",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 35%, отрыв 14.3 п.п."
+            },
+            {
+              "y": 636.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  586.5,
+                  636.1,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "legend_checks": [
+                  "горизонтальные штрихи",
+                  "точки"
+                ],
+                "original_vote": [
+                  "Алевриты",
+                  0.41434455704357886
+                ],
+                "region_px": [
+                  254,
+                  569,
+                  801,
+                  668
+                ],
+                "candidate": "Пески алевритистые, слабосвязанные",
+                "score": 0.12343,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": true,
+                "review_reason": "исходный выбор модели расходится с составом штриховки"
+              },
+              "lithology": "Пески алевритистые, слабосвязанные",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 12%, отрыв 12.3 п.п. · по легенде совпали горизонтальные штрихи, точки · требуется сверка"
+            },
+            {
+              "y": 638.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  636.1,
+                  638.7,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "region_px": [
+                  254,
+                  648,
+                  801,
+                  656
+                ],
+                "candidate": "Галечники",
+                "score": 0.11669,
+                "alternative": "Пески разнозернистые, слабосвязанные",
+                "alternative_score": 0.0962,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Галечники",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 12%, отрыв 2.0 п.п. · требуется сверка"
+            },
+            {
+              "y": 641.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  638.7,
+                  641.5,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "region_px": [
+                  254,
+                  635,
+                  801,
+                  654
+                ],
+                "candidate": "Галечники",
+                "score": 0.17204,
+                "alternative": "Пески алевритистые, слабосвязанные",
+                "alternative_score": 0.09302,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Галечники",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 17%, отрыв 7.9 п.п. · требуется сверка"
+            },
+            {
+              "y": 747.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  641.5,
+                  747.7,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "region_px": [
+                  254,
+                  631,
+                  801,
+                  745
+                ],
+                "candidate": "Пески алевритистые, слабосвязанные",
+                "score": 0.39899,
+                "alternative": "Галечно-песчаные отложения, слабосвязанные",
+                "alternative_score": 0.1708,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески алевритистые, слабосвязанные",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 40%, отрыв 22.8 п.п."
+            },
+            {
+              "y": 802.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  747.7,
+                  802.6,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "region_px": [
+                  254,
+                  713,
+                  801,
+                  800
+                ],
+                "candidate": "Щебнисто-дресвянистые отложения",
+                "score": 0.52385,
+                "alternative": "Галечно-песчаные отложения, слабосвязанные",
+                "alternative_score": 0.1909,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Щебнисто-дресвянистые отложения",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 52%, отрыв 33.3 п.п."
+            },
+            {
+              "y": 820.3,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  802.6,
+                  820.3,
+                  527,
+                  490,
+                  527,
+                  941
+                ],
+                "region_px": [
+                  254,
+                  730,
+                  801,
+                  818
+                ],
+                "candidate": "Коры выветривания по кристаллическим породам фундамента",
+                "score": 0.28195,
+                "alternative": "Туфы разнообломочные, туфобрекчии, конглобрекчии",
+                "alternative_score": 0.14525,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Коры выветривания по кристаллическим породам фундамента",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 28%, отрыв 13.7 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            502.5,
+            518.6,
+            539.0,
+            547.7,
+            556.0,
+            565.0,
+            570.6,
+            579.1,
+            585.0,
+            599.9,
+            610.2,
+            622.4,
+            635.4,
+            642.0,
+            645.0,
+            686.3,
+            748.7,
+            801.8,
+            820.8
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8315",
+              "normalized": "8315",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1126.50",
+              "normalized": "1126.50",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "60.6",
+              "normalized": "60.6",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "6.0",
+              "normalized": "6.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                89,
+                687.5,
+                3481,
+                687.5
+              ],
+              "y_at_mouth_x_px": 687.5,
+              "surface_y_px": 490,
+              "observed_mouth_px": [
+                527,
+                491
+              ],
+              "label": "Fop. 1100m",
+              "confidence": 0.7528,
+              "label_box_px": [
+                96,
+                659,
+                224,
+                684
+              ]
+            }
+          ],
+          "prefer_signed_scale": true,
+          "scale_calibration": {
+            "m_per_px": 0.1341772151898734,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "8314",
+              "8313"
+            ],
+            "reference_y_px": 687.5,
+            "reference_z_m": 1100.0,
+            "surface_y_px": 490,
+            "reference_label": "Fop. 1100m"
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 9 · обученная модель"
+        },
+        {
+          "number": "8314",
+          "elevation_m": 1127.6,
+          "depth_m": 35.9,
+          "water_depth_m": 6.0,
+          "water_label_y": 493.2,
+          "ocr_text": {
+            "number": "8314",
+            "elevation_m": "1127.60",
+            "depth_m": "35.9",
+            "water_depth_m": "6.0"
+          },
+          "mouth_px": [
+            1272,
+            482
+          ],
+          "bottom_px": [
+            1272,
+            749
+          ],
+          "contacts": [
+            {
+              "y": 562.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  482,
+                  562.8,
+                  1272,
+                  482,
+                  1272,
+                  749
+                ],
+                "region_px": [
+                  999,
+                  478,
+                  1546,
+                  620
+                ],
+                "candidate": "Пески алевритистые, слабосвязанные",
+                "score": 0.95288,
+                "alternative": "Галечно-песчаные отложения, слабосвязанные",
+                "alternative_score": 0.00887,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески алевритистые, слабосвязанные",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 95%, отрыв 94.4 п.п."
+            },
+            {
+              "y": 635.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  562.8,
+                  635.0,
+                  1272,
+                  482,
+                  1272,
+                  749
+                ],
+                "region_px": [
+                  999,
+                  561,
+                  1546,
+                  633
+                ],
+                "candidate": "Алевриты",
+                "score": 0.40068,
+                "alternative": "Пески алевритистые, слабосвязанные",
+                "alternative_score": 0.19489,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 40%, отрыв 20.6 п.п."
+            },
+            {
+              "y": 647.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  635.0,
+                  647.5,
+                  1272,
+                  482,
+                  1272,
+                  749
+                ],
+                "region_px": [
+                  999,
+                  637,
+                  1546,
+                  687
+                ],
+                "candidate": "Пески алевритистые, слабосвязанные",
+                "score": 0.23949,
+                "alternative": "Галечно-гравийные отложения",
+                "alternative_score": 0.08788,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Пески алевритистые, слабосвязанные",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 24%, отрыв 15.2 п.п. · требуется сверка"
+            },
+            {
+              "y": 666.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  647.5,
+                  666.0,
+                  1272,
+                  482,
+                  1272,
+                  749
+                ],
+                "region_px": [
+                  999,
+                  654,
+                  1546,
+                  720
+                ],
+                "candidate": "Щебнисто-дресвянистые отложения",
+                "score": 0.29236,
+                "alternative": "Пески алевритистые, слабосвязанные",
+                "alternative_score": 0.0936,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Щебнисто-дресвянистые отложения",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 29%, отрыв 19.9 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            540.3,
+            552.5,
+            561.8,
+            568.0,
+            580.5,
+            587.1,
+            593.0,
+            601.9,
+            614.2,
+            623.3,
+            633.7,
+            644.2,
+            666.2,
+            687.6
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8314",
+              "normalized": "8314",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "elevation_m": {
+              "raw_text": "1127.60",
+              "normalized": "1127.60",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "depth_m": {
+              "raw_text": "35.9",
+              "normalized": "35.9",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "6.0",
+              "normalized": "6.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                89,
+                687.5,
+                3481,
+                687.5
+              ],
+              "y_at_mouth_x_px": 687.5,
+              "surface_y_px": 482,
+              "observed_mouth_px": [
+                1272,
+                483
+              ],
+              "label": "Fop. 1100m",
+              "confidence": 0.7528,
+              "label_box_px": [
+                96,
+                659,
+                224,
+                684
+              ]
+            }
+          ],
+          "prefer_signed_scale": true,
+          "scale_calibration": {
+            "m_per_px": 0.13430656934306526,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "8315",
+              "8313"
+            ],
+            "reference_y_px": 687.5,
+            "reference_z_m": 1100.0,
+            "surface_y_px": 482,
+            "reference_label": "Fop. 1100m"
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 9 · обученная модель"
+        },
+        {
+          "number": "8313",
+          "elevation_m": 1134.0,
+          "depth_m": 39.7,
+          "water_depth_m": 2.0,
+          "water_label_y": 420.2,
+          "ocr_text": {
+            "number": "8313",
+            "elevation_m": "1134.00",
+            "depth_m": "39.7",
+            "water_depth_m": "2.0"
+          },
+          "mouth_px": [
+            2753,
+            442
+          ],
+          "bottom_px": [
+            2753,
+            737
+          ],
+          "contacts": [
+            {
+              "y": 474.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  442,
+                  474.8,
+                  2753,
+                  442,
+                  2753,
+                  737
+                ],
+                "region_px": [
+                  2480,
+                  435,
+                  3027,
+                  491
+                ],
+                "candidate": "Пески алевритистые, слабосвязанные",
+                "score": 0.36562,
+                "alternative": "Пески разнозернистые, слабосвязанные",
+                "alternative_score": 0.29875,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески алевритистые, слабосвязанные",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 37%, отрыв 6.7 п.п."
+            },
+            {
+              "y": 496.2,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  474.8,
+                  496.2,
+                  2753,
+                  442,
+                  2753,
+                  737
+                ],
+                "region_px": [
+                  2480,
+                  466,
+                  3027,
+                  517
+                ],
+                "candidate": "Туфы разнообломочные, туфобрекчии, конглобрекчии",
+                "score": 0.33359,
+                "alternative": "Пески разнозернистые, слабосвязанные",
+                "alternative_score": 0.16132,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Туфы разнообломочные, туфобрекчии, конглобрекчии",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 33%, отрыв 17.2 п.п."
+            },
+            {
+              "y": 518.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix9",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  496.2,
+                  518.6,
+                  2753,
+                  442,
+                  2753,
+                  737
+                ],
+                "region_px": [
+                  2480,
+                  475,
+                  3027,
+                  534
+                ],
+                "candidate": "Коры выветривания по кристаллическим породам фундамента",
+                "score": 0.23964,
+                "alternative": "Туфы разнообломочные, туфобрекчии, конглобрекчии",
+                "alternative_score": 0.16742,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Коры выветривания по кристаллическим породам фундамента",
+              "source": "Текстуры из легенды · приложение 9 · доля голосов 24%, отрыв 7.2 п.п. · требуется сверка"
+            }
+          ],
+          "ore_intervals": [
+            {
+              "top_depth_m": 4.55,
+              "bottom_depth_m": 5.15,
+              "thickness_m": 0.6,
+              "grade_percent": 0.007,
+              "metal_thickness": 0.004,
+              "label_text": "4.55-5.15-0.60-0.007-0.0040",
+              "label_px": [
+                2558,
+                918,
+                382,
+                21
+              ],
+              "category": "<0.01",
+              "source": "Содержание в подписи, проверено по мощности и метропроценту"
+            }
+          ],
+          "contact_candidates_px": [
+            460.0,
+            474.8,
+            494.2,
+            505.0,
+            518.3,
+            686.8,
+            731.0
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8313",
+              "normalized": "8313",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "elevation_m": {
+              "raw_text": "1134.00",
+              "normalized": "1134.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "depth_m": {
+              "raw_text": "39.7",
+              "normalized": "39.7",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "2.0",
+              "normalized": "2.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                89,
+                687.5,
+                3481,
+                687.5
+              ],
+              "y_at_mouth_x_px": 687.5,
+              "surface_y_px": 442,
+              "observed_mouth_px": [
+                2753,
+                443
+              ],
+              "label": "Fop. 1100m",
+              "confidence": 0.7528,
+              "label_box_px": [
+                96,
+                659,
+                224,
+                684
+              ]
+            }
+          ],
+          "prefer_signed_scale": true,
+          "scale_calibration": {
+            "m_per_px": 0.1384928716904277,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "8315",
+              "8314"
+            ],
+            "reference_y_px": 687.5,
+            "reference_z_m": 1100.0,
+            "surface_y_px": 442,
+            "reference_label": "Fop. 1100m"
+          },
+          "interpretation": "Автоматическая интерпретация · Приложение 9 · обученная модель"
+        }
+      ]
+    }
+  ],
+  "legend": "appendix9",
+  "rock_method": "auto",
+  "pdf_page": 14,
+  "pdf_max_dim": 4200
+}

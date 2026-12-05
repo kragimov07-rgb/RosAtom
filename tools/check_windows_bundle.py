@@ -15,7 +15,8 @@ import onnxruntime
 from openpyxl import load_workbook
 
 from section_app import Workbench
-from section_geology import LEGENDS, catalog, sample_catalog
+from section_geology import LEGENDS, ROCK_METHODS, catalog
+from section_synthetic_model import synthetic_model
 from section_legend_model import SOURCES, model, predict
 from section_source import source_path
 
@@ -34,15 +35,25 @@ def main():
     root.withdraw()
     app = Workbench(root)
     try:
+        sample = bundle/"sample/review.json"
+        app.load_review(sample)
+        w = next(w for w in app.profile["wells"] if w["number"]=="7351")
+        assert app.selected_legend()=="appendix23" and w["contacts"][0]["lithology"].startswith("Базальты массивные")
+        assert (bundle/"open_sample.cmd").is_file()
         app.load_review(project_file)
         root.update()
         assert len(app.project["profiles"]) == 3 and app.well
-        assert len(catalog()[0]) == 30 and len(set(sample_catalog()[0])) == 10
+        assert len(catalog()[0]) == 30 and len(synthetic_model()["appendix23_names"]) == 30
+        assert "sample_xlsx" not in LEGENDS and not (bundle/"legend/sample_xlsx.npz").exists()
         weights = model()
         with np.load(bundle/"legend/new_geology.npz",allow_pickle=False) as atlas:
             for key,source in SOURCES.items():
                 i = np.flatnonzero(atlas["sources"]==source)[0]
                 assert predict(atlas["bgr"][i],key,weights) in weights[key+"_names"]
+        app.method_box.set(ROCK_METHODS["model"])
+        app.method_box.event_generate("<<ComboboxSelected>>")
+        wait_for_work(app,root)
+        assert app.project["rock_method"]=="model" and "Пересчитано" in app.rock_status.get()
         app.legend.set(LEGENDS["appendix23"])
         app.show_legend()
         with patch("section_model.simpledialog.askfloat", return_value=app.profile["horizontal_m_per_px"]):
@@ -81,10 +92,7 @@ def main():
         assert not app.project["profiles"] and app.selected_legend() is None
         app.bounds = bounds
         app.recognize()
-        deadline = time.monotonic() + 300
-        while app.busy and time.monotonic() < deadline:
-            root.update()
-            time.sleep(.025)
+        wait_for_work(app, root)
         assert not app.busy and app.well, app.status.get()
         wells = app.profile["wells"]
         assert [w["number"] for w in wells] == ["8677","8676","8678"]
@@ -113,6 +121,15 @@ def main():
         print("OK: portable runtime, GUI, legend, 3D, clean raster, local OCR, locate, edit, reopen JSON, XLSX")
     finally:
         root.destroy()
+
+
+def wait_for_work(app,root):
+    deadline = time.monotonic()+300
+    root.update()
+    while app.busy and time.monotonic()<deadline:
+        root.update()
+        time.sleep(.025)
+    assert not app.busy
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4761 @@
+{
+  "legend": "Папка 3.pdf, страница 1, приложение 23. Это приложение указано внизу Разрез_1.jpg.",
+  "dataset": "JPG corresponds to profile on page 18 of folder 3. Template matching uses legend swatches only. Sample baseline uses the five other wells of the same JPG.",
+  "source_sha256": {
+    "work/final/floors/../../../Разрез_1.jpg": "1efe107ee080d4e078b9dec12b4b3af072f6c56949f8eb92f980414c948ecc7f",
+    "Разрез_1.xlsx": "162f0df34e329b65b6477cfe6192f03645deb245d516897e36f4180f118b6571",
+    "legend/new_geology.npz": "c1b4ebae3b6731c4c57823a75066df16e4b29b45ea8489815b8e21e46000cbc5",
+    "work/final/floors/sample.json": "bf5bad7c67418b0bec42f21399c52aebcf8c1286d4185f8727bdd6b89267ba2e",
+    "work/final/floors/sample.xlsx": "71c6fbd4695a10f2a0d090e51fc81ec5bff83387c022f8c649588ebce92e8887",
+    "section_hatch_match.py": "6cbb47d833a84b35aa3b1d8ad47394d9e2f6edd408b511ccb6271d7f0ceff63f",
+    "section_hatch_overlap.py": "4fec520e1c0f84781048e1432050929e6b96b523c1e9c3c9fb303e877fd81efd"
+  },
+  "tolerance_m": 0.25,
+  "known_map_pixels_per_50m": 394,
+  "rock_groups": {
+    "Пески разнозернистые слабосвязанные": [
+      "Пески, песчаники разнозернистые слабосвязанные"
+    ],
+    "Пески разнозернистые, с прослоями алевритистых": [
+      "Пески, песчаники разнозернистые слабосвязанные"
+    ],
+    "Кора выветривания гранитов": [
+      "Коры выветривания пород кристаллического фундамента"
+    ],
+    "Кора выветривания диоритов": [
+      "Коры выветривания пород кристаллического фундамента"
+    ],
+    "Алевриты с фрагментами растительной органики": [
+      "Алевриты"
+    ],
+    "Граниты": [
+      "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+      "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые"
+    ]
+  },
+  "exact_catalog_answers": 30,
+  "summary": {
+    "known": {
+      "exact_baseline": 26,
+      "symbol_top1": {
+        "reference": 78,
+        "scored_boundaries": 78,
+        "proposals": 78,
+        "named": 75,
+        "exact_name_and_boundary": 1,
+        "compatible_group_and_boundary": 4
+      },
+      "symbol_accepted": {
+        "reference": 78,
+        "scored_boundaries": 78,
+        "proposals": 78,
+        "named": 29,
+        "exact_name_and_boundary": 0,
+        "compatible_group_and_boundary": 1
+      },
+      "pixel_top1": {
+        "reference": 78,
+        "scored_boundaries": 78,
+        "proposals": 78,
+        "named": 73,
+        "exact_name_and_boundary": 3,
+        "compatible_group_and_boundary": 6
+      },
+      "pixel_accepted": {
+        "reference": 78,
+        "scored_boundaries": 78,
+        "proposals": 78,
+        "named": 12,
+        "exact_name_and_boundary": 3,
+        "compatible_group_and_boundary": 3
+      }
+    },
+    "automatic": {
+      "exact_baseline": 22,
+      "symbol_top1": {
+        "reference": 78,
+        "scored_boundaries": 48,
+        "proposals": 58,
+        "named": 49,
+        "exact_name_and_boundary": 0,
+        "compatible_group_and_boundary": 1
+      },
+      "symbol_accepted": {
+        "reference": 78,
+        "scored_boundaries": 48,
+        "proposals": 58,
+        "named": 22,
+        "exact_name_and_boundary": 0,
+        "compatible_group_and_boundary": 0
+      },
+      "pixel_top1": {
+        "reference": 78,
+        "scored_boundaries": 48,
+        "proposals": 58,
+        "named": 50,
+        "exact_name_and_boundary": 2,
+        "compatible_group_and_boundary": 2
+      },
+      "pixel_accepted": {
+        "reference": 78,
+        "scored_boundaries": 48,
+        "proposals": 58,
+        "named": 10,
+        "exact_name_and_boundary": 1,
+        "compatible_group_and_boundary": 1
+      }
+    }
+  },
+  "wells": {
+    "7320": {
+      "known": {
+        "exact_baseline": 4,
+        "symbol_top1": {
+          "reference": 12,
+          "scored_boundaries": 12,
+          "proposals": 12,
+          "named": 11,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "symbol_accepted": {
+          "reference": 12,
+          "scored_boundaries": 12,
+          "proposals": 12,
+          "named": 7,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 12,
+          "scored_boundaries": 12,
+          "proposals": 12,
+          "named": 11,
+          "exact_name_and_boundary": 1,
+          "compatible_group_and_boundary": 1
+        },
+        "pixel_accepted": {
+          "reference": 12,
+          "scored_boundaries": 12,
+          "proposals": 12,
+          "named": 4,
+          "exact_name_and_boundary": 1,
+          "compatible_group_and_boundary": 1
+        }
+      },
+      "automatic": {
+        "exact_baseline": 2,
+        "symbol_top1": {
+          "reference": 12,
+          "scored_boundaries": 9,
+          "proposals": 11,
+          "named": 8,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "symbol_accepted": {
+          "reference": 12,
+          "scored_boundaries": 9,
+          "proposals": 11,
+          "named": 5,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 12,
+          "scored_boundaries": 9,
+          "proposals": 11,
+          "named": 9,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_accepted": {
+          "reference": 12,
+          "scored_boundaries": 9,
+          "proposals": 11,
+          "named": 3,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        }
+      }
+    },
+    "7321": {
+      "known": {
+        "exact_baseline": 9,
+        "symbol_top1": {
+          "reference": 18,
+          "scored_boundaries": 18,
+          "proposals": 18,
+          "named": 17,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 2
+        },
+        "symbol_accepted": {
+          "reference": 18,
+          "scored_boundaries": 18,
+          "proposals": 18,
+          "named": 6,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 1
+        },
+        "pixel_top1": {
+          "reference": 18,
+          "scored_boundaries": 18,
+          "proposals": 18,
+          "named": 17,
+          "exact_name_and_boundary": 1,
+          "compatible_group_and_boundary": 3
+        },
+        "pixel_accepted": {
+          "reference": 18,
+          "scored_boundaries": 18,
+          "proposals": 18,
+          "named": 1,
+          "exact_name_and_boundary": 1,
+          "compatible_group_and_boundary": 1
+        }
+      },
+      "automatic": {
+        "exact_baseline": 9,
+        "symbol_top1": {
+          "reference": 18,
+          "scored_boundaries": 15,
+          "proposals": 16,
+          "named": 14,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 1
+        },
+        "symbol_accepted": {
+          "reference": 18,
+          "scored_boundaries": 15,
+          "proposals": 16,
+          "named": 3,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 18,
+          "scored_boundaries": 15,
+          "proposals": 16,
+          "named": 14,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_accepted": {
+          "reference": 18,
+          "scored_boundaries": 15,
+          "proposals": 16,
+          "named": 1,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        }
+      }
+    },
+    "7322": {
+      "known": {
+        "exact_baseline": 2,
+        "symbol_top1": {
+          "reference": 10,
+          "scored_boundaries": 10,
+          "proposals": 10,
+          "named": 10,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "symbol_accepted": {
+          "reference": 10,
+          "scored_boundaries": 10,
+          "proposals": 10,
+          "named": 2,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 10,
+          "scored_boundaries": 10,
+          "proposals": 10,
+          "named": 9,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_accepted": {
+          "reference": 10,
+          "scored_boundaries": 10,
+          "proposals": 10,
+          "named": 1,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        }
+      },
+      "automatic": {
+        "exact_baseline": 1,
+        "symbol_top1": {
+          "reference": 10,
+          "scored_boundaries": 5,
+          "proposals": 6,
+          "named": 6,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "symbol_accepted": {
+          "reference": 10,
+          "scored_boundaries": 5,
+          "proposals": 6,
+          "named": 2,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 10,
+          "scored_boundaries": 5,
+          "proposals": 6,
+          "named": 6,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_accepted": {
+          "reference": 10,
+          "scored_boundaries": 5,
+          "proposals": 6,
+          "named": 1,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        }
+      }
+    },
+    "7323": {
+      "known": {
+        "exact_baseline": 1,
+        "symbol_top1": {
+          "reference": 10,
+          "scored_boundaries": 10,
+          "proposals": 10,
+          "named": 10,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "symbol_accepted": {
+          "reference": 10,
+          "scored_boundaries": 10,
+          "proposals": 10,
+          "named": 4,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 10,
+          "scored_boundaries": 10,
+          "proposals": 10,
+          "named": 10,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_accepted": {
+          "reference": 10,
+          "scored_boundaries": 10,
+          "proposals": 10,
+          "named": 3,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        }
+      },
+      "automatic": {
+        "exact_baseline": 1,
+        "symbol_top1": {
+          "reference": 10,
+          "scored_boundaries": 4,
+          "proposals": 6,
+          "named": 6,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "symbol_accepted": {
+          "reference": 10,
+          "scored_boundaries": 4,
+          "proposals": 6,
+          "named": 5,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 10,
+          "scored_boundaries": 4,
+          "proposals": 6,
+          "named": 6,
+          "exact_name_and_boundary": 1,
+          "compatible_group_and_boundary": 1
+        },
+        "pixel_accepted": {
+          "reference": 10,
+          "scored_boundaries": 4,
+          "proposals": 6,
+          "named": 1,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        }
+      }
+    },
+    "7350": {
+      "known": {
+        "exact_baseline": 3,
+        "symbol_top1": {
+          "reference": 11,
+          "scored_boundaries": 11,
+          "proposals": 11,
+          "named": 11,
+          "exact_name_and_boundary": 1,
+          "compatible_group_and_boundary": 1
+        },
+        "symbol_accepted": {
+          "reference": 11,
+          "scored_boundaries": 11,
+          "proposals": 11,
+          "named": 5,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 11,
+          "scored_boundaries": 11,
+          "proposals": 11,
+          "named": 10,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_accepted": {
+          "reference": 11,
+          "scored_boundaries": 11,
+          "proposals": 11,
+          "named": 0,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        }
+      },
+      "automatic": {
+        "exact_baseline": 3,
+        "symbol_top1": {
+          "reference": 11,
+          "scored_boundaries": 6,
+          "proposals": 9,
+          "named": 7,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "symbol_accepted": {
+          "reference": 11,
+          "scored_boundaries": 6,
+          "proposals": 9,
+          "named": 3,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 11,
+          "scored_boundaries": 6,
+          "proposals": 9,
+          "named": 7,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_accepted": {
+          "reference": 11,
+          "scored_boundaries": 6,
+          "proposals": 9,
+          "named": 3,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        }
+      }
+    },
+    "7351": {
+      "known": {
+        "exact_baseline": 7,
+        "symbol_top1": {
+          "reference": 17,
+          "scored_boundaries": 17,
+          "proposals": 17,
+          "named": 16,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 1
+        },
+        "symbol_accepted": {
+          "reference": 17,
+          "scored_boundaries": 17,
+          "proposals": 17,
+          "named": 5,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 17,
+          "scored_boundaries": 17,
+          "proposals": 17,
+          "named": 16,
+          "exact_name_and_boundary": 1,
+          "compatible_group_and_boundary": 2
+        },
+        "pixel_accepted": {
+          "reference": 17,
+          "scored_boundaries": 17,
+          "proposals": 17,
+          "named": 3,
+          "exact_name_and_boundary": 1,
+          "compatible_group_and_boundary": 1
+        }
+      },
+      "automatic": {
+        "exact_baseline": 6,
+        "symbol_top1": {
+          "reference": 17,
+          "scored_boundaries": 9,
+          "proposals": 10,
+          "named": 8,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "symbol_accepted": {
+          "reference": 17,
+          "scored_boundaries": 9,
+          "proposals": 10,
+          "named": 4,
+          "exact_name_and_boundary": 0,
+          "compatible_group_and_boundary": 0
+        },
+        "pixel_top1": {
+          "reference": 17,
+          "scored_boundaries": 9,
+          "proposals": 10,
+          "named": 8,
+          "exact_name_and_boundary": 1,
+          "compatible_group_and_boundary": 1
+        },
+        "pixel_accepted": {
+          "reference": 17,
+          "scored_boundaries": 9,
+          "proposals": 10,
+          "named": 1,
+          "exact_name_and_boundary": 1,
+          "compatible_group_and_boundary": 1
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 2,
+      "observed_floor_m": 1121.633333333333,
+      "reference_floor_m": 1121.633333333333,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        443,
+        533,
+        629,
+        713
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.79051,
+        "margin": 0.02514,
+        "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.53743,
+        "margin": 0.01235,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 2,
+      "observed_floor_m": 1115.412765957447,
+      "reference_floor_m": 1115.412765957447,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        443,
+        721,
+        629,
+        762
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески глинистые",
+        "score": 0.84815,
+        "margin": 0.0389,
+        "alternative": "Аргиллиты",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.53522,
+        "margin": 0.03688,
+        "alternative": "Алевриты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 2,
+      "observed_floor_m": 1114.651063829787,
+      "reference_floor_m": 1114.651063829787,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        443,
+        767,
+        629,
+        771
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Песчаники отсортированные литифицированные",
+        "score": 0.95868,
+        "margin": 0.00159,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 1.0,
+        "margin": 0.0,
+        "alternative": "Глинисто-пепловые отложения, пепловые туфы",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 2,
+      "observed_floor_m": 1112.492907801418,
+      "reference_floor_m": 1112.492907801418,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        443,
+        775,
+        629,
+        786
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Песчаники отсортированные литифицированные",
+        "score": 0.92165,
+        "margin": 0.00035,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "score": 0.7541,
+        "margin": 0.01726,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 2,
+      "observed_floor_m": 1105.637588652482,
+      "reference_floor_m": 1105.637588652482,
+      "reference_rock": "Гранодиориты",
+      "region_px": [
+        443,
+        793,
+        629,
+        839
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.89734,
+        "margin": 0.07356,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 0.53019,
+        "margin": 0.08351,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 2,
+      "observed_floor_m": 1094.339007092199,
+      "reference_floor_m": 1094.339007092199,
+      "reference_rock": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "region_px": [
+        444,
+        847,
+        630,
+        928
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.82702,
+        "margin": 0.04463,
+        "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.52795,
+        "margin": 0.00351,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 2,
+      "observed_floor_m": 1089.768794326241,
+      "reference_floor_m": 1089.768794326241,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        444,
+        936,
+        630,
+        964
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Глины",
+        "score": 0.90458,
+        "margin": 0.10301,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.72591,
+        "margin": 0.05839,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 2,
+      "observed_floor_m": 1088.372340425532,
+      "reference_floor_m": 1088.372340425532,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        444,
+        970,
+        630,
+        977
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Пески глинистые",
+        "score": 0.81535,
+        "margin": 0.00337,
+        "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.81524,
+        "margin": 0.00546,
+        "alternative": "Пески глинистые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 2,
+      "observed_floor_m": 1084.056028368794,
+      "reference_floor_m": 1084.056028368794,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        444,
+        983,
+        630,
+        1009
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.92083,
+        "margin": 0.0748,
+        "alternative": "Алевролиты",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.76704,
+        "margin": 0.05713,
+        "alternative": "Алевриты",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 2,
+      "observed_floor_m": 1078.978014184397,
+      "reference_floor_m": 1078.978014184397,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        444,
+        1017,
+        630,
+        1049
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.8436,
+        "margin": 0.06217,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.87687,
+        "margin": 0.07775,
+        "alternative": "Алевролиты",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 11,
+      "reference_layer": 11,
+      "xlsx_row": 2,
+      "observed_floor_m": 1076.312056737589,
+      "reference_floor_m": 1076.312056737589,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        444,
+        1057,
+        630,
+        1070
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "known",
+      "observed_layer": 12,
+      "reference_layer": 12,
+      "xlsx_row": 2,
+      "observed_floor_m": 1068.948936170213,
+      "reference_floor_m": 1068.948936170213,
+      "reference_rock": "Граниты",
+      "region_px": [
+        444,
+        1078,
+        630,
+        1128
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.83713,
+        "margin": 0.0535,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глинисто-дресвянистые отложения",
+        "score": 0.47301,
+        "margin": 0.0071,
+        "alternative": "Глины",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 2,
+      "observed_floor_m": 1121.5826,
+      "reference_floor_m": 1121.633333333333,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        443,
+        533,
+        629,
+        713
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.79051,
+        "margin": 0.02514,
+        "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.53743,
+        "margin": 0.01235,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 3,
+      "xlsx_row": 2,
+      "observed_floor_m": 1114.6511,
+      "reference_floor_m": 1114.651063829787,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        443,
+        721,
+        629,
+        768
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески глинистые",
+        "score": 0.83939,
+        "margin": 0.01438,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.48448,
+        "margin": 0.03399,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": 5,
+      "xlsx_row": 2,
+      "observed_floor_m": 1105.5233,
+      "reference_floor_m": 1105.637588652482,
+      "reference_rock": "Гранодиориты",
+      "region_px": [
+        443,
+        776,
+        629,
+        840
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.88659,
+        "margin": 0.06248,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.47422,
+        "margin": 0.00243,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": 6,
+      "xlsx_row": 2,
+      "observed_floor_m": 1094.2882,
+      "reference_floor_m": 1094.339007092199,
+      "reference_rock": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "region_px": [
+        444,
+        848,
+        630,
+        928
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.82702,
+        "margin": 0.04463,
+        "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.7294,
+        "margin": 0.08177,
+        "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": 8,
+      "xlsx_row": 2,
+      "observed_floor_m": 1088.3977,
+      "reference_floor_m": 1088.372340425532,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        444,
+        936,
+        630,
+        975
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Глины",
+        "score": 0.837,
+        "margin": 0.08136,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.56699,
+        "margin": 0.00241,
+        "alternative": "Конгломераты мелкогалечные гравелистые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": 9,
+      "xlsx_row": 2,
+      "observed_floor_m": 1083.9291,
+      "reference_floor_m": 1084.056028368794,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        444,
+        983,
+        630,
+        1010
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.91736,
+        "margin": 0.07452,
+        "alternative": "Алевролиты",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.76536,
+        "margin": 0.05381,
+        "alternative": "Алевриты",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 7,
+      "reference_layer": null,
+      "xlsx_row": 2,
+      "observed_floor_m": 1081.4916,
+      "reference_floor_m": null,
+      "reference_rock": null,
+      "region_px": [
+        444,
+        1018,
+        630,
+        1029
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 8,
+      "reference_layer": 10,
+      "xlsx_row": 2,
+      "observed_floor_m": 1078.9018,
+      "reference_floor_m": 1078.978014184397,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        444,
+        1037,
+        630,
+        1050
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Пески глинистые",
+        "score": 1.0,
+        "margin": 0.42857,
+        "alternative": "Глины",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 9,
+      "reference_layer": 11,
+      "xlsx_row": 2,
+      "observed_floor_m": 1076.2486,
+      "reference_floor_m": 1076.312056737589,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        444,
+        1058,
+        630,
+        1070
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 10,
+      "reference_layer": 12,
+      "xlsx_row": 2,
+      "observed_floor_m": 1068.8347,
+      "reference_floor_m": 1068.948936170213,
+      "reference_rock": "Граниты",
+      "region_px": [
+        444,
+        1078,
+        630,
+        1129
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.83547,
+        "margin": 0.05184,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глинисто-дресвянистые отложения",
+        "score": 0.4579,
+        "margin": 0.00812,
+        "alternative": "Глины",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7320",
+      "mode": "automatic",
+      "observed_layer": 11,
+      "reference_layer": null,
+      "xlsx_row": 2,
+      "observed_floor_m": 1060.5067,
+      "reference_floor_m": null,
+      "reference_rock": null,
+      "region_px": [
+        444,
+        1137,
+        630,
+        1194
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+        "score": 0.67721,
+        "margin": 0.03286,
+        "alternative": "Коры выветривания пород кристаллического фундамента",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.41632,
+        "margin": 0.03007,
+        "alternative": "Диориты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 3,
+      "observed_floor_m": 1120.818681318681,
+      "reference_floor_m": 1120.818681318681,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        837,
+        501,
+        1023,
+        719
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.82084,
+        "margin": 0.03932,
+        "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.51149,
+        "margin": 0.00944,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 3,
+      "observed_floor_m": 1120.181318681319,
+      "reference_floor_m": 1120.181318681319,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        833,
+        724,
+        1019,
+        727
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.90655,
+        "margin": 0.03292,
+        "alternative": "Алевролиты",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "score": 0.7663,
+        "margin": 0.01492,
+        "alternative": "Коры выветривания пород кристаллического фундамента",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 3,
+      "observed_floor_m": 1119.798901098901,
+      "reference_floor_m": 1119.798901098901,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        833,
+        729,
+        1019,
+        730
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.96265,
+        "margin": 0.0053,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 3,
+      "observed_floor_m": 1116.102197802198,
+      "reference_floor_m": 1116.102197802198,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        832,
+        735,
+        1018,
+        756
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.86315,
+        "margin": 0.04922,
+        "alternative": "Пески глинистые",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+        "score": 0.57243,
+        "margin": 0.02115,
+        "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 3,
+      "observed_floor_m": 1114.445054945055,
+      "reference_floor_m": 1114.445054945055,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        832,
+        763,
+        1018,
+        771
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Песчаники отсортированные литифицированные",
+        "score": 0.96011,
+        "margin": 0.0022,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.94444,
+        "margin": 0.0,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 3,
+      "observed_floor_m": 1113.68021978022,
+      "reference_floor_m": 1113.68021978022,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        832,
+        774,
+        1018,
+        778
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.87976,
+        "margin": 0.00888,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 0.76068,
+        "margin": 0.02003,
+        "alternative": "Глинисто-пепловые отложения, пепловые туфы",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 3,
+      "observed_floor_m": 1112.023076923077,
+      "reference_floor_m": 1112.023076923077,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        831,
+        782,
+        1017,
+        790
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Базальты тонко- и мелкопористые",
+        "score": 1.0,
+        "margin": 0.0,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 3,
+      "observed_floor_m": 1107.943956043956,
+      "reference_floor_m": 1107.943956043956,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        831,
+        796,
+        1017,
+        820
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.80396,
+        "margin": 0.02857,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.82391,
+        "margin": 0.19053,
+        "alternative": "Пески глинистые",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 3,
+      "observed_floor_m": 1104.374725274725,
+      "reference_floor_m": 1104.374725274725,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        830,
+        828,
+        1016,
+        849
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.85953,
+        "margin": 0.03086,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 0.61119,
+        "margin": 0.01062,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 3,
+      "observed_floor_m": 1090.607692307692,
+      "reference_floor_m": 1090.607692307692,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        828,
+        857,
+        1014,
+        957
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.67921,
+        "margin": 0.0199,
+        "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.47348,
+        "margin": 0.00206,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 11,
+      "reference_layer": 11,
+      "xlsx_row": 3,
+      "observed_floor_m": 1089.078021978022,
+      "reference_floor_m": 1089.078021978022,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        826,
+        963,
+        1012,
+        971
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Глины",
+        "score": 0.87713,
+        "margin": 0.0477,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Пески глинистые",
+        "score": 0.71534,
+        "margin": 0.01217,
+        "alternative": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 12,
+      "reference_layer": 12,
+      "xlsx_row": 3,
+      "observed_floor_m": 1086.401098901099,
+      "reference_floor_m": 1086.401098901099,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        825,
+        977,
+        1011,
+        990
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Конгломераты мелкогалечные гравелистые",
+        "score": 0.93286,
+        "margin": 0.00363,
+        "alternative": "Конгломераты крупногалечные, валунно-галечные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+        "score": 1.0,
+        "margin": 0.0,
+        "alternative": "Алевриты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 13,
+      "reference_layer": 13,
+      "xlsx_row": 3,
+      "observed_floor_m": 1081.302197802198,
+      "reference_floor_m": 1081.302197802198,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        824,
+        998,
+        1010,
+        1030
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.82804,
+        "margin": 0.07229,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.91645,
+        "margin": 0.11291,
+        "alternative": "Супеси",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 14,
+      "reference_layer": 14,
+      "xlsx_row": 3,
+      "observed_floor_m": 1076.203296703297,
+      "reference_floor_m": 1076.203296703297,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        823,
+        1038,
+        1009,
+        1071
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.87443,
+        "margin": 0.0669,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.91928,
+        "margin": 0.09671,
+        "alternative": "Супеси",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 15,
+      "reference_layer": 15,
+      "xlsx_row": 3,
+      "observed_floor_m": 1067.535164835165,
+      "reference_floor_m": 1067.535164835165,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        821,
+        1079,
+        1007,
+        1139
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.85381,
+        "margin": 0.02793,
+        "alternative": "Пески глинистые",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 0.43015,
+        "margin": 0.00214,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 16,
+      "reference_layer": 16,
+      "xlsx_row": 3,
+      "observed_floor_m": 1058.612087912088,
+      "reference_floor_m": 1058.612087912088,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        819,
+        1147,
+        1005,
+        1209
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.85283,
+        "margin": 0.0032,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.39646,
+        "margin": 0.03568,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "known",
+      "observed_layer": 17,
+      "reference_layer": 17,
+      "xlsx_row": 3,
+      "observed_floor_m": 1054.660439560439,
+      "reference_floor_m": 1054.660439560439,
+      "reference_rock": "Гранодиориты",
+      "region_px": [
+        818,
+        1217,
+        1004,
+        1240
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Супеси",
+        "score": 0.81627,
+        "margin": 0.00991,
+        "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "score": 0.50294,
+        "margin": 0.00055,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 3,
+      "observed_floor_m": 1120.7328,
+      "reference_floor_m": 1120.818681318681,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        837,
+        501,
+        1023,
+        720
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.82084,
+        "margin": 0.03932,
+        "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.51149,
+        "margin": 0.0104,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 9,
+      "xlsx_row": 3,
+      "observed_floor_m": 1104.2346,
+      "reference_floor_m": 1104.374725274725,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        831,
+        728,
+        1017,
+        849
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.88621,
+        "margin": 0.06673,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.38906,
+        "margin": 0.00062,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": 10,
+      "xlsx_row": 3,
+      "observed_floor_m": 1090.4924,
+      "reference_floor_m": 1090.607692307692,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        828,
+        857,
+        1014,
+        958
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.79118,
+        "margin": 0.0197,
+        "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+        "score": 0.46656,
+        "margin": 0.01062,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": 11,
+      "xlsx_row": 3,
+      "observed_floor_m": 1089.1334,
+      "reference_floor_m": 1089.078021978022,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        826,
+        964,
+        1012,
+        970
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Конгломераты крупногалечные, валунно-галечные",
+        "score": 0.81222,
+        "margin": 0.0032,
+        "alternative": "Галечник",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.75269,
+        "margin": 0.0167,
+        "alternative": "Галечник",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": 12,
+      "xlsx_row": 3,
+      "observed_floor_m": 1086.4536,
+      "reference_floor_m": 1086.401098901099,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        825,
+        976,
+        1011,
+        989
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Алевролиты",
+        "score": 0.98259,
+        "margin": 0.04705,
+        "alternative": "Алевриты",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 1.0,
+        "margin": 0.0,
+        "alternative": "Алевриты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": null,
+      "xlsx_row": 3,
+      "observed_floor_m": 1083.9007,
+      "reference_floor_m": null,
+      "reference_rock": null,
+      "region_px": [
+        825,
+        997,
+        1011,
+        1010
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 7,
+      "reference_layer": 13,
+      "xlsx_row": 3,
+      "observed_floor_m": 1081.386,
+      "reference_floor_m": 1081.302197802198,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        824,
+        1017,
+        1010,
+        1029
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 8,
+      "reference_layer": 14,
+      "xlsx_row": 3,
+      "observed_floor_m": 1076.3184,
+      "reference_floor_m": 1076.203296703297,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        823,
+        1037,
+        1009,
+        1069
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.87713,
+        "margin": 0.0671,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.92359,
+        "margin": 0.09896,
+        "alternative": "Алевролиты",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 9,
+      "reference_layer": 15,
+      "xlsx_row": 3,
+      "observed_floor_m": 1067.5295,
+      "reference_floor_m": 1067.535164835165,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        821,
+        1077,
+        1007,
+        1138
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески глинистые",
+        "score": 0.84975,
+        "margin": 0.03437,
+        "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Пески глинистые",
+        "score": 0.36475,
+        "margin": 0.00015,
+        "alternative": "Глины",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7351",
+      "mode": "automatic",
+      "observed_layer": 10,
+      "reference_layer": 17,
+      "xlsx_row": 3,
+      "observed_floor_m": 1054.4731,
+      "reference_floor_m": 1054.660439560439,
+      "reference_rock": "Гранодиориты",
+      "region_px": [
+        819,
+        1146,
+        1005,
+        1241
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.84416,
+        "margin": 0.02924,
+        "alternative": "Пески глинистые",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.36994,
+        "margin": 0.00109,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 4,
+      "observed_floor_m": 1119.074937027708,
+      "reference_floor_m": 1119.074937027708,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1319,
+        462,
+        1505,
+        734
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.82577,
+        "margin": 0.00799,
+        "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.48676,
+        "margin": 0.03988,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 4,
+      "observed_floor_m": 1115.637027707809,
+      "reference_floor_m": 1115.637027707809,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1321,
+        742,
+        1507,
+        761
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Супеси",
+        "score": 0.83881,
+        "margin": 0.02012,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "score": 0.55157,
+        "margin": 0.01486,
+        "alternative": "Супеси",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 4,
+      "observed_floor_m": 1113.854408060453,
+      "reference_floor_m": 1113.854408060453,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1321,
+        768,
+        1507,
+        776
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 0.86625,
+        "margin": 0.00692,
+        "alternative": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 0.8133,
+        "margin": 0.00245,
+        "alternative": "Глинисто-пепловые отложения, пепловые туфы",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 4,
+      "observed_floor_m": 1109.90717884131,
+      "reference_floor_m": 1109.90717884131,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1321,
+        783,
+        1507,
+        806
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Глинисто-дресвянистые отложения",
+        "score": 0.73976,
+        "margin": 0.01832,
+        "alternative": "Супеси",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "score": 0.50166,
+        "margin": 0.01324,
+        "alternative": "Конгломераты мелкогалечные гравелистые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 4,
+      "observed_floor_m": 1107.997229219143,
+      "reference_floor_m": 1107.997229219143,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1321,
+        813,
+        1507,
+        822
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески глинистые",
+        "score": 0.92433,
+        "margin": 0.02125,
+        "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "score": 0.85635,
+        "margin": 0.00823,
+        "alternative": "Супеси",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 4,
+      "observed_floor_m": 1107.61523929471,
+      "reference_floor_m": 1107.61523929471,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1321,
+        826,
+        1507,
+        828
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески глинистые",
+        "score": 0.91097,
+        "margin": 0.02154,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+        "score": 0.8343,
+        "margin": 0.03202,
+        "alternative": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 4,
+      "observed_floor_m": 1106.087279596977,
+      "reference_floor_m": 1106.087279596977,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        1321,
+        831,
+        1507,
+        838
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.92765,
+        "margin": 0.01502,
+        "alternative": "Супеси",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глинисто-пепловые отложения, пепловые туфы",
+        "score": 0.85417,
+        "margin": 0.02059,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 4,
+      "observed_floor_m": 1092.462972292191,
+      "reference_floor_m": 1092.462972292191,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1322,
+        844,
+        1508,
+        944
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.85838,
+        "margin": 0.11459,
+        "alternative": "Базальты тонко- и мелкопористые",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.5119,
+        "margin": 0.00302,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 4,
+      "observed_floor_m": 1090.935012594458,
+      "reference_floor_m": 1090.935012594458,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1322,
+        950,
+        1508,
+        957
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Алевролиты",
+        "score": 0.80508,
+        "margin": 0.0,
+        "alternative": "Алевриты",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.71429,
+        "margin": 0.00275,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 4,
+      "observed_floor_m": 1088.643073047859,
+      "reference_floor_m": 1088.643073047859,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1322,
+        963,
+        1508,
+        974
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.85592,
+        "margin": 0.06605,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.9359,
+        "margin": 0.04372,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 11,
+      "reference_layer": 11,
+      "xlsx_row": 4,
+      "observed_floor_m": 1084.05919395466,
+      "reference_floor_m": 1084.05919395466,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1323,
+        982,
+        1509,
+        1010
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.89265,
+        "margin": 0.06615,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.89035,
+        "margin": 0.01773,
+        "alternative": "Супеси",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 12,
+      "reference_layer": 12,
+      "xlsx_row": 4,
+      "observed_floor_m": 1078.965994962216,
+      "reference_floor_m": 1078.965994962216,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1323,
+        1018,
+        1509,
+        1050
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.8382,
+        "margin": 0.0546,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.87647,
+        "margin": 0.08023,
+        "alternative": "Супеси",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 13,
+      "reference_layer": 13,
+      "xlsx_row": 4,
+      "observed_floor_m": 1076.419395465995,
+      "reference_floor_m": 1076.419395465995,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1323,
+        1058,
+        1509,
+        1070
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 14,
+      "reference_layer": 14,
+      "xlsx_row": 4,
+      "observed_floor_m": 1074.891435768262,
+      "reference_floor_m": 1074.891435768262,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        1323,
+        1076,
+        1509,
+        1084
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Глины",
+        "score": 0.93769,
+        "margin": 0.08571,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+        "score": 0.72306,
+        "margin": 0.00877,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 15,
+      "reference_layer": 15,
+      "xlsx_row": 4,
+      "observed_floor_m": 1067.251637279597,
+      "reference_floor_m": 1067.251637279597,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1324,
+        1090,
+        1510,
+        1142
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески глинистые",
+        "score": 0.85366,
+        "margin": 0.0137,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 0.44839,
+        "margin": 0.03741,
+        "alternative": "Глины",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 16,
+      "reference_layer": 16,
+      "xlsx_row": 4,
+      "observed_floor_m": 1061.77644836272,
+      "reference_floor_m": 1061.77644836272,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1324,
+        1150,
+        1510,
+        1185
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.84524,
+        "margin": 0.0005,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.49252,
+        "margin": 0.01511,
+        "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 17,
+      "reference_layer": 17,
+      "xlsx_row": 4,
+      "observed_floor_m": 1057.956549118388,
+      "reference_floor_m": 1057.956549118388,
+      "reference_rock": "Алевриты с фрагментами растительной органики",
+      "region_px": [
+        1325,
+        1193,
+        1511,
+        1216
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.94888,
+        "margin": 0.0784,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.56029,
+        "margin": 0.04182,
+        "alternative": "Супеси",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "known",
+      "observed_layer": 18,
+      "reference_layer": 18,
+      "xlsx_row": 4,
+      "observed_floor_m": 1056.555919395466,
+      "reference_floor_m": 1056.555919395466,
+      "reference_rock": "Пески разнозернистые, с прослоями алевритистых",
+      "region_px": [
+        1325,
+        1222,
+        1511,
+        1228
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.93993,
+        "margin": 0.00191,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "score": 1.0,
+        "margin": 0.0,
+        "alternative": "Супеси",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 4,
+      "observed_floor_m": 1118.9289,
+      "reference_floor_m": 1119.074937027708,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1319,
+        462,
+        1505,
+        734
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.82577,
+        "margin": 0.00799,
+        "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.48676,
+        "margin": 0.03988,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 4,
+      "observed_floor_m": 1115.4698,
+      "reference_floor_m": 1115.637027707809,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1321,
+        742,
+        1507,
+        762
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Супеси",
+        "score": 0.83854,
+        "margin": 0.01989,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Галечник",
+        "score": 0.54286,
+        "margin": 0.01121,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 4,
+      "observed_floor_m": 1113.7403,
+      "reference_floor_m": 1113.854408060453,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1321,
+        768,
+        1507,
+        777
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Песчаники отсортированные литифицированные",
+        "score": 0.85919,
+        "margin": 3e-05,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глинисто-пепловые отложения, пепловые туфы",
+        "score": 0.78439,
+        "margin": 0.03717,
+        "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 4,
+      "observed_floor_m": 1109.7854,
+      "reference_floor_m": 1109.90717884131,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1321,
+        783,
+        1507,
+        806
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Глинисто-дресвянистые отложения",
+        "score": 0.73976,
+        "margin": 0.01832,
+        "alternative": "Супеси",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "score": 0.50166,
+        "margin": 0.01324,
+        "alternative": "Конгломераты мелкогалечные гравелистые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": 6,
+      "xlsx_row": 4,
+      "observed_floor_m": 1107.3818,
+      "reference_floor_m": 1107.61523929471,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1321,
+        814,
+        1507,
+        826
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески глинистые",
+        "score": 0.91112,
+        "margin": 0.01386,
+        "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+        "score": 0.85,
+        "margin": 0.00933,
+        "alternative": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": 7,
+      "xlsx_row": 4,
+      "observed_floor_m": 1105.983,
+      "reference_floor_m": 1106.087279596977,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        1321,
+        832,
+        1507,
+        838
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "score": 0.92948,
+        "margin": 0.01712,
+        "alternative": "Супеси",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+        "score": 0.90246,
+        "margin": 0.01934,
+        "alternative": "Глинисто-пепловые отложения, пепловые туфы",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 7,
+      "reference_layer": 8,
+      "xlsx_row": 4,
+      "observed_floor_m": 1092.3885,
+      "reference_floor_m": 1092.462972292191,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1322,
+        844,
+        1508,
+        943
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.85838,
+        "margin": 0.11459,
+        "alternative": "Базальты тонко- и мелкопористые",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.51333,
+        "margin": 0.00313,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 8,
+      "reference_layer": 10,
+      "xlsx_row": 4,
+      "observed_floor_m": 1088.4463,
+      "reference_floor_m": 1088.643073047859,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1322,
+        951,
+        1508,
+        974
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.81898,
+        "margin": 0.00639,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.57564,
+        "margin": 0.02102,
+        "alternative": "Алевриты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 9,
+      "reference_layer": 11,
+      "xlsx_row": 4,
+      "observed_floor_m": 1083.9445,
+      "reference_floor_m": 1084.05919395466,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1323,
+        982,
+        1509,
+        1010
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.89265,
+        "margin": 0.06615,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.89035,
+        "margin": 0.01773,
+        "alternative": "Супеси",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 10,
+      "reference_layer": null,
+      "xlsx_row": 4,
+      "observed_floor_m": 1081.3502,
+      "reference_floor_m": null,
+      "reference_rock": null,
+      "region_px": [
+        1323,
+        1018,
+        1509,
+        1030
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 11,
+      "reference_layer": 12,
+      "xlsx_row": 4,
+      "observed_floor_m": 1078.9467,
+      "reference_floor_m": 1078.965994962216,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1323,
+        1038,
+        1509,
+        1049
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.93449,
+        "margin": 0.00457,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+        "score": 0.9,
+        "margin": 0.1,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 12,
+      "reference_layer": 13,
+      "xlsx_row": 4,
+      "observed_floor_m": 1076.3143,
+      "reference_floor_m": 1076.419395465995,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1323,
+        1057,
+        1509,
+        1070
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 13,
+      "reference_layer": 15,
+      "xlsx_row": 4,
+      "observed_floor_m": 1067.2216,
+      "reference_floor_m": 1067.251637279597,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1324,
+        1078,
+        1510,
+        1141
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.8505,
+        "margin": 0.00891,
+        "alternative": "Пески глинистые",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.42861,
+        "margin": 0.00709,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 14,
+      "reference_layer": 16,
+      "xlsx_row": 4,
+      "observed_floor_m": 1061.7152,
+      "reference_floor_m": 1061.77644836272,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1324,
+        1149,
+        1510,
+        1184
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Песчаники отсортированные литифицированные",
+        "score": 0.9252,
+        "margin": 0.00035,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.50207,
+        "margin": 0.03997,
+        "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 15,
+      "reference_layer": 17,
+      "xlsx_row": 4,
+      "observed_floor_m": 1057.8619,
+      "reference_floor_m": 1057.956549118388,
+      "reference_rock": "Алевриты с фрагментами растительной органики",
+      "region_px": [
+        1325,
+        1192,
+        1511,
+        1215
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.94863,
+        "margin": 0.0761,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "score": 0.49708,
+        "margin": 0.01092,
+        "alternative": "Конгломераты мелкогалечные гравелистые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7321",
+      "mode": "automatic",
+      "observed_layer": 16,
+      "reference_layer": 18,
+      "xlsx_row": 4,
+      "observed_floor_m": 1056.3359,
+      "reference_floor_m": 1056.555919395466,
+      "reference_rock": "Пески разнозернистые, с прослоями алевритистых",
+      "region_px": [
+        1325,
+        1221,
+        1511,
+        1228
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.94699,
+        "margin": 0.01254,
+        "alternative": "Супеси",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Супеси",
+        "score": 1.0,
+        "margin": 0.02128,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 5,
+      "observed_floor_m": 1118.541666666667,
+      "reference_floor_m": 1118.541666666667,
+      "reference_rock": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "region_px": [
+        1615,
+        430,
+        1801,
+        738
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.76321,
+        "margin": 0.01338,
+        "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.50021,
+        "margin": 0.04055,
+        "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 5,
+      "observed_floor_m": 1114.09375,
+      "reference_floor_m": 1114.09375,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        1615,
+        746,
+        1801,
+        773
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Глины",
+        "score": 0.889,
+        "margin": 0.12723,
+        "alternative": "Алевриты",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.7,
+        "margin": 0.01313,
+        "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 5,
+      "observed_floor_m": 1107.358333333333,
+      "reference_floor_m": 1107.358333333333,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1615,
+        781,
+        1801,
+        827
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Алевриты",
+        "score": 0.88927,
+        "margin": 0.01002,
+        "alternative": "Глины",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.59415,
+        "margin": 0.04931,
+        "alternative": "Алевриты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 5,
+      "observed_floor_m": 1105.70625,
+      "reference_floor_m": 1105.70625,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        1615,
+        833,
+        1801,
+        841
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.90605,
+        "margin": 0.02861,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 1.0,
+        "margin": 0.0,
+        "alternative": "Базальты тонко- и мелкопористые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 5,
+      "observed_floor_m": 1093.252083333333,
+      "reference_floor_m": 1093.252083333333,
+      "reference_rock": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "region_px": [
+        1615,
+        848,
+        1801,
+        938
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Алевриты",
+        "score": 0.75852,
+        "margin": 0.03408,
+        "alternative": "Глины",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.45538,
+        "margin": 0.04021,
+        "alternative": "Алевриты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 5,
+      "observed_floor_m": 1088.677083333333,
+      "reference_floor_m": 1088.677083333333,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1615,
+        946,
+        1801,
+        974
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.86598,
+        "margin": 0.07542,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.75494,
+        "margin": 0.00331,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 5,
+      "observed_floor_m": 1077.49375,
+      "reference_floor_m": 1077.49375,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1615,
+        982,
+        1801,
+        1062
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.90981,
+        "margin": 0.07352,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.62845,
+        "margin": 0.00595,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 5,
+      "observed_floor_m": 1073.554166666667,
+      "reference_floor_m": 1073.554166666667,
+      "reference_rock": "Пески разнозернистые, с прослоями алевритистых",
+      "region_px": [
+        1615,
+        1070,
+        1801,
+        1093
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.86348,
+        "margin": 0.04094,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.67798,
+        "margin": 0.02031,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 5,
+      "observed_floor_m": 1071.775,
+      "reference_floor_m": 1071.775,
+      "reference_rock": "Алевриты с фрагментами растительной органики",
+      "region_px": [
+        1615,
+        1100,
+        1801,
+        1108
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Песчаники отсортированные литифицированные",
+        "score": 0.89615,
+        "margin": 0.05899,
+        "alternative": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 0.71123,
+        "margin": 0.01428,
+        "alternative": "Пески глинистые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 5,
+      "observed_floor_m": 1068.470833333333,
+      "reference_floor_m": 1068.470833333333,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        1615,
+        1115,
+        1801,
+        1133
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Песчано-дресвянистые отложения с примесью пеплового материала",
+        "score": 0.80527,
+        "margin": 0.00242,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глинисто-пепловые отложения, пепловые туфы",
+        "score": 0.58555,
+        "margin": 0.00191,
+        "alternative": "Галечник",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "known",
+      "observed_layer": 11,
+      "reference_layer": 11,
+      "xlsx_row": 5,
+      "observed_floor_m": 1068.089583333333,
+      "reference_floor_m": 1068.089583333333,
+      "reference_rock": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+      "region_px": [
+        1615,
+        1138,
+        1801,
+        1139
+      ],
+      "sample_baseline": "Кора выветривания диоритов",
+      "symbol": {
+        "name": "Супеси",
+        "score": 0.93113,
+        "margin": 0.0317,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 5,
+      "observed_floor_m": 1118.4273,
+      "reference_floor_m": 1118.541666666667,
+      "reference_rock": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "region_px": [
+        1615,
+        430,
+        1801,
+        739
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.76321,
+        "margin": 0.01338,
+        "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.49338,
+        "margin": 0.02795,
+        "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 4,
+      "xlsx_row": 5,
+      "observed_floor_m": 1105.63,
+      "reference_floor_m": 1105.70625,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        1615,
+        747,
+        1801,
+        840
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Глины",
+        "score": 0.88453,
+        "margin": 0.11707,
+        "alternative": "Алевриты",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.60009,
+        "margin": 0.12073,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": 6,
+      "xlsx_row": 5,
+      "observed_floor_m": 1088.6644,
+      "reference_floor_m": 1088.677083333333,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        1615,
+        848,
+        1801,
+        973
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.77665,
+        "margin": 0.03164,
+        "alternative": "Супеси",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.44079,
+        "margin": 0.00969,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": null,
+      "xlsx_row": 5,
+      "observed_floor_m": 1086.631,
+      "reference_floor_m": null,
+      "reference_rock": null,
+      "region_px": [
+        1615,
+        980,
+        1801,
+        990
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": null,
+      "xlsx_row": 5,
+      "observed_floor_m": 1084.0767,
+      "reference_floor_m": null,
+      "reference_rock": null,
+      "region_px": [
+        1615,
+        997,
+        1801,
+        1009
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.89462,
+        "margin": 0.00519,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Коры выветривания пород кристаллического фундамента",
+        "score": 0.53333,
+        "margin": 0.08095,
+        "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": null,
+      "xlsx_row": 5,
+      "observed_floor_m": 1081.5604,
+      "reference_floor_m": null,
+      "reference_rock": null,
+      "region_px": [
+        1615,
+        1017,
+        1801,
+        1029
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 5,
+      "observed_floor_m": 1077.3285,
+      "reference_floor_m": 1077.49375,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        1615,
+        1037,
+        1801,
+        1062
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.89866,
+        "margin": 0.06965,
+        "alternative": "Супеси",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.90216,
+        "margin": 0.08023,
+        "alternative": "Супеси",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 5,
+      "observed_floor_m": 1073.6431,
+      "reference_floor_m": 1073.554166666667,
+      "reference_rock": "Пески разнозернистые, с прослоями алевритистых",
+      "region_px": [
+        1615,
+        1070,
+        1801,
+        1091
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Аргиллиты",
+        "score": 0.85809,
+        "margin": 0.02954,
+        "alternative": "Супеси",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.72295,
+        "margin": 0.04405,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7350",
+      "mode": "automatic",
+      "observed_layer": 9,
+      "reference_layer": 10,
+      "xlsx_row": 5,
+      "observed_floor_m": 1068.5852,
+      "reference_floor_m": 1068.470833333333,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        1615,
+        1099,
+        1801,
+        1131
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески глинистые",
+        "score": 0.88314,
+        "margin": 0.06623,
+        "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Конгломераты крупногалечные, валунно-галечные",
+        "score": 0.43071,
+        "margin": 0.03348,
+        "alternative": "Глинисто-пепловые отложения, пепловые туфы",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 6,
+      "observed_floor_m": 1120.329808917198,
+      "reference_floor_m": 1120.329808917198,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        2102,
+        404,
+        2288,
+        724
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.67249,
+        "margin": 0.0533,
+        "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.48354,
+        "margin": 0.00411,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 6,
+      "observed_floor_m": 1108.725859872612,
+      "reference_floor_m": 1108.725859872612,
+      "reference_rock": "Граниты",
+      "region_px": [
+        2106,
+        732,
+        2292,
+        815
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Глины",
+        "score": 0.84976,
+        "margin": 0.12773,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.52026,
+        "margin": 0.00977,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 6,
+      "observed_floor_m": 1096.866878980892,
+      "reference_floor_m": 1096.866878980892,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        2107,
+        823,
+        2293,
+        908
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.75645,
+        "margin": 0.15329,
+        "alternative": "Базальты тонко- и мелкопористые",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.62963,
+        "margin": 0.01816,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 6,
+      "observed_floor_m": 1088.705859872612,
+      "reference_floor_m": 1088.705859872612,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        2108,
+        916,
+        2294,
+        973
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.89658,
+        "margin": 0.0789,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.54671,
+        "margin": 0.01736,
+        "alternative": "Алевриты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 6,
+      "observed_floor_m": 1086.665605095541,
+      "reference_floor_m": 1086.665605095541,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        2109,
+        980,
+        2295,
+        990
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Алевролиты",
+        "score": 0.79674,
+        "margin": 0.0,
+        "alternative": "Алевриты",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Галечник",
+        "score": 0.68571,
+        "margin": 0.01905,
+        "alternative": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 6,
+      "observed_floor_m": 1082.585095541401,
+      "reference_floor_m": 1082.585095541401,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        2109,
+        997,
+        2295,
+        1021
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.83992,
+        "margin": 0.03483,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Галечник",
+        "score": 0.61875,
+        "margin": 0.04726,
+        "alternative": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 6,
+      "observed_floor_m": 1081.82,
+      "reference_floor_m": 1081.82,
+      "reference_rock": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "region_px": [
+        2110,
+        1026,
+        2296,
+        1030
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Галечник",
+        "score": 0.85753,
+        "margin": 0.01109,
+        "alternative": "Глины",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Глинисто-дресвянистые отложения",
+        "score": 0.94737,
+        "margin": 0.03828,
+        "alternative": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 6,
+      "observed_floor_m": 1081.437452229299,
+      "reference_floor_m": 1081.437452229299,
+      "reference_rock": "Кора выветривания диоритов",
+      "region_px": [
+        2110,
+        1032,
+        2296,
+        1033
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Песчаники отсортированные литифицированные",
+        "score": 0.97474,
+        "margin": 0.0046,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": null,
+        "score": 0.0,
+        "margin": 0.0,
+        "alternative": null,
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 6,
+      "observed_floor_m": 1078.122038216561,
+      "reference_floor_m": 1078.122038216561,
+      "reference_rock": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+      "region_px": [
+        2110,
+        1038,
+        2296,
+        1056
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.86343,
+        "margin": 0.00691,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Галечник",
+        "score": 0.52229,
+        "margin": 0.00021,
+        "alternative": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 6,
+      "observed_floor_m": 1063.585222929936,
+      "reference_floor_m": 1063.585222929936,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        2111,
+        1064,
+        2297,
+        1171
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Коры выветривания пород кристаллического фундамента",
+        "score": 0.75518,
+        "margin": 0.00066,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Коры выветривания пород кристаллического фундамента",
+        "score": 0.50267,
+        "margin": 0.1171,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 6,
+      "observed_floor_m": 1120.3102,
+      "reference_floor_m": 1120.329808917198,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        2102,
+        404,
+        2288,
+        723
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.67249,
+        "margin": 0.0533,
+        "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+        "score": 0.47737,
+        "margin": 0.00158,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 6,
+      "observed_floor_m": 1108.7123,
+      "reference_floor_m": 1108.725859872612,
+      "reference_rock": "Граниты",
+      "region_px": [
+        2106,
+        731,
+        2292,
+        815
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Глины",
+        "score": 0.89675,
+        "margin": 0.13635,
+        "alternative": "Алевриты",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.58273,
+        "margin": 0.09225,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 6,
+      "observed_floor_m": 1097.0001,
+      "reference_floor_m": 1096.866878980892,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        2107,
+        823,
+        2293,
+        907
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.75645,
+        "margin": 0.15329,
+        "alternative": "Базальты тонко- и мелкопористые",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.49485,
+        "margin": 0.00262,
+        "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 6,
+      "observed_floor_m": 1088.8575,
+      "reference_floor_m": 1088.705859872612,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        2108,
+        915,
+        2294,
+        971
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.8678,
+        "margin": 0.07126,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.50911,
+        "margin": 0.00037,
+        "alternative": "Алевриты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": 7,
+      "xlsx_row": 6,
+      "observed_floor_m": 1081.9724,
+      "reference_floor_m": 1081.82,
+      "reference_rock": "Базальты крупнопористые, пузыристые, шлаковидные",
+      "region_px": [
+        2109,
+        979,
+        2295,
+        1025
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески глинистые",
+        "score": 0.81678,
+        "margin": 0.02436,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.42957,
+        "margin": 0.00585,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7322",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": null,
+      "xlsx_row": 6,
+      "observed_floor_m": 1063.9214,
+      "reference_floor_m": null,
+      "reference_rock": null,
+      "region_px": [
+        2111,
+        1033,
+        2297,
+        1167
+      ],
+      "sample_baseline": "Пески разнозернистые, с прослоями алевритистых",
+      "symbol": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.75927,
+        "margin": 0.01432,
+        "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.4318,
+        "margin": 0.01873,
+        "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 1,
+      "reference_layer": 1,
+      "xlsx_row": 7,
+      "observed_floor_m": 1154.826448736998,
+      "reference_floor_m": 1154.826448736998,
+      "reference_rock": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+      "region_px": [
+        2831,
+        357,
+        3017,
+        451
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.81613,
+        "margin": 0.0805,
+        "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+        "score": 0.56429,
+        "margin": 0.06656,
+        "alternative": "Алевролиты",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 2,
+      "reference_layer": 2,
+      "xlsx_row": 7,
+      "observed_floor_m": 1134.730163447251,
+      "reference_floor_m": 1134.730163447251,
+      "reference_rock": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+      "region_px": [
+        2831,
+        459,
+        3017,
+        610
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.84029,
+        "margin": 0.0246,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.76883,
+        "margin": 0.19069,
+        "alternative": "Базальты тонко- и мелкопористые",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 3,
+      "reference_layer": 3,
+      "xlsx_row": 7,
+      "observed_floor_m": 1121.629420505201,
+      "reference_floor_m": 1121.629420505201,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        2831,
+        618,
+        3017,
+        713
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.92655,
+        "margin": 0.09417,
+        "alternative": "Базальты тонко- и мелкопористые",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.61887,
+        "margin": 0.09034,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 4,
+      "reference_layer": 4,
+      "xlsx_row": 7,
+      "observed_floor_m": 1117.686478454681,
+      "reference_floor_m": 1117.686478454681,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        2832,
+        721,
+        3018,
+        744
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Алевролиты",
+        "score": 0.8286,
+        "margin": 0.03112,
+        "alternative": "Алевриты",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.53325,
+        "margin": 0.01705,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 5,
+      "reference_layer": 5,
+      "xlsx_row": 7,
+      "observed_floor_m": 1113.361961367013,
+      "reference_floor_m": 1113.361961367013,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        2832,
+        752,
+        3018,
+        778
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Глинисто-дресвянистые отложения",
+        "score": 0.84596,
+        "margin": 0.00392,
+        "alternative": "Пески глинистые",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Конгломераты мелкогалечные гравелистые",
+        "score": 0.56947,
+        "margin": 0.01074,
+        "alternative": "Конгломераты крупногалечные, валунно-галечные",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 6,
+      "reference_layer": 6,
+      "xlsx_row": 7,
+      "observed_floor_m": 1107.129569093611,
+      "reference_floor_m": 1107.129569093611,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        2832,
+        786,
+        3018,
+        827
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.81473,
+        "margin": 0.07833,
+        "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.60614,
+        "margin": 0.01638,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 7,
+      "reference_layer": 7,
+      "xlsx_row": 7,
+      "observed_floor_m": 1098.353343239227,
+      "reference_floor_m": 1098.353343239227,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        2832,
+        835,
+        3018,
+        896
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.8277,
+        "margin": 0.04548,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.54791,
+        "margin": 0.02346,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 8,
+      "reference_layer": 8,
+      "xlsx_row": 7,
+      "observed_floor_m": 1094.283209509658,
+      "reference_floor_m": 1094.283209509658,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        2832,
+        904,
+        3018,
+        928
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Алевролиты",
+        "score": 0.92452,
+        "margin": 0.02035,
+        "alternative": "Алевриты",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Супеси",
+        "score": 0.5652,
+        "margin": 0.02439,
+        "alternative": "Глыбово-щебнистые отложения с песчано-алевритовым заполнителем",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 9,
+      "reference_layer": 9,
+      "xlsx_row": 7,
+      "observed_floor_m": 1093.774442793462,
+      "reference_floor_m": 1093.774442793462,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        2832,
+        933,
+        3018,
+        936
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Алевролиты",
+        "score": 0.98667,
+        "margin": 0.0,
+        "alternative": "Алевриты",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.88136,
+        "margin": 0.01929,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "known",
+      "observed_layer": 10,
+      "reference_layer": 10,
+      "xlsx_row": 7,
+      "observed_floor_m": 1093.392867756315,
+      "reference_floor_m": 1093.392867756315,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        2832,
+        937,
+        3018,
+        939
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Алевриты",
+        "score": 0.91625,
+        "margin": 0.00705,
+        "alternative": "Алевролиты",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.93878,
+        "margin": 0.02615,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 1,
+      "reference_layer": 3,
+      "xlsx_row": 7,
+      "observed_floor_m": 1121.7409,
+      "reference_floor_m": 1121.629420505201,
+      "reference_rock": "Пески разнозернистые слабосвязанные",
+      "region_px": [
+        2831,
+        357,
+        3017,
+        712
+      ],
+      "sample_baseline": "Кора выветривания гранитов",
+      "symbol": {
+        "name": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "score": 0.85456,
+        "margin": 0.06568,
+        "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Коры выветривания пород кристаллического фундамента",
+        "score": 0.50337,
+        "margin": 0.00134,
+        "alternative": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 2,
+      "reference_layer": 5,
+      "xlsx_row": 7,
+      "observed_floor_m": 1113.5867,
+      "reference_floor_m": 1113.361961367013,
+      "reference_rock": "Кора выветривания гранитов",
+      "region_px": [
+        2832,
+        720,
+        3018,
+        776
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Глины",
+        "score": 0.87244,
+        "margin": 0.04028,
+        "alternative": "Глинисто-дресвянистые отложения",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Глины",
+        "score": 0.56332,
+        "margin": 0.06818,
+        "alternative": "Алевролиты",
+        "accepted": true
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 3,
+      "reference_layer": null,
+      "xlsx_row": 7,
+      "observed_floor_m": 1107.4488,
+      "reference_floor_m": null,
+      "reference_rock": null,
+      "region_px": [
+        2832,
+        784,
+        3018,
+        825
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Базальты массивные тонкозернистые и скрытокристаллические",
+        "score": 0.83413,
+        "margin": 0.05906,
+        "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.60215,
+        "margin": 0.00756,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 4,
+      "reference_layer": 7,
+      "xlsx_row": 7,
+      "observed_floor_m": 1098.4957,
+      "reference_floor_m": 1098.353343239227,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        2832,
+        833,
+        3018,
+        896
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Пески, песчаники разнозернистые слабосвязанные",
+        "score": 0.82503,
+        "margin": 0.04282,
+        "alternative": "Песчаники отсортированные литифицированные",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Аргиллиты",
+        "score": 0.5257,
+        "margin": 0.01654,
+        "alternative": "Алевролиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 5,
+      "reference_layer": 9,
+      "xlsx_row": 7,
+      "observed_floor_m": 1093.905,
+      "reference_floor_m": 1093.774442793462,
+      "reference_rock": "Алевриты",
+      "region_px": [
+        2832,
+        904,
+        3018,
+        932
+      ],
+      "sample_baseline": "Алевриты",
+      "symbol": {
+        "name": "Алевролиты",
+        "score": 0.93756,
+        "margin": 0.01715,
+        "alternative": "Алевриты",
+        "accepted": false
+      },
+      "pixel": {
+        "name": "Алевриты",
+        "score": 0.53586,
+        "margin": 0.02572,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    },
+    {
+      "well": "7323",
+      "mode": "automatic",
+      "observed_layer": 6,
+      "reference_layer": null,
+      "xlsx_row": 7,
+      "observed_floor_m": 1088.173,
+      "reference_floor_m": null,
+      "reference_rock": null,
+      "region_px": [
+        2832,
+        940,
+        3018,
+        977
+      ],
+      "sample_baseline": "Пески разнозернистые слабосвязанные",
+      "symbol": {
+        "name": "Граниты средне-, реже мелкозернистые роговообманково-биотитовые и биотитовые",
+        "score": 0.9179,
+        "margin": 0.12066,
+        "alternative": "Коры выветривания пород кристаллического фундамента",
+        "accepted": true
+      },
+      "pixel": {
+        "name": "Алевролиты",
+        "score": 0.5705,
+        "margin": 0.01384,
+        "alternative": "Аргиллиты",
+        "accepted": false
+      }
+    }
+  ]
+}

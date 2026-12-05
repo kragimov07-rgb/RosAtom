@@ -1,6 +1,10 @@
 import unittest
+from unittest.mock import patch
 
-from section_calibration import HORIZON_SOURCE, apply_profile_calibration, parse_horizon_label, vertical_scale
+import cv2
+import numpy as np
+
+from section_calibration import HORIZON_SOURCE, _horizon_extent, _triangle_surface, apply_profile_calibration, parse_horizon_label, vertical_scale
 from section_export import measure_well
 from section_geology import without_horizon_candidates
 
@@ -14,6 +18,42 @@ def example(number, x, depth):
 
 
 class CalibrationTest(unittest.TestCase):
+    def test_downward_collar_marker_needs_ground_on_both_sides(self):
+        image = np.full((230,260),255,np.uint8)
+        cv2.polylines(image,[np.int32([[124,88],[130,101],[136,88]])],True,70,1,cv2.LINE_AA)
+        cv2.line(image,(130,101),(130,218),80,1,cv2.LINE_AA)
+        self.assertIsNone(_triangle_surface(image,130,82,200))
+        cv2.line(image,(130,101),(232,91),70,1,cv2.LINE_AA)
+        self.assertIsNone(_triangle_surface(image,130,82,200))
+        cv2.line(image,(28,111),(130,101),70,1,cv2.LINE_AA)
+        self.assertAlmostEqual(_triangle_surface(image,130,82,200),101,delta=1)
+
+    def test_interrupted_horizon_requires_visible_stroke_past_outer_well(self):
+        ink = np.zeros((200, 500), np.uint8)
+        ink[80, 10:450] = 1
+        ink[20:160, 470] = 1
+        mouths = [40, 470]
+        self.assertIsNone(_horizon_extent(ink, 10, 449, 0, 80, mouths))
+        ink[80, 470:490] = 1
+        self.assertEqual(_horizon_extent(ink, 10, 449, 0, 80, mouths), (10, 470))
+        self.assertIsNone(_horizon_extent(ink, 10, 400, 0, 80, mouths))
+
+    def test_horizon_label_in_left_margin_keeps_full_sheet_coordinates(self):
+        image = np.full((260, 640, 3), 255, np.uint8)
+        cv2.line(image, (105, 130), (590, 130), (0, 0, 0), 1)
+        image[110:121, 65:84] = 90
+        wells = [example("01", 160, 40), example("02", 450, 40)]
+        def read_margin(gray, start, y, width, engine):
+            ys, xs = np.where(gray == 90)
+            if len(xs):
+                return 100, "Fop.100M", .99, [xs.min(), ys.min(), xs.max()+1, ys.max()+1]
+        with patch("section_calibration._read_label", side_effect=read_margin):
+            apply_profile_calibration(wells, image, object(), [100, 20, 600, 230], read_horizons=True)
+        for well in wells:
+            reference, = well["height_references"]
+            self.assertEqual(reference["label_box_px"], [65, 110, 84, 121])
+            self.assertAlmostEqual(reference["y_at_mouth_x_px"], 130)
+
     def test_signed_horizon_recovers_missing_depth_at_two_resolutions(self):
         for zoom in (1, 2):
             reference = example("01", 20, 40)

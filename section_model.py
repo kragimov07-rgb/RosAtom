@@ -2,7 +2,7 @@
 
 import math
 import tkinter as tk
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from tkinter import simpledialog, ttk
 
 from section_export import measure_well
@@ -16,6 +16,8 @@ CONTACT = "#913e70"
 PALETTE = ("#d5a35b", "#9eb5a6", "#bb8b80", "#7d9ca9", "#c5b573", "#9689a4",
            "#90a979", "#bc8f55", "#86afb3", "#bb9aa4", "#878e74", "#ac9b77")
 
+ORE = {">=0.01": "#c0392b", "<0.01": "#2e8b57", None: "#d9900f"}
+
 
 @dataclass
 class Column:
@@ -27,6 +29,7 @@ class Column:
     water: float | None
     bottom: float | None
     layers: list
+    ore: list = field(default_factory=list)   # [(z_top, z_bottom, category, conflict)]
 
     def boundary(self, rock, occurrence):
         hits = [z for z,name in self.layers if name == rock]
@@ -42,8 +45,15 @@ def collect_columns(profile, scale):
             bottom = head - vertical * (well["bottom_px"][1]-well["mouth_px"][1])
         plan = well.get("plan_px")
         xy = (plan[0]*scale,-plan[1]*scale) if plan is not None else None
+        ore = []
+        for oi in well.get("ore_intervals") or []:
+            top_d, bot_d = oi.get("top_depth_m"), oi.get("bottom_depth_m")
+            cat = oi.get("category") or oi.get("contour_category")
+            conflict = bool(oi.get("review_issue"))
+            if head is not None and top_d is not None and bot_d is not None and bot_d > top_d:
+                ore.append((head-top_d, head-bot_d, cat, conflict))
         columns.append(Column(well,num,well["mouth_px"][0]*scale,xy,head,water,bottom,
-                              [(z,name) for z,name,_,_ in layers if z is not None]))
+                              [(z,name) for z,name,_,_ in layers if z is not None], ore))
     return sorted(columns,key=lambda c:c.along)
 
 

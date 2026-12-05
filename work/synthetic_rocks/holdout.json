@@ -1,0 +1,139 @@
+{
+  "source": "18118.pdf",
+  "page": 14,
+  "source_sha256": "b10cd5309a792416fb2514988096b01c013d00df5b66981d20f84165cc3a9e32",
+  "profile_bounds": [
+    35,
+    315,
+    3600,
+    1035
+  ],
+  "tolerance_m": 0.25,
+  "reference_count": 8,
+  "proposed_count": 37,
+  "summary": {
+    "paired": 5,
+    "original_correct": 4,
+    "synthetic_correct": 3,
+    "both_correct": 3,
+    "both_wrong": 1,
+    "fixed_by_synthetic": 0,
+    "lost_by_synthetic": 1,
+    "synthetic_named_among_paired": 5
+  },
+  "rows": [
+    {
+      "number": "8315",
+      "reference_y_px": 637,
+      "reference_elevation_m": 1106.8604,
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Алевриты",
+      "y_px": 635.4,
+      "region_px": [
+        337,
+        625,
+        523,
+        633
+      ],
+      "observed_elevation_m": 1107.0541
+    },
+    {
+      "number": "8315",
+      "reference_y_px": 804,
+      "reference_elevation_m": 1084.3959,
+      "reference": "Щебнисто-дресвянистые отложения",
+      "matched_floor": true,
+      "original": "Щебнисто-дресвянистые отложения",
+      "synthetic": "Галечно-песчаные отложения, слабосвязанные",
+      "y_px": 801.8,
+      "region_px": [
+        337,
+        753,
+        523,
+        798
+      ],
+      "observed_elevation_m": 1084.6456
+    },
+    {
+      "number": "8315",
+      "reference_y_px": 821,
+      "reference_elevation_m": 1082.1091,
+      "reference": "Коры выветривания по кристаллическим породам фундамента",
+      "matched_floor": true,
+      "original": "Метаморфизованные песчаники",
+      "synthetic": "Туфы разнообломочные, туфобрекчии, конглобрекчии",
+      "y_px": 820.8,
+      "region_px": [
+        337,
+        806,
+        523,
+        817
+      ],
+      "observed_elevation_m": 1082.0869
+    },
+    {
+      "number": "8314",
+      "reference_y_px": 563,
+      "reference_elevation_m": 1116.8293,
+      "reference": "Пески алевритистые, слабосвязанные",
+      "matched_floor": true,
+      "original": "Пески алевритистые, слабосвязанные",
+      "synthetic": "Пески алевритистые, слабосвязанные",
+      "y_px": 561.8,
+      "region_px": [
+        1082,
+        554,
+        1268,
+        560
+      ],
+      "observed_elevation_m": 1116.965
+    },
+    {
+      "number": "8314",
+      "reference_y_px": 635,
+      "reference_elevation_m": 1107.1356,
+      "reference": "Алевриты",
+      "matched_floor": true,
+      "original": "Алевриты",
+      "synthetic": "Алевриты",
+      "y_px": 633.7,
+      "region_px": [
+        1082,
+        625,
+        1268,
+        632
+      ],
+      "observed_elevation_m": 1107.2612
+    },
+    {
+      "number": "8313",
+      "reference_y_px": 476,
+      "reference_elevation_m": 1129.3008,
+      "reference": "Пески алевритистые, слабосвязанные",
+      "matched_floor": false,
+      "original": null,
+      "synthetic": null
+    },
+    {
+      "number": "8313",
+      "reference_y_px": 497,
+      "reference_elevation_m": 1126.3984,
+      "reference": "Пески дресвянистые, хлидолиты, слабосвязанные",
+      "matched_floor": false,
+      "original": null,
+      "synthetic": null
+    },
+    {
+      "number": "8313",
+      "reference_y_px": 519,
+      "reference_elevation_m": 1123.3577,
+      "reference": "Коры выветривания по кристаллическим породам фундамента",
+      "matched_floor": false,
+      "original": null,
+      "synthetic": null
+    }
+  ],
+  "weights_sha256": "6cb8a3cd3b2f05f3e3db1681109d6d97bd7d2864cbddc008cb46050582828e31"
+}
