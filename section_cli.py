@@ -40,7 +40,7 @@ def detect(args):
     profiles = []
     for index, bounds in enumerate(args.profile or [None], 1):
         wells = detect_profile(image, ocr, bounds)
-        apply_profile_calibration(wells, image, ocr, bounds)
+        apply_profile_calibration(wells, image, ocr, bounds, read_horizons=legend in SOURCES)
         if legend and legend!="none":
             from section_geology import interpret_profile
             interpret_profile(image,wells,ocr,bounds,legend)

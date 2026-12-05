@@ -261,11 +261,11 @@ def _from_horizons(wells):
         }
 
 
-def apply_profile_calibration(wells, image=None, engine=None, bounds=None):
+def apply_profile_calibration(wells, image=None, engine=None, bounds=None, *, read_horizons=False):
     """Пересчитать масштаб по текущим геометрии, подписям и сохранённым опорам."""
     _from_neighbors(wells)
     unresolved = any(_geometry(w) and vertical_scale(w) is None and _finite(w.get("elevation_m")) for w in wells)
-    if not unresolved:
+    if not unresolved and not read_horizons:
         return
     if image is not None and engine is not None:
         for well in wells:

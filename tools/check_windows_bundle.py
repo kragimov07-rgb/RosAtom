@@ -6,6 +6,7 @@ import tempfile
 import time
 import tkinter as tk
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import cv2
@@ -48,6 +49,31 @@ def main():
             app.model()
         root.update()
         assert sum(isinstance(c,tk.Toplevel) for c in root.winfo_children()) == 2
+        # Уточнение подошвы с чертежа сохраняет породу и отклоняет повтор высоты.
+        first_floor, second_floor = app.well["contacts"][:2]
+        old_y, rock = first_floor["y"], first_floor["lithology"]
+        second_floor["y"] = round(second_floor["y"])
+        app.entries.selection_set(0)
+        app.move_floor()
+        def click_floor(y):
+            app.click(SimpleNamespace(x=app.canvas.winfo_width()/2, y=app.origin[1] + y*app.zoom))
+        click_floor(second_floor["y"])
+        assert first_floor["y"] == old_y and app.mode == "move_floor"
+        y = round(old_y) + 1
+        click_floor(y)
+        assert first_floor["y"] == y and first_floor["lithology"] == rock
+        with tempfile.TemporaryDirectory() as temp:
+            revised = Path(temp)/"подошва.json"
+            revised_book = Path(temp)/"подошва.xlsx"
+            with patch("section_app.filedialog.asksaveasfilename", return_value=str(revised)):
+                app.save()
+            app.load_review(revised)
+            with patch("section_app.filedialog.asksaveasfilename", return_value=str(revised_book)):
+                app.export()
+            book = load_workbook(revised_book, read_only=True)
+            assert book["Слои"]["H2"].value == y and book["Слои"]["F2"].value == rock
+            assert book["Слои"]["I2"].value == "Проверено пользователем"
+            book.close()
         bounds = app.profile["bounds_px"]
         # Распознаём чистый растр без сохранённого проекта и без легенды.
         with patch("section_app.filedialog.askopenfilename", return_value=str(source_path(project_file, project))):

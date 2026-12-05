@@ -2,6 +2,7 @@ import unittest
 
 from section_calibration import HORIZON_SOURCE, apply_profile_calibration, parse_horizon_label, vertical_scale
 from section_export import measure_well
+from section_geology import without_horizon_candidates
 
 
 def example(number, x, depth):
@@ -48,6 +49,15 @@ class CalibrationTest(unittest.TestCase):
         self.assertEqual(parse_horizon_label("Fop.1150M"), 1150)
         self.assertIsNone(parse_horizon_label("1150M"))
         self.assertIsNone(parse_horizon_label("Гор.1150"))
+
+    def test_signed_horizon_excludes_only_nearest_candidate_on_stem(self):
+        well = example("03", 20, 40)
+        well["bottom_px"] = [100, 220]
+        well["contact_candidates_px"] = [90, 119.5, 121.5, 126]
+        self.assertEqual(without_horizon_candidates(well), well["contact_candidates_px"])
+        well["height_references"] = [{"line_px": [0, 116, 150, 129]}]
+        self.assertEqual(without_horizon_candidates(well), [90, 119.5, 126])
+        self.assertEqual(well["contact_candidates_px"], [90, 119.5, 121.5, 126])
 
     def test_scale_source_and_precedence(self):
         target = example("03", 200, None)

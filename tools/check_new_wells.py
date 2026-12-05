@@ -66,13 +66,7 @@ def match_well(refs, predicted, manual_scale):
     return results
 
 
-def check(project, exported):
-    truth = ROOT / "validation/new_geology_well_contacts.csv"
-    with truth.open(encoding="utf-8", newline="") as stream:
-        references = list(csv.DictReader(stream))
-    expected_size = [int(references[0][field]) for field in ("native_width", "native_height")]
-    if project["image_size_px"] != expected_size or project["pdf_page"] != 11:
-        raise ValueError("Разметка требует страницу 11 и исходный размер скана")
+def score_contacts(project, exported, references):
     numbers = {row["number"] for row in references}
     wells = {str(w["number"]): w for profile in project["profiles"] for w in profile["wells"]}
     predictions = read_export(exported)
@@ -96,12 +90,9 @@ def check(project, exported):
             row[method] = results[number,ref["floor_y_px"]]
         details.append(row)
     report = {
-        "sheet": "17905.pdf", "page": 11, "legend": "appendix30", "profile_bounds_px": AREA,
         "tolerance_m": TOLERANCE_M, "reference_contacts": len(references), "reference_wells": len(numbers),
         "found_reference_wells": len(numbers & wells.keys()), "workbook_layers": sum(map(len, predictions.values())),
         "wells_missing_depth": [n for n in sorted(numbers & wells.keys()) if wells[n].get("depth_m") is None],
-        "scope": "Первые две подошвы в каждой из двух скважин. Остальная часть разреза в этом замере не размечена.",
-        "manual_vertical_reference_note": "При расчёте используются указанное вручную устье и высотная опора 1150 м.",
     }
     for method in matches:
         hits = sum(item[method]["matched_floor_and_rock"] for item in details)
@@ -112,6 +103,20 @@ def check(project, exported):
         }
     report["contacts"] = details
     return report
+
+
+def check(project, exported):
+    with (ROOT / "validation/new_geology_well_contacts.csv").open(encoding="utf-8", newline="") as stream:
+        references = list(csv.DictReader(stream))
+    expected_size = [int(references[0][field]) for field in ("native_width", "native_height")]
+    if project["image_size_px"] != expected_size or project["pdf_page"] != 11:
+        raise ValueError("Разметка требует страницу 11 и исходный размер скана")
+    return {
+        "sheet": "17905.pdf", "page": 11, "legend": "appendix30", "profile_bounds_px": AREA,
+        "scope": "Первые две подошвы в каждой из двух скважин. Остальная часть разреза в этом замере не размечена.",
+        "manual_vertical_reference_note": "При расчёте используются указанное вручную устье и высотная опора 1150 м.",
+        **score_contacts(project, exported, references),
+    }
 
 
 def main(output, score_only):

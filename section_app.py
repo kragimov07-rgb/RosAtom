@@ -78,6 +78,7 @@ class Workbench:
         ttk.Combobox(side, textvariable=self.legend, values=[CHOOSE_LEGEND, *LEGENDS.values()], state="readonly").pack(fill="x")
         for label, fn in [
             ("Добавить подошву на чертеже", lambda: self.tool("layer", "Щёлкните по границе слоя")),
+            ("Уточнить выбранную подошву", self.move_floor),
             ("Добавить интервал оруднения", self.add_ore),
             ("Предложить слои и интервалы", self.suggest),
             ("Удалить выбранную запись", self.remove_entry),
@@ -243,9 +244,12 @@ class Workbench:
     def select(self, event=None):
         sel = self.tree.selection()
         if sel:
+            previous_well = self.well
             ids = list(map(int,sel[0].split("/")))
             self.profile = self.project["profiles"][ids[0]]
             self.well = self.profile["wells"][ids[1]] if len(ids)>1 else None
+            if self.mode == "move_floor" and self.well is not previous_well:
+                self.mode = ""
             if self.well and not self.busy and not self.mode:
                 def value(key):
                     number = self.well.get(key)
@@ -292,13 +296,43 @@ class Workbench:
         self.mode,self.anchor = mode,None
         self.status.set(text)
 
+    def selected_floor(self):
+        selected = self.entries.curselection()
+        contacts = self.well.get("contacts", []) if self.well else []
+        return contacts[selected[0]] if selected and selected[0] < len(contacts) else None
+
+    def move_floor(self):
+        if self.busy or self.image is None or self.well is None:
+            return
+        floor = self.selected_floor()
+        if floor is None:
+            self.status.set("Выделите подошву в списке слоёв.")
+            return
+        x1, y1 = self.well["mouth_px"]
+        x2, y2 = self.well["bottom_px"]
+        y = floor["y"]
+        x = x1 + (x2-x1)*(y-y1)/(y2-y1)
+        self.zoom = min(4, max(2, self.zoom))
+        self.origin = [self.canvas.winfo_width()/2-x*self.zoom, self.canvas.winfo_height()/2-y*self.zoom]
+        self.tool("move_floor", "Щёлкните по верному положению подошвы на разрезе.")
+        self.draw()
+
+    def floor_available(self, y, current=None):
+        if not self.well["mouth_px"][1] < y <= self.well["bottom_px"][1]:
+            self.status.set("Выберите подошву между устьем и забоем.")
+            return False
+        if any(c is not current and c["y"] == y for c in self.well.get("contacts", [])):
+            self.status.set("На этой высоте уже есть подошва.")
+            return False
+        return True
+
     def click(self,e):
         if self.busy or self.rgb is None:
             return
         x,y = [round((p-o)/self.zoom) for p,o in zip((e.x,e.y),self.origin)]
         if not (0 <= x < self.rgb.width and 0 <= y < self.rgb.height):
             return
-        if self.mode in ("ends","plan","layer") and self.well is None:
+        if self.mode in ("ends","plan","layer","move_floor") and self.well is None:
             self.status.set("Выберите скважину в списке.")
             return
         if self.mode in ("region","ends","new","ruler"):
@@ -343,8 +377,7 @@ class Workbench:
             self.well["plan_px"]=[x,y]
             self.dirty=True
         elif self.mode=="layer":
-            if not self.well["mouth_px"][1]<y<=self.well["bottom_px"][1]:
-                self.status.set("Выберите подошву между устьем и забоем.")
+            if not self.floor_available(y):
                 return
             rock=simpledialog.askstring("Литология","Описание слоя по легенде")
             if rock is None:
@@ -352,6 +385,23 @@ class Workbench:
             self.well.setdefault("contacts",[]).append({"y":y,"lithology":rock, "source":"Проверено пользователем"})
             self.well["contacts"].sort(key=lambda c:c["y"])
             self.dirty=True
+        elif self.mode == "move_floor":
+            floor = self.selected_floor()
+            if floor is None:
+                self.status.set("Выделите подошву в списке слоёв.")
+                return
+            if not self.floor_available(y, floor):
+                return
+            floor.update(y=y, source="Проверено пользователем")
+            contacts = self.well["contacts"]
+            contacts.sort(key=lambda c: c["y"])
+            self.dirty = True
+            self.mode, self.anchor = "", None
+            self.list_entries()
+            self.entries.selection_set(contacts.index(floor))
+            self.status.set(f"Подошва уточнена · Y = {y} px")
+            self.draw()
+            return
         else:
             for pi,p in enumerate(self.project["profiles"]):
                 for wi,w in enumerate(p["wells"]):
@@ -467,7 +517,7 @@ class Workbench:
                 return
             y=simpledialog.askfloat("Слой","Положение подошвы по Y, px",initialvalue=entry["y"],
                                     minvalue=self.well["mouth_px"][1]+.01,maxvalue=self.well["bottom_px"][1])
-            if y is None:
+            if y is None or not self.floor_available(y, entry):
                 return
             entry.update(y=y,lithology=name,source="Проверено пользователем")
             contacts.sort(key=lambda c:c["y"])
@@ -511,7 +561,7 @@ class Workbench:
                 if self.engine is None:
                     self.engine=RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
                 wells=detect_profile(self.image,self.engine,bounds)
-                apply_profile_calibration(wells, self.image, self.engine, bounds)
+                apply_profile_calibration(wells, self.image, self.engine, bounds, read_horizons=key in SOURCES)
                 if key is not None:
                     interpret_profile(self.image,wells,self.engine,bounds,key,scale)
                 self.results.put(wells)

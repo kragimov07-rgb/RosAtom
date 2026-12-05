@@ -166,6 +166,31 @@ def legend_contacts(image, well):
     return contacts
 
 
+def without_horizon_candidates(well):
+    """Keep drawn scale references out of the automatic lithology intervals."""
+    candidates = well.get("contact_candidates_px", [])
+    excluded = set()
+    x1, top = well["mouth_px"]
+    x2, bottom = well["bottom_px"]
+    for anchor in well.get("height_references", []):
+        lx1, ly1, lx2, ly2 = anchor["line_px"]
+        if lx1 >= lx2:
+            continue
+        slope = (ly2-ly1)/(lx2-lx1)
+        start = ly1 + slope*(x1-lx1) - top
+        span = bottom-top - slope*(x2-x1)
+        if not 0 < start < span:
+            continue
+        t = start/span
+        if not lx1 <= x1 + t*(x2-x1) <= lx2:
+            continue
+        y = top + t*(bottom-top)
+        nearest = min(candidates, key=lambda contact: abs(contact-y), default=None)
+        if nearest is not None and abs(nearest-y) <= 3:
+            excluded.add(nearest)
+    return [candidate for candidate in candidates if candidate not in excluded]
+
+
 def suggestions(image, well, profile_scale=None, engine=None, bounds=None, legend="appendix10"):
     if legend not in LEGENDS:
         raise ValueError("Выберите каталог образцов пород.")
@@ -173,7 +198,8 @@ def suggestions(image, well, profile_scale=None, engine=None, bounds=None, legen
     x2, bottom = well["bottom_px"]
     width = image.shape[1]
     if legend in SOURCES:
-        contacts = contacts_for_legend(image, well, legend)
+        draft = well | {"contact_candidates_px": without_horizon_candidates(well)}
+        contacts = contacts_for_legend(image, draft, legend)
     elif legend == "sample_xlsx":
         contacts = suggest_sample(image, well, profile_scale)
     else:
