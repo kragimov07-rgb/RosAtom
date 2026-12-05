@@ -110,7 +110,8 @@
           "Проверка": 7
         },
         "cell_values_sha256": "54633be201dfb0564629820b683c7305291338d9cc1e2819a32f1463d1099734"
-      }
+      },
+      "field_mismatches": []
     },
     "part1_p01": {
       "file": "полная 1 папка .pdf",
@@ -181,7 +182,8 @@
           "Проверка": 11
         },
         "cell_values_sha256": "4cbe43a031fbc31ed8dfd137098bb2b8bdf8dba83e0c9e29f039d94a054ee7dc"
-      }
+      },
+      "field_mismatches": []
     },
     "part2_p03": {
       "file": "папка 2.pdf",
@@ -240,7 +242,16 @@
           "Проверка": 5
         },
         "cell_values_sha256": "a7653451ce094300da11bf093357a414d096cc427f4c2b6748f4881a053f9319"
-      }
+      },
+      "field_mismatches": [
+        {
+          "profile": 1,
+          "reference_well": "8104бис",
+          "field": "number",
+          "reference": "8104бис",
+          "observed": "81046wc"
+        }
+      ]
     },
     "part2_p07": {
       "file": "папка 2.pdf",
@@ -299,7 +310,8 @@
           "Проверка": 4
         },
         "cell_values_sha256": "89342bf22b4919f067548613c3c7a88f350edf06ca0f4f7bfc28844e61017372"
-      }
+      },
+      "field_mismatches": []
     },
     "part3_p07": {
       "file": "Папка 3.pdf",
@@ -358,7 +370,8 @@
           "Проверка": 8
         },
         "cell_values_sha256": "042473df80e64f9c6b432425f3b309709733a6c524abccd77c83d76ed645252f"
-      }
+      },
+      "field_mismatches": []
     },
     "part3_p27": {
       "file": "Папка 3.pdf",
@@ -417,7 +430,8 @@
           "Проверка": 7
         },
         "cell_values_sha256": "e23fb678ec58fd96cc198c6b0bdd57901f78308e86ed83f48b80abb501407d0f"
-      }
+      },
+      "field_mismatches": []
     },
     "part3_p30": {
       "file": "Папка 3.pdf",
@@ -476,7 +490,8 @@
           "Проверка": 5
         },
         "cell_values_sha256": "7bcd3d815e0def583947ef01ee80b3fe46a1bb655f4a27bcd7bd08b1d67f2161"
-      }
+      },
+      "field_mismatches": []
     },
     "18118_p12": {
       "file": "18118.pdf",
@@ -535,7 +550,8 @@
           "Проверка": 5
         },
         "cell_values_sha256": "81862b017fb26368bd9d39b5caabad54ecb6173cdc1aa425f3a8a8e5ef4805d9"
-      }
+      },
+      "field_mismatches": []
     }
   },
   "historical_seven": {
