@@ -14,11 +14,14 @@ from rapidocr_onnxruntime import RapidOCR
 
 from axcore.pdf import open_archive
 from section_cv import detect_profile
-from section_calibration import apply_profile_calibration
+from section_calibration import apply_profile_calibration, vertical_scale
 from section_export import export_workbook
 from section_geology import LEGEND, LEGENDS, interpret_profile, sample_catalog, suggestions
 from section_legend_model import SOURCES, identify_archive
 from section_source import PDF_MAX_DIM, read_sheet, save_project, source_path
+
+
+CHOOSE_LEGEND = "Выберите легенду разреза"
 
 
 class Workbench:
@@ -56,6 +59,7 @@ class Workbench:
         self.tree = ttk.Treeview(side, show="tree", height=6)
         self.tree.pack(fill="x")
         self.tree.bind("<<TreeviewSelect>>", self.select)
+        self.tree.bind("<Double-Button-1>", self.focus_well)
         for label, fn in [
             ("Добавить скважину по двум точкам", lambda: self.tool("new", "Укажите устье, затем забой")),
             ("Исправить подписи", self.edit_labels),
@@ -70,8 +74,8 @@ class Workbench:
         self.entries.pack(fill="both", expand=True, pady=6)
         self.entries.bind("<<ListboxSelect>>", lambda _: self.draw())
         self.entries.bind("<Double-Button-1>", self.edit_entry)
-        self.legend = tk.StringVar(value=LEGENDS["appendix10"])
-        ttk.Combobox(side, textvariable=self.legend, values=list(LEGENDS.values()), state="readonly").pack(fill="x")
+        self.legend = tk.StringVar(value=CHOOSE_LEGEND)
+        ttk.Combobox(side, textvariable=self.legend, values=[CHOOSE_LEGEND, *LEGENDS.values()], state="readonly").pack(fill="x")
         for label, fn in [
             ("Добавить подошву на чертеже", lambda: self.tool("layer", "Щёлкните по границе слоя")),
             ("Добавить интервал оруднения", self.add_ore),
@@ -123,9 +127,9 @@ class Workbench:
         self.rgb = Image.fromarray(cv2.cvtColor(data, cv2.COLOR_BGR2RGB))
         self.project = project if project is not None else {"profiles": [], "image_size_px": [w, h]}
         self.project["image"] = str(Path(file).resolve())
-        key = self.project.get("legend") or identify_archive(file)
-        self.legend.set(LEGENDS.get(key,LEGENDS["appendix10"]))
-        if key in SOURCES or key=="sample_xlsx":
+        key = self.project.get("legend") or identify_archive(file, archive)
+        self.legend.set(LEGENDS.get(key, CHOOSE_LEGEND))
+        if key in LEGENDS:
             self.project["legend"] = key
         if page is not None:
             self.project.update(pdf_page=page, pdf_max_dim=max_dim)
@@ -207,9 +211,8 @@ class Workbench:
                         px, py = on_trunk(cy)
                         canvas.create_oval(px-5,py-5,px+5,py+5,
                                            fill="#d53030" if sel == (i,) else "#f9ae38")
-                    scale = (profile.get("vertical_m_per_px") or (well.get("depth_m") or 0)/(v-y)
-                             or well.get("scale_calibration", {}).get("m_per_px", 0))
-                    if scale > 0:
+                    scale = vertical_scale(well, profile.get("vertical_m_per_px"))
+                    if scale is not None and scale > 0:
                         for i, interval in enumerate(well.get("ore_intervals", []), len(contacts)):
                             ax, ay = on_trunk(y + interval["top_depth_m"]/scale)
                             bx, by = on_trunk(y + interval["bottom_depth_m"]/scale)
@@ -260,6 +263,25 @@ class Workbench:
             for o in self.well.get("ore_intervals",[]):
                 category = o.get("category") or "категория требует проверки"
                 self.entries.insert("end", f"Руда   {o['top_depth_m']:g}–{o['bottom_depth_m']:g} м   {category}")
+
+    def focus_well(self, event=None):
+        if event is not None:
+            row = self.tree.identify_row(event.y)
+            if not row:
+                return
+            self.tree.selection_set(row)
+            self.select()
+        if self.well:
+            x1, y1 = self.well["mouth_px"]
+            x2, y2 = self.well["bottom_px"]
+            width, height = self.canvas.winfo_width(), self.canvas.winfo_height()
+            self.zoom = min(4, .75 * height / max(1, y2-y1), .75 * width / max(1, abs(x2-x1)))
+            self.origin = [(width-(x1+x2)*self.zoom)/2, (height-(y1+y2)*self.zoom)/2]
+            self.draw()
+            return "break"
+
+    def selected_legend(self):
+        return next((key for key, name in LEGENDS.items() if name == self.legend.get()), None)
 
     def tool(self, mode, text):
         if self.busy or self.image is None or (mode not in ("new","region","ruler") and not self.well):
@@ -398,9 +420,12 @@ class Workbench:
     def suggest(self):
         if self.busy or not self.well:
             return
+        selected = self.selected_legend()
+        if selected is None:
+            self.status.set("Выберите легенду этого разреза для определения пород.")
+            return
         if self.engine is None:
             self.engine = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
-        selected = next(key for key,name in LEGENDS.items() if name==self.legend.get())
         markers,ore=suggestions(self.image, self.well, self.profile.get("vertical_m_per_px"),
                                 self.engine, self.profile.get("bounds_px"), legend=selected)
         if messagebox.askyesno(self.legend.get(), f"Добавить предварительные слои ({len(markers)}) и интервалы ({len(ore)})? Сверьте результат с легендой листа."):
@@ -478,7 +503,7 @@ class Workbench:
         if previous and not messagebox.askyesno("Повторное распознавание","Заменить разметку выбранной области результатом OCR?"):
             return
         self.busy=True
-        key = next(k for k,v in LEGENDS.items() if v==self.legend.get())
+        key = self.selected_legend()
         scale = (previous or {}).get("vertical_m_per_px")
         self.status.set("Идёт локальное распознавание…")
         def worker():
@@ -486,8 +511,8 @@ class Workbench:
                 if self.engine is None:
                     self.engine=RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
                 wells=detect_profile(self.image,self.engine,bounds)
-                apply_profile_calibration(wells)
-                if key in SOURCES or key=="sample_xlsx":
+                apply_profile_calibration(wells, self.image, self.engine, bounds)
+                if key is not None:
                     interpret_profile(self.image,wells,self.engine,bounds,key,scale)
                 self.results.put(wells)
             except Exception as exc:
@@ -508,13 +533,14 @@ class Workbench:
             else:
                 previous_profile=previous
             previous_profile["wells"]=result
-            if key in SOURCES or key=="sample_xlsx":
+            if key is not None:
                 self.project["legend"]=key
             self.profile,self.well=previous_profile,result[0] if result else None
             self.dirty=True
             self.refresh()
             self.draw()
-            self.status.set(f"Найдено скважин {len(result)}. Сверьте подписи и контакты.")
+            message = "Сверьте подписи и контакты." if key else "Для определения пород выберите легенду разреза."
+            self.status.set(f"Найдено скважин {len(result)}. {message}")
         self.root.after(150,finish)
 
     def save(self):
@@ -544,8 +570,11 @@ class Workbench:
         show_model(self.root,profile,on_select=locate,selected_well=self.well["number"] if self.well else None)
 
     def show_legend(self):
+        key = self.selected_legend()
+        if key is None:
+            self.status.set("Выберите легенду разреза в списке над кнопкой предложения слоёв.")
+            return
         win = tk.Toplevel(self.root)
-        key = next(k for k,v in LEGENDS.items() if v==self.legend.get())
         win.title("Условные обозначения · "+self.legend.get())
         win.geometry("710x610")
         ttk.Style(win).configure("Rock.Treeview", rowheight=44)

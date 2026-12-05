@@ -36,13 +36,13 @@ class Column:
 def collect_columns(profile, scale):
     columns = []
     for well in profile["wells"]:
-        num, head, water, depth, _, vertical, layers = measure_well(well, profile.get("vertical_m_per_px"))
-        if vertical is not None:
-            depth = vertical * (well["bottom_px"][1]-well["mouth_px"][1])
+        num, head, water, _, _, vertical, layers = measure_well(well, profile.get("vertical_m_per_px"))
+        bottom = None
+        if head is not None and vertical is not None:
+            bottom = head - vertical * (well["bottom_px"][1]-well["mouth_px"][1])
         plan = well.get("plan_px")
         xy = (plan[0]*scale,-plan[1]*scale) if plan is not None else None
-        columns.append(Column(well,num,well["mouth_px"][0]*scale,xy,head,water,
-                              head-depth if head is not None and depth is not None else None,
+        columns.append(Column(well,num,well["mouth_px"][0]*scale,xy,head,water,bottom,
                               [(z,name) for z,name,_,_ in layers if z is not None]))
     return sorted(columns,key=lambda c:c.along)
 

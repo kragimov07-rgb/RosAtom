@@ -11,6 +11,16 @@ from axcore.wells import detect_trunks
 from section_source import read_sheet as load_image
 
 
+class NumericReading(str):
+    """Keep OCR punctuation and acquisition method alongside the normalized field."""
+
+    def __new__(cls, raw, method):
+        value = super().__new__(cls, raw.strip().replace(",", "."))
+        value.raw = raw
+        value.method = method
+        return value
+
+
 def inclined_candidates(image):
     """Find line segments that may be missed by column-count detection."""
     height, width = image.shape[:2]
@@ -64,7 +74,7 @@ def recognize_numbers(engine, image, box, color, allow_suffix=False, min_scale=1
     results, _ = engine(crop)
     numbers = []
     for polygon, text, score in results or []:
-        number = text.strip().replace(",", ".")
+        number = NumericReading(text, "Числа на цветовой маске" if color=="blue" else "Числа на нейтральном растре")
         if re.fullmatch(r"-?\d+(?:\.\d+)?", number) or (allow_suffix and re.fullmatch(r"\d{3,8}[A-Za-zА-Яа-яЁё]{1,5}", number)):
             x, y = np.mean(polygon, axis=0)
             numbers.append((number, x1 + (x - 10) / scale, y1 + (y - 10) / scale, float(score)))
@@ -228,7 +238,7 @@ def read_decimal_line(engine, gray, minimum=.80):
     line = cv2.copyMakeBorder(line, 2, 2, 3, 3, cv2.BORDER_CONSTANT, value=255)
     results, _ = engine(line)
     for _, text, quality in results or []:
-        value = text.strip().replace(",", ".")
+        value = NumericReading(text, "Отдельная строка измерения")
         if float(quality) >= minimum and re.fullmatch(r"\d{1,4}\.\d{1,2}", value):
             return value
     return None
@@ -381,6 +391,25 @@ def recover_depth(image, engine, well, scale, ink_threshold=216):
         return
 
 
+def read_offset_footer(image, engine, well, scale):
+    """Re-read an inconsistent depth without clipping the first digit of an offset label."""
+    x, y = well["bottom_px"]
+    span = y - well["mouth_px"][1]
+    expected = span * scale
+    radius = max(40, min(100, round(span * .095)))
+    readings = recognize_numbers(engine, image, (x-radius, y+3, x+radius+1, y+max(35, radius*.75)),
+                                 "gray", min_scale=3)
+    candidates = [(abs(y-pos_y), -score, value) for value, pos_x, pos_y, score in readings
+                  if "." in value and float(value)>0 and abs(pos_x-x)<radius*.7
+                  and abs(float(value)-expected)<=max(2,.15*expected)]
+    if not candidates:
+        return False
+    value = min(candidates)[2]
+    well["depth_m"] = float(value)
+    well["ocr_text"]["depth_m"] = NumericReading(value.raw, "Расширенная рамка под забоем с проверкой масштаба")
+    return True
+
+
 def contact_candidates(image, line):
     """Intersect the trunk with continuous neutral strokes supported on both sides."""
     x1, y1, x2, y2 = line
@@ -431,12 +460,12 @@ def contact_candidates(image, line):
     return result
 
 
-def label_candidates(image, known):
+def label_candidates(image, known, glyph_gap=8):
     """Locate aligned text rows in the upper part of a selected profile."""
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     height, width = gray.shape
     ink = cv2.inRange(gray[:max(1, round(height*.52))], 0, 170)
-    joined = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, np.ones((3, 8), np.uint8))
+    joined = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, np.ones((3, glyph_gap), np.uint8))
     contours, _ = cv2.findContours(joined, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     words = []
     for contour in contours:
@@ -451,6 +480,15 @@ def label_candidates(image, known):
         upper = [r for r in words if .7*h < y-r[1] < 3*h and abs(r[0]-x)<max(5,w*.22)]
         if upper:
             head = max(upper,key=lambda a:a[1])
+            if glyph_gap>8:
+                # У более крупных цифр пропуск вокруг десятичной точки шире.
+                # Подчёркивание номера отличает пару от штрихов и отметок горизонтов.
+                if h<glyph_gap or h>2.5*glyph_gap:
+                    continue
+                hx,hy,hw,hh=head[4]
+                below=ink[hy+hh//2:hy+hh+max(4,hh//3),hx:hx+hw]
+                if not below.size or np.max(np.count_nonzero(below,axis=1))<.70*hw:
+                    continue
             yield (round(x),round(y),round(max(w,head[2])),round(y-head[1]+h),head[4],lower)
 
 
@@ -470,7 +508,7 @@ def read_header_line(engine,image,box,identifier):
     result,_=engine(norm)
     pattern = r"\d{2,8}[A-Za-zА-Яа-яЁё]{0,5}" if identifier else r"-?\d{1,5}\.\d{1,3}"
     for _,text,score in result or ():
-        value=text.strip().replace(",",".")
+        value=NumericReading(text, "Строка над подчёркиванием" if identifier else "Отдельная десятичная строка")
         if float(score)>=.55 and re.fullmatch(pattern,value):
             return value
     return None
@@ -524,7 +562,8 @@ def trace_labeled_trunk(image,box):
 
 def recover_by_label(image, engine, wells, lines):
     known=[v["mouth_px"][0] for v in wells]
-    for x,y,w,h,upper,lower in label_candidates(image,known):
+    candidates=(pair for gap in (8,13,22) for pair in label_candidates(image,known,gap))
+    for x,y,w,h,upper,lower in candidates:
         nearby=[]
         for line in lines:
             a,b,c,d=line
@@ -554,6 +593,7 @@ def recover_by_label(image, engine, wells, lines):
         # A long stroke can begin below the mouth; use the OCR label to restrict its top.
         top=min(b,round(y+h))
         well=well_labels(engine,image,(a,top,c,d),header_pair=pair)
+        well["header_anchor"] = "Две совмещённые строки над осью ствола"
         wells.append(well)
         known.append(x)
 
@@ -592,6 +632,8 @@ def detect_profile(image, engine, bounds=None):
     for well in wells:
         vertical_span=well["bottom_px"][1]-well["mouth_px"][1]
         suspect=scale is not None and len(scales)>=3 and well["depth_m"] is not None and abs(well["depth_m"]-vertical_span*scale)>.20*vertical_span*scale
+        if suspect and read_offset_footer(crop,engine,well,scale):
+            suspect=False
         if well["depth_m"] is None or suspect:
             recover_depth(crop, engine, well, scale)
         if well["depth_m"] is None:
@@ -606,6 +648,16 @@ def detect_profile(image, engine, bounds=None):
             well[field][1] += top
         if well["water_label_y"] is not None:
             well["water_label_y"] += top
+        well["ocr_evidence"] = {
+            key: {"raw_text": value.raw, "normalized": str(value), "method": value.method}
+            for key, value in well["ocr_text"].items() if isinstance(value, NumericReading)
+        }
+        anchor = well.pop("header_anchor", "Подпись над найденным линейным стволом")
+        for key in ("number", "elevation_m"):
+            if key in well["ocr_evidence"]:
+                well["ocr_evidence"][key]["geometry"] = anchor
+        well["number"] = str(well["number"])
+        well["ocr_text"] = {key: str(value) if value is not None else None for key, value in well["ocr_text"].items()}
     return sorted(wells, key=lambda well: well["mouth_px"][0])
 
 

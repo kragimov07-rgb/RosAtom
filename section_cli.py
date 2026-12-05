@@ -12,7 +12,7 @@ def detect(args):
     from section_cv import detect_profile, write_overlay
     from section_calibration import apply_profile_calibration
     from section_legend_model import SOURCES, identify_archive
-    from section_source import PDF_MAX_DIM, read_sheet, save_project
+    from section_source import PDF_MAX_DIM, open_archive, read_sheet, save_project
 
     destinations = [args.output.resolve()]
     if args.legend not in ("auto","none","appendix10","sample_xlsx",*SOURCES):
@@ -33,13 +33,14 @@ def detect(args):
     cv2.setNumThreads(2)
     page = args.page if args.page is not None else (1 if args.image.suffix.lower() == ".pdf" else None)
     max_dim = PDF_MAX_DIM if args.max_dim is None else args.max_dim
-    image = read_sheet(args.image, page, max_dim)
-    legend = identify_archive(args.image) if args.legend=="auto" else args.legend
+    archive = open_archive(args.image) if args.legend == "auto" and args.image.suffix.lower() == ".pdf" else None
+    image = read_sheet(args.image, page, max_dim, archive)
+    legend = identify_archive(args.image, archive) if args.legend == "auto" else args.legend
     ocr = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
     profiles = []
     for index, bounds in enumerate(args.profile or [None], 1):
         wells = detect_profile(image, ocr, bounds)
-        apply_profile_calibration(wells)
+        apply_profile_calibration(wells, image, ocr, bounds)
         if legend and legend!="none":
             from section_geology import interpret_profile
             interpret_profile(image,wells,ocr,bounds,legend)

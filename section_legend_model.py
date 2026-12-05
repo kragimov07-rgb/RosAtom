@@ -6,13 +6,15 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from PIL import Image
+
+from axcore.pdf import open_archive
 
 
 MODEL_PATH = Path(__file__).with_name("legend") / "geology_model.npz"
 SOURCES = {"appendix17": "17363", "appendix22": "17435", "appendix30": "17905",
            "appendix13": "18108", "appendix9": "18118", "appendix23": "folder3"}
-ARCHIVES = {name: key for key, source in SOURCES.items()
-            for name in ([source] if source!="folder3" else ["папка 3", "папка 3 хак"])}
+LAYOUT_PATH = MODEL_PATH.with_name("legend_layouts.npz")
 
 
 @lru_cache(maxsize=1)
@@ -21,19 +23,60 @@ def model():
         return {key: data[key] for key in data.files}
 
 
-def identify_archive(path):
+def legend_layout(page):
+    """Миниатюра основной части листа с образцами и расшифровками без рамки и штампа."""
+    w, h = page.size
+    content = page.crop((round(.035*w),round(.045*h),round(.94*w),round(.79*h)))
+    gray = np.asarray(content.convert("L").resize((192,128), Image.Resampling.BOX))
+    return 255-gray
+
+
+@lru_cache(maxsize=1)
+def legend_layouts():
+    with np.load(LAYOUT_PATH, allow_pickle=False) as data:
+        return {key:data[key] for key in data.files}
+
+
+def match_layout(page, references):
+    current = legend_layout(page).astype(np.float32).ravel()
+    current -= current.mean()
+    norm = np.linalg.norm(current)
+    if norm < 1:
+        return None
+    scores = []
+    for key, layout in references.items():
+        target = layout.astype(np.float32).ravel()
+        target -= target.mean()
+        scores.append((float(current @ target / (norm * max(1.,np.linalg.norm(target)))), key))
+    scores.sort(reverse=True)
+    if scores and scores[0][0] >= .975 and (len(scores)==1 or scores[0][0]-scores[1][0] >= .035):
+        return scores[0][1]
+    return None
+
+
+def identify_archive(path, archive=None):
     path = Path(path)
-    if path.name.casefold()=="разрез_1.jpg":
+    if path.suffix.casefold() in (".jpg", ".jpeg"):
+        # У этого учебного растра отдельная XLSX с породами. Она применима только к оригиналу.
         with path.open("rb") as stream:
             if hashlib.file_digest(stream,"sha256").hexdigest()=="1efe107ee080d4e078b9dec12b4b3af072f6c56949f8eb92f980414c948ecc7f":
                 return "sample_xlsx"
-    key = ARCHIVES.get(path.stem.casefold())
-    if path.suffix.casefold() == ".pdf" and key and MODEL_PATH.exists():
-        with path.open("rb") as stream:
-            checksum = hashlib.file_digest(stream, "sha256").hexdigest()
-        if checksum == str(model()[key+"_sha"]):
-            return key
-    return None
+    if path.suffix.casefold() != ".pdf" or not LAYOUT_PATH.is_file():
+        return None
+    archive = open_archive(path) if archive is None else archive
+    matches = set()
+    # В проверенных комплектах легенда находится на первом, втором или девятом листе.
+    # Несколько разных легенд в одном комплекте требуют выбора для конкретного разреза.
+    for index in (0, 1, 8):
+        if index < len(archive):
+            try:
+                page = archive.page_image(index, 1000)
+            except (KeyError, AttributeError, OSError):
+                continue
+            key = match_layout(page,legend_layouts())
+            if key:
+                matches.add(key)
+    return matches.pop() if len(matches)==1 else None
 
 
 def mark_shapes(image):

@@ -4,10 +4,34 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from section_cv import recover_depth, trace_labeled_trunk
+from section_cv import NumericReading, label_candidates, read_offset_footer, recover_depth, trace_labeled_trunk
 
 
 class StemTest(unittest.TestCase):
+    def test_underlined_header_with_gap_at_decimal(self):
+        image=np.full((220,230,3),255,np.uint8)
+        # Two groups separated by a decimal gap have different centres from the number.
+        cv2.rectangle(image,(77,28),(125,43),(0,0,0),1)
+        cv2.line(image,(76,46),(126,46),(0,0,0),1)
+        cv2.rectangle(image,(56,55),(105,72),(0,0,0),1)
+        cv2.rectangle(image,(117,55),(145,72),(0,0,0),1)
+        self.assertFalse(list(label_candidates(image,[])))
+        self.assertEqual(len(list(label_candidates(image,[],13))),1)
+        image[46,:,:]=255
+        image[43,78:125,:]=255
+        self.assertFalse(list(label_candidates(image,[],13)))
+
+    def test_offset_depth_correction_keeps_printed_punctuation(self):
+        well=dict(mouth_px=[90,30],bottom_px=[90,230],depth_m=4.8,ocr_text={'depth_m':'04.8'})
+        image=np.zeros((300,200,3),np.uint8)
+        readings=[(NumericReading('104,80','OCR'),78,245,.87)]
+        with patch('section_cv.recognize_numbers', return_value=readings):
+            self.assertFalse(read_offset_footer(image,None,well,.1))
+            self.assertTrue(read_offset_footer(image,None,well,.524))
+        self.assertEqual(well['ocr_text']['depth_m'],'104.80')
+        self.assertEqual(well['ocr_text']['depth_m'].raw,'104,80')
+        self.assertEqual(NumericReading('0073','OCR'),'0073')
+
     def test_header_anchor_recovers_a_faint_deviated_stem(self):
         image=np.full((420,270,3),255,np.uint8)
         cv2.line(image,(105,66),(116,342),(224,224,224),1)

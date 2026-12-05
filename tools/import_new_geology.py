@@ -15,6 +15,27 @@ sys.path.insert(0, str(ROOT))
 from axcore.pdf import open_archive
 
 
+def build_layouts(pdf_dir, output):
+    from section_legend_model import SOURCES, legend_layout
+    sources = json.loads((ROOT / "validation/new_geology_sources.json").read_text(encoding="utf-8"))
+    references = {}
+    for key,source in SOURCES.items():
+        info = sources[source]
+        path = next(pdf_dir/name for name in info["filenames"] if (pdf_dir/name).is_file())
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream,"sha256").hexdigest() != info["sha256"]:
+                raise ValueError(f"Исходный архив изменился: {path.name}")
+        references[key] = legend_layout(open_archive(path).page_image(info["legend_page"]-1,1000))
+    part1 = pdf_dir/"полная 1 папка .pdf"
+    if part1.is_file():
+        with part1.open("rb") as stream:
+            expected = "48d31465e85f16b054a333c34145642100e926de5f00e4badd052c90d9e0585f"
+            if hashlib.file_digest(stream,"sha256").hexdigest()!=expected:
+                raise ValueError("Исходный архив приложения 10 изменился.")
+        references["appendix10"] = legend_layout(open_archive(part1).page_image(8,1000))
+    np.savez_compressed(output,**references)
+
+
 def build(pdf_dir, output, field_output=None):
     sources = json.loads((ROOT / "validation/new_geology_sources.json").read_text(encoding="utf-8"))
     with (ROOT / "validation/new_geology_swatch_boxes.csv").open(encoding="utf-8", newline="") as stream:
@@ -92,5 +113,9 @@ if __name__ == "__main__":
     parser.add_argument("--pdf-dir", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, default=ROOT / "legend/new_geology.npz")
     parser.add_argument("--field-output", type=Path, help="Сохранить отдельно сверенные фрагменты реальных разрезов")
+    parser.add_argument("--layout-output", type=Path, help="Подготовить только миниатюры для опознания страниц легенд")
     args = parser.parse_args()
-    build(args.pdf_dir, args.output, args.field_output)
+    if args.layout_output:
+        build_layouts(args.pdf_dir,args.layout_output)
+    else:
+        build(args.pdf_dir, args.output, args.field_output)

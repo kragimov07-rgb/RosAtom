@@ -35,25 +35,32 @@ def numeric_text(value):
     return format(value,".12g") if isinstance(value,(int,float)) else str(value)
 
 
+def ordered_floor_pairs(reference, predicted, tolerance):
+    """Максимум совпадений по порядку, затем минимум общей ошибки высот. Порода не влияет на выбор."""
+    m, n = len(reference), len(predicted)
+    scores = [[(0, 0.)] * (n + 1) for _ in range(m + 1)]
+    previous = {}
+    for i, truth in enumerate(reference, 1):
+        for j, value in enumerate(predicted, 1):
+            options = [(scores[i-1][j], (i-1, j)), (scores[i][j-1], (i, j-1))]
+            if truth is not None and value is not None and abs(truth-value) <= tolerance:
+                count, negative_error = scores[i-1][j-1]
+                options.insert(0, ((count+1, negative_error-abs(truth-value)), (i-1, j-1)))
+            scores[i][j], previous[i, j] = max(options, key=lambda x: x[0])
+    i, j = m, n
+    pairs = []
+    while i and j:
+        a, b = previous[i, j]
+        if a < i and b < j:
+            pairs.append((a, b))
+        i, j = a, b
+    return pairs[::-1]
+
+
 def compare_layers(layers, predicted, tolerance):
-    """Сопоставить последовательности подошв сверху вниз без повторного использования."""
-    extra = sum(layer[0] is None for layer in predicted)
-    layers = [layer for layer in layers if layer[0] is not None]
-    predicted = [layer for layer in predicted if layer[0] is not None]
-    i = j = matched = correct = 0
-    while i<len(layers) and j<len(predicted):
-        delta=predicted[j][0]-layers[i][0]
-        if delta>tolerance:
-            j+=1
-            extra+=1
-        elif delta < -tolerance:
-            i+=1
-        else:
-            correct += bool(layers[i][1]) and layers[i][1]==predicted[j][1]
-            matched+=1
-            i+=1
-            j+=1
-    return matched, correct, extra+len(predicted)-j
+    pairs = ordered_floor_pairs([v[0] for v in layers], [v[0] for v in predicted], tolerance)
+    correct = sum(bool(layers[i][1]) and layers[i][1] == predicted[j][1] for i,j in pairs)
+    return len(pairs), correct, len(predicted)-len(pairs)
 
 
 def score(reference, actual, tolerance):

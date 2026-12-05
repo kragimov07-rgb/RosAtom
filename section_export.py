@@ -6,6 +6,9 @@ from tempfile import NamedTemporaryFile
 
 from openpyxl import load_workbook
 
+from section_calibration import own_vertical_scale, vertical_scale
+from openpyxl.worksheet.hyperlink import Hyperlink
+
 
 ORE_CATEGORIES = ("<0.01", ">=0.01")
 TEMPLATE = Path(__file__).with_name("Разрез_1.xlsx")
@@ -60,14 +63,9 @@ def measure_well(well, profile_scale):
     if water_depth is not None and numeric(water_depth, "Глубина до воды") < 0:
         raise ValueError(f"Скважина {number}: глубина до воды должна быть неотрицательной.")
 
-    scale = profile_scale
-    if scale is None:
-        if depth is not None:
-            scale = depth / height
-        elif well.get("scale_calibration"):
-            scale = numeric(well["scale_calibration"]["m_per_px"], "Резервный масштаб")
-            if scale <= 0:
-                raise ValueError(f"Скважина {number}: резервный масштаб должен быть положительным.")
+    scale = vertical_scale(well, profile_scale)
+    if scale is not None and numeric(scale, "Вертикальный масштаб") <= 0:
+        raise ValueError(f"Скважина {number}: масштаб должен быть положительным.")
     water = None if water_depth is None or elevation is None else elevation - water_depth
     layers = []
     previous_y = mouth_y
@@ -103,6 +101,7 @@ def export_workbook(project, output, template=TEMPLATE):
     main = workbook.active
     main.delete_rows(2, main.max_row - 1)
     all_layers, all_ore, audit = [], [], []
+    detail_links = []
     row = 2
     for profile in project["profiles"]:
         scale = profile.get("vertical_m_per_px")
@@ -134,11 +133,13 @@ def export_workbook(project, output, template=TEMPLATE):
             scale_references = None
             if scale is not None:
                 scale_source = "Заданный масштаб профиля"
-            elif depth is not None:
+            elif own_vertical_scale(well) is not None:
                 scale_source = "Глубина и высота ствола"
             elif used_scale is not None:
                 calibration = well["scale_calibration"]
                 scale_source = calibration["source"]
+                if "reference_z_m" in calibration:
+                    scale_source += f' ({calibration["reference_z_m"]:g} м, OCR «{calibration["reference_label"]}»)'
                 scale_references = ", ".join(map(str, calibration["reference_wells"]))
             audit.append((
                 row, profile_name, number, depth, water_depth, used_scale, len(layers),
@@ -152,6 +153,11 @@ def export_workbook(project, output, template=TEMPLATE):
                 "проверены" if well.get("labels_reviewed") else None,
                 scale_source, scale_references,
             ))
+            if len(layers) > 18:
+                first_extra = 2 + len(all_layers) - len(layers) + 18
+                detail_links.append((row, 0, "Слои", first_extra, 1 + len(all_layers)))
+            if intervals:
+                detail_links.append((row, 1, "Оруднение", 2 + len(all_ore) - len(intervals), 1 + len(all_ore)))
             row += 1
     if row == 2:
         raise ValueError("Добавьте хотя бы одну скважину перед выгрузкой.")
@@ -171,6 +177,15 @@ def export_workbook(project, output, template=TEMPLATE):
         "Номер OCR", "Устье OCR", "Глубина забоя OCR", "Глубина до воды OCR", "Подписи после сверки",
         "Источник масштаба", "Опорные скважины",
     ), audit)
+    review = workbook["Проверка"]
+    first_link_column = review.max_column + 1
+    set_cells(review, 1, ("Слои после 18-го", "Все интервалы оруднения"), first_link_column)
+    for link_row, offset, sheet, first, last in detail_links:
+        cell = review.cell(link_row, first_link_column + offset)
+        cell.value = f"{sheet} · {first}" if first == last else f"{sheet} · {first}–{last}"
+        cell.hyperlink = Hyperlink(ref=cell.coordinate, location=f"'{sheet}'!A{first}")
+        cell.style = "Hyperlink"
+    review.auto_filter.ref = review.dimensions
     output = Path(output)
     with NamedTemporaryFile(dir=output.parent, suffix=".xlsx", delete=False) as stream:
         temp = Path(stream.name)

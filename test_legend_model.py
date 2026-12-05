@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+from PIL import Image, ImageDraw
 
 from section_legend_model import SOURCES, identify_archive, model, predict
 
@@ -20,6 +21,21 @@ class LegendModelTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             file = Path(temp)/"17905.pdf"
             file.write_bytes(b"other document")
+            self.assertIsNone(identify_archive(file))
+
+    def test_repackaged_legend_matches_its_page_even_with_misleading_name(self):
+        from axcore.pdf import open_archive
+        path=Path(__file__).with_name("17905.pdf")
+        if not path.is_file() or path.stat().st_size<10000:
+            self.skipTest("Для проверки нужен исходный растровый PDF из Git LFS.")
+        reference=open_archive(path).page_image(1,1000)
+        other=Image.new("RGB",(880,620),"white")
+        ImageDraw.Draw(other).line((20,30,850,590),fill="black",width=4)
+        with tempfile.TemporaryDirectory() as temp:
+            file=Path(temp)/"18108.pdf"
+            other.save(file,"PDF",save_all=True,append_images=[reference],quality=90)
+            self.assertEqual(identify_archive(file),"appendix30")
+            other.save(file,"PDF")
             self.assertIsNone(identify_archive(file))
 
     def test_field_regions_do_not_cross_the_split(self):

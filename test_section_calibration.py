@@ -1,6 +1,6 @@
 import unittest
 
-from section_calibration import apply_profile_calibration
+from section_calibration import HORIZON_SOURCE, apply_profile_calibration, parse_horizon_label, vertical_scale
 from section_export import measure_well
 
 
@@ -13,6 +13,42 @@ def example(number, x, depth):
 
 
 class CalibrationTest(unittest.TestCase):
+    def test_signed_horizon_recovers_missing_depth_at_two_resolutions(self):
+        for zoom in (1, 2):
+            reference = example("01", 20, 40)
+            target = example("02", 200, None)
+            for well in (reference, target):
+                well["mouth_px"] = [well["mouth_px"][0] * zoom, 19 * zoom]
+                well["bottom_px"] = [well["bottom_px"][0] * zoom, 220 * zoom]
+                well["contacts"][0]["y"] = 70 * zoom
+                well["height_references"] = [{
+                    "observed_mouth_px": list(well["mouth_px"]), "surface_y_px": 20 * zoom,
+                    "line_px": [0, 120 * zoom, 250 * zoom, 120 * zoom],
+                    "y_at_mouth_x_px": 120 * zoom, "z_m": 100.0, "label": "Fop.100M",
+                }]
+            apply_profile_calibration([reference, target])
+            self.assertIsNone(target["depth_m"])
+            self.assertEqual(target["scale_calibration"]["source"], HORIZON_SOURCE)
+            self.assertAlmostEqual(vertical_scale(target), 0.2 / zoom)
+            self.assertEqual(measure_well(target, None)[-1][0][0], 110)
+            apply_profile_calibration([reference, target])
+            self.assertEqual(measure_well(target, None)[-1][0][0], 110)
+            target["height_references"][0]["y_at_mouth_x_px"] = 20 * zoom
+            apply_profile_calibration([reference, target])
+            self.assertIsNone(vertical_scale(target))
+
+    def test_along_hole_length_needs_independent_vertical_scale(self):
+        well = example("03", 20, 40)
+        well["bottom_px"][0] = 135
+        self.assertIsNone(measure_well(well, None)[-1][0][0])
+        self.assertEqual(measure_well(well, 0.1)[-1][0][0], 110)
+
+    def test_height_label_requires_prefix_and_unit(self):
+        self.assertEqual(parse_horizon_label("Гор. −20 м".replace("−", "-")), -20)
+        self.assertEqual(parse_horizon_label("Fop.1150M"), 1150)
+        self.assertIsNone(parse_horizon_label("1150M"))
+        self.assertIsNone(parse_horizon_label("Гор.1150"))
+
     def test_scale_source_and_precedence(self):
         target = example("03", 200, None)
         wells = [example("01", 20, 40.0), example("02", 100, 40.0), target]

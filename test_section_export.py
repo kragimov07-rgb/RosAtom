@@ -1,4 +1,5 @@
 import json
+import hashlib
 import subprocess
 import sys
 import tempfile
@@ -6,6 +7,8 @@ import unittest
 from pathlib import Path
 
 from openpyxl import load_workbook
+from section_export import TEMPLATE, export_workbook
+from section_intervals import parse_interval, reconcile_intervals
 
 
 class ExportTest(unittest.TestCase):
@@ -61,4 +64,44 @@ class ExportTest(unittest.TestCase):
             self.assertEqual(layers.max_row, 22)
             self.assertEqual(ore.max_row, 5)
             self.assertIsNotNone(audit["I2"].value)
+            headers = {cell.value:cell.column for cell in audit[1]}
+            layers_link = audit.cell(2, headers["Слои после 18-го"])
+            ore_link = audit.cell(2, headers["Все интервалы оруднения"])
+            self.assertEqual(layers_link.hyperlink.location, "'Слои'!A20")
+            self.assertEqual(ore_link.hyperlink.location, "'Оруднение'!A2")
+            self.assertEqual(ore_link.value, "Оруднение · 2–5")
             workbook.close()
+
+    def test_exact_cutoff_zero_and_missing_survive_repeat_export(self):
+        readings = [parse_interval("0,00–1,00–1,00–0,010–0,010"),
+                    parse_interval("2,00–3,00–1,00–0,009–0,009")]
+        contours = [dict(top_depth_m=i, bottom_depth_m=i+1, category=category)
+                    for i, category in ((0, ">=0.01"), (2, "<0.01"))]
+        intervals = reconcile_intervals(readings, contours, .1)
+        self.assertEqual([x["category"] for x in intervals], [">=0.01", "<0.01"])
+        project = {"profiles":[{"name":"А","wells":[
+            {"number":"007","mouth_px":[10,10],"bottom_px":[10,110],"elevation_m":0,
+             "water_depth_m":0,"ore_intervals":intervals},
+            {"number":"008","mouth_px":[20,10],"bottom_px":[20,110],"water_depth_m":None},
+        ]}]}
+        template_sha = hashlib.sha256(TEMPLATE.read_bytes()).digest()
+        with tempfile.TemporaryDirectory() as temp:
+            previous = None
+            for name in ("first.xlsx", "second.xlsx"):
+                output = Path(temp, name)
+                self.assertEqual(export_workbook(project, output), 2)
+                book = load_workbook(output, read_only=True, data_only=True)
+                try:
+                    cells = {sheet.title:list(sheet.values) for sheet in book}
+                    self.assertEqual(book.active["C2"].value, 0)
+                    self.assertIsNone(book.active["C3"].value)
+                    self.assertEqual((book.active["AN2"].value, book.active["AO2"].value), (0, 1))
+                    self.assertEqual([row[3] for row in cells["Оруднение"][1:]], [">=0.01","<0.01"])
+                    if previous is not None:
+                        self.assertEqual(cells, previous)
+                    previous = cells
+                finally:
+                    book.close()
+            with self.assertRaises(ValueError):
+                export_workbook(project, TEMPLATE)
+        self.assertEqual(hashlib.sha256(TEMPLATE.read_bytes()).digest(), template_sha)

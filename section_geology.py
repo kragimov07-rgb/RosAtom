@@ -8,6 +8,7 @@ import numpy as np
 
 from section_intervals import interval_labels, reconcile_intervals
 from section_legend_model import SOURCES, contacts_for_legend
+from section_calibration import vertical_scale
 
 
 LEGEND = Path(__file__).with_name("legend") / "appendix10.txt"
@@ -84,8 +85,7 @@ def sample_features(image, well, start, end, profile_scale=None):
     if not top <= start < end <= bottom:
         raise ValueError("Границы слоя выходят за пределы ствола.")
     # Если у скважины нет глубины, масштаб рисунка приближён по ширине исходного образца.
-    m_per_px = (profile_scale or (well.get("depth_m") or 0)/(bottom-top)
-                or well.get("scale_calibration", {}).get("m_per_px") or 50/394*4859/image.shape[1])
+    m_per_px = vertical_scale(well,profile_scale) or 50/394*4859/image.shape[1]
     reach = 2.5/m_per_px
     above = interval_features(image, well, max(start,end-reach), end, m_per_px)
     below = interval_features(image, well, end, min(bottom,end+reach), m_per_px)
@@ -183,7 +183,7 @@ def suggestions(image, well, profile_scale=None, engine=None, bounds=None, legen
     b, g, r = cv2.split(strip.astype(np.int16))
     intervals = []
     labels = interval_labels(image, engine, well, bounds) if engine is not None else []
-    scale = profile_scale or (well.get("depth_m") or 0) / (bottom-top) or well.get("scale_calibration", {}).get("m_per_px", 0)
+    scale = vertical_scale(well,profile_scale) or 0
     if scale <= 0 or legend not in ("appendix10","appendix23"):
         return contacts, reconcile_intervals(labels, intervals, None)
     for category, mask in ((">=0.01", (r-g > 30) & (r-b > 30)), ("<0.01", (g-r > 25) & (g-b > 20))):
