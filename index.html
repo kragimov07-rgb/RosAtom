@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122d2d">
+  <meta name="description" content="Оцифровка архивного геологического разреза. Сверьте скважины, границы рудных интервалов и результат в Excel.">
+  <title>Недра · Интерактивный разрез</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/wells.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#section-title">К разрезу</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="Недра, начало страницы"><span class="strata" aria-hidden="true"><i></i><i></i><i></i></span>Недра</a>
+      <a class="download" href="assets/ore-labels-18118.xlsx" download><span class="download-icon" aria-hidden="true"></span>Скачать Excel</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="intro">
+      <div class="wrap intro-inner">
+        <div>
+          <div class="eyebrow"><span class="rule"></span><span class="source-wide">Геологический разрез</span><span class="source-short">18118 · лист 11</span><span class="sep">/</span>Демонстрация</div>
+          <h1>От скана <em>до интервала</em></h1>
+          <p>Выберите скважину на обработанном листе и сверьте границы оруднения с исходным чертежом.</p>
+        </div>
+        <div class="sheet-stamp" aria-label="Архив 18118, лист 11"><span>Архив <strong>18118</strong></span><span>Лист <strong>11</strong></span></div>
+      </div>
+    </section>
+    <div class="wrap workspace">
+      <section class="reader" aria-labelledby="section-title">
+        <div class="reader-top">
+          <div><h2 id="section-title">Исходный разрез</h2><p id="profile-summary">Профиль 1</p></div>
+          <div class="well-chooser"><span id="choose-label">Скважина</span><div id="well-options" role="group" aria-labelledby="choose-label"></div></div>
+        </div>
+        <div class="reader-body">
+          <figure class="section-figure">
+            <div class="scan-window" id="scan-window">
+              <div id="scan-plane">
+                <img id="scan" alt="Архивный геологический профиль со скважинами, штриховками пород и рудными залежами." src="assets/profile.webp">
+                <svg id="markers" aria-hidden="true" preserveAspectRatio="none"></svg>
+                <div id="shaft-buttons"></div>
+              </div>
+            </div>
+            <figcaption class="scan-caption"><span><i class="legend-line"></i>Выбранный интервал</span><a href="assets/profile.webp" target="_blank" rel="noopener">Открыть весь скан</a></figcaption>
+          </figure>
+          <div class="readout">
+            <div class="readout-heading"><span>Абсолютные отметки</span><span class="unit">м</span></div>
+            <div class="readout-marks" aria-live="polite" aria-atomic="true">
+              <div class="metric roof"><div>Кровля</div><strong id="roof">—</strong></div>
+              <div class="metric floor"><div>Подошва</div><strong id="floor">—</strong></div>
+            </div>
+            <div class="readout-datum">
+              <div class="readout-foot"><span>Отметка устья</span><strong id="collar">—</strong></div>
+              <div class="readout-foot"><span>Уровень подземных вод</span><strong id="water">—</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="details" aria-label="Подробности измерения">
+        <article class="intervals">
+          <div class="section-heading"><span class="eyebrow light" id="well-heading">Скважина</span><h2>Интервалы оруднения</h2></div>
+          <div class="table-labels" aria-hidden="true"><span>Глубина от устья, м</span><span>Содержание, %</span></div>
+          <div id="interval-options" role="group" aria-label="Выберите рудный интервал"></div>
+        </article>
+        <article class="evidence">
+          <div class="section-heading"><span class="eyebrow light">Фрагмент оригинала</span><h2>Подпись под стволом</h2></div>
+          <a id="label-link" class="label-image" href="assets/profile.webp" target="_blank" rel="noopener" aria-label="Увеличить исходную подпись"><img id="label-image" alt=""></a>
+          <p id="calculation" class="calculation"></p>
+        </article>
+      </section>
+      <section class="model-section" aria-labelledby="model-title">
+        <div class="model-copy">
+          <span class="eyebrow"><span class="rule"></span>Скважина 8302</span>
+          <h2 id="model-title">Те же границы в&nbsp;3D</h2>
+          <p>На снимке из программы выделен интервал 77,15–97,95 м. Треугольники отмечают кровлю и подошву на стволе.</p>
+          <button type="button" class="model-open" id="open-model">Рассмотреть 3D-модель</button>
+        </div>
+        <button class="model-preview" type="button" id="model-preview" aria-label="Увеличить снимок 3D-модели скважины 8302"><img src="assets/model-8302.webp" alt="Окно приложения. У скважины 8302 подписаны кровля 1092,85 м и подошва 1072,05 м." loading="lazy"></button>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>Недра</span><span>Источник данных · 18118.pdf, лист 11</span></footer>
+  <dialog id="model-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar"><h2 id="dialog-title">3D-модель · скважина 8302</h2><button id="close-model" type="button">Закрыть</button></div>
+    <div class="dialog-image"><img src="assets/model-8302.webp" alt="Скважина 8302 с выделенными границами рудного интервала." loading="lazy"></div>
+    <a class="dialog-full" href="assets/model-8302.webp" target="_blank" rel="noopener">Открыть снимок в полном размере</a>
+  </dialog>
+  <noscript><p class="noscript">Для выбора интервалов включите JavaScript. <a href="assets/ore-labels-18118.xlsx" download>Скачать результаты в Excel</a></p></noscript>
+</body>
+</html>
