@@ -35,6 +35,8 @@ def read_export(path):
         headers = next(rows)
         for values in rows:
             row = dict(zip(headers, values))
+            if row.get("Тип нижней границы") == "Забой · подошва не вскрыта":
+                continue
             number = str(row["Скважина"])
             wells.setdefault(number, []).append({
                 "row": row["Слой"], "y_px": row["Y, px"],

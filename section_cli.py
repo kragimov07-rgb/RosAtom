@@ -10,7 +10,7 @@ def detect(args):
     from rapidocr_onnxruntime import RapidOCR
 
     from section_cv import detect_profile, write_overlay
-    from section_calibration import apply_profile_calibration
+    from section_recognition import complete_profiles, selection_note
     from section_layout import profile_regions
     from section_geology import current_legend
     from section_legend_model import SOURCES, identify_archive
@@ -42,13 +42,15 @@ def detect(args):
     profiles = []
     for index, bounds in enumerate(args.profile or profile_regions(image), 1):
         wells = detect_profile(image, ocr, bounds)
-        apply_profile_calibration(wells, image, ocr, bounds, read_horizons=legend in SOURCES)
-        if legend and legend!="none":
-            from section_geology import interpret_profile
-            interpret_profile(image,wells,ocr,bounds,legend,rock_method=args.rock_method)
         profiles.append({"name": f"Профиль {index}", "bounds_px": bounds, "vertical_m_per_px": None, "wells": wells})
         print(f"Профиль {index}: найдено скважин {len(wells)}.", flush=True)
+    legend, selection = complete_profiles(image, profiles, ocr, legend, args.rock_method)
     project = {"image": str(args.image), "image_size_px": list(reversed(image.shape[:2])), "profiles": profiles}
+    if selection:
+        project["legend_selection"] = selection
+        print(selection_note(selection), flush=True)
+    elif legend == "none":
+        project["legend_mode"] = "none"
     if legend and legend!="none":
         project["legend"] = legend
         project["rock_method"] = args.rock_method
@@ -64,22 +66,41 @@ def detect(args):
 
 def export(args):
     from section_export import export_workbook
-    from section_geology import LEGENDS, upgrade_overlays, uses_retired_catalog
+    from section_geology import LEGENDS, upgrade_bottom_intervals, upgrade_overlays, uses_retired_catalog
+    from section_groundwater_profile import needs_profile_water, upgrade_project_water
+    from section_ore_revision import needs_ore_upgrade, upgrade_ore_contours
     from section_source import PDF_MAX_DIM, read_sheet, source_path
+    from section_recognition import needs_catalog_recovery, recover_catalog_project
 
     project = json.loads(args.project.read_text(encoding="utf-8-sig"))
     key = project.get("legend")
-    if key in LEGENDS and not uses_retired_catalog(project) and any(
-        w.get("overlay_legend") != key or "overlays" not in w for p in project["profiles"] for w in p["wells"]
-    ):
+    needs_layers = key in LEGENDS and not uses_retired_catalog(project) and any(
+        w.get("overlay_legend") != key or "overlays" not in w or "bottom_interval" not in w
+        for p in project["profiles"] for w in p["wells"]
+    )
+    needs_water = any(needs_profile_water(p["wells"], p.get("bounds_px"), key) for p in project["profiles"])
+    needs_ore = needs_ore_upgrade(project)
+    needs_catalog = needs_catalog_recovery(project)
+    if project.get("image") and (needs_water or needs_layers or needs_ore or needs_catalog):
         raster = source_path(args.project,project)
         if raster.is_file():
             image = read_sheet(raster,project.get("pdf_page"),project.get("pdf_max_dim",PDF_MAX_DIM))
             if list(image.shape[1::-1]) != project["image_size_px"]:
                 raise ValueError("Размер исходного листа отличается от сохранённой разметки.")
-            upgrade_overlays(project,image)
+            if needs_catalog:
+                from rapidocr_onnxruntime import RapidOCR
+                recover_catalog_project(project, image, RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1))
+            upgrade_project_water(project,image)
+            upgrade_ore_contours(project,image)
+            if needs_layers:
+                upgrade_overlays(project,image)
+                upgrade_bottom_intervals(project,image)
         else:
-            print("Исходный растр недоступен. Выгружаются сохранённые интервалы.")
+            if needs_layers:
+                upgrade_bottom_intervals(project,None)
+                print("Исходный растр недоступен. Для новых нижних интервалов потребуется сверка пород.")
+            if needs_ore:
+                print("Исходный растр недоступен. В Excel попадут сохранённые рудные интервалы до перепроверки контуров.")
     count = export_workbook(project, args.output, project_file=args.project)
     print(f"{args.output}: выгружено скважин {count}.")
 
@@ -94,7 +115,7 @@ def main():
     detect_parser.add_argument("--max-dim", type=int, help="Максимальная сторона страницы PDF в пикселях.")
     detect_parser.add_argument("--overlay", type=Path, help="Сохранить PNG со стволами и кандидатами контактов.")
     detect_parser.add_argument("--legend", default="auto", metavar="КАТАЛОГ",
-                               help="auto, none или appendix с номером 9, 10, 13, 17, 22, 23, 30. Для Разрез_1.jpg выбирается appendix23.")
+                               help="auto: легенда архива или подбор из общей базы. none: только скважины. Для явного выбора: appendix9, 10, 13, 17, 22, 23, 30.")
     detect_parser.add_argument("--xlsx", type=Path, help="Сразу выгрузить результат распознавания в Excel.")
     detect_parser.add_argument("--rock-method", choices=("auto","model","synthetic","symbols","overlap"), default="auto",
                                help="Автовыбор распознаёт штриховку по обозначениям соответствующей легенды.")

@@ -1,14 +1,70 @@
+import csv
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import cv2
 import numpy as np
 
 from axcore.wells import terminal_tick
+from axcore.collar import collar_markers
+from axcore.terminal import terminal_from_collar
 from section_source import read_sheet
 
 
 class TerminalTickTest(unittest.TestCase):
+    def test_a_bar_without_depth_does_not_lock_out_horizon_calibration(self):
+        from section_cv import detect_profile
+        image = np.full((300,160,3),255,np.uint8)
+        provisional = [81,211]
+        def find_well(image, engine, wells, lines):
+            wells.append(dict(number="1231",mouth_px=[80,30],bottom_px=[84,160],
+                              depth_m=None,elevation_m=1200.,ocr_text={},water_label_y=None))
+        def tentative(image, engine, well):
+            well["_unlabeled_tick"] = provisional
+        with patch("section_cv.recover_by_label",side_effect=find_well), \
+                patch("section_cv.refine_symbols",side_effect=tentative),patch("section_cv.recover_depth"), \
+                patch("section_cv.recover_water"),patch("section_cv.terminal_tick",return_value=None):
+            well, = detect_profile(image,None)
+        self.assertEqual(well["bottom_px"],provisional)
+        self.assertNotIn("bottom_tick_px",well)
+
+    def test_upward_and_downward_triangles_require_an_axis(self):
+        image = np.full((280,440,3),255,np.uint8)
+        cv2.line(image,(0,65),(439,65),(89,89,89),1,cv2.LINE_AA)
+        for x, apex_up, with_axis in [(75,True,True),(174,False,True),(310,True,False)]:
+            outline = [[x-5,65],[x,50],[x+5,65]] if apex_up else [[x-5,50],[x,65],[x+5,50]]
+            cv2.polylines(image,[np.int32(outline)],True,(25,25,25),1,cv2.LINE_AA)
+            if with_axis:
+                cv2.line(image,(x,65),(x+9,230),(72,72,72),1,cv2.LINE_AA)
+        self.assertEqual(collar_markers(image),[(75,65),(174,65)])
+
+    def test_archived_collars_and_caps_on_third_sheet(self):
+        root = Path(__file__).parent
+        image = read_sheet(root/"17363.pdf",3,4500)
+        markers = collar_markers(image)
+        with (root/"validation"/"wells_17363_p03.csv").open() as stream:
+            for row in csv.DictReader(stream):
+                with self.subTest(well=row["number"]):
+                    x = int(row["collar_x_px"])
+                    y = int(row["collar_y_px"])
+                    expected = int(row["tick_y_px"])
+                    nearby = [p for p in markers if abs(p[0]-x)<=2 and abs(p[1]-y)<=3]
+                    self.assertEqual(len(nearby),1)
+                    tick = terminal_from_collar(image,nearby[0],(x+10,1000))
+                    self.assertIsNotNone(tick)
+                    self.assertAlmostEqual(tick[0],x,delta=2)
+                    self.assertAlmostEqual(tick[1],expected,delta=2)
+
+    def test_small_offset_footers_including_the_pair_next_to_faults(self):
+        from rapidocr_onnxruntime import RapidOCR
+        from section_cv import read_tick_depth
+        image = read_sheet(Path(__file__).with_name("17363.pdf"),3,4500)
+        engine = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
+        for x,y,span,answer in [(235,790,398,"133.6"),(267,678,288,"97.0"),(4339,857,589,"198.0")]:
+            with self.subTest(tick=(x,y)):
+                self.assertEqual(read_tick_depth(image,engine,(x,y),span),answer)
+
     def test_sloping_axis_crosses_contacts_and_ends_before_the_footer(self):
         image = np.full((330, 200, 3), 255, np.uint8)
         mouth, foot = (76, 35), (86, 255)
@@ -39,6 +95,7 @@ class TerminalTickTest(unittest.TestCase):
         cv2.line(image, (80,30), (80,254), (70,70,70), 1)
         cv2.line(image, (67,188), (93,188), (40,40,40), 2)
         image[190:199,78:83] = 255
+        self.assertIsNone(terminal_from_collar(image,(80,30),(80,215)))
         cv2.line(image, (70,254), (90,254), (40,40,40), 1)
         self.assertEqual(terminal_tick(image, (80,30), (80,215)), (80,254))
 

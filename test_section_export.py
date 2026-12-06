@@ -12,6 +12,37 @@ from section_intervals import parse_interval, reconcile_intervals
 
 
 class ExportTest(unittest.TestCase):
+    def test_terminal_rock_has_extent_and_overlay_but_no_geological_floor(self):
+        from section_model import collect_columns
+        well = dict(number="7442", mouth_px=[10, 10], bottom_px=[12, 110],
+                    elevation_m=100, depth_m=50, contacts=[dict(y=40, lithology="Песок")],
+                    bottom_interval=dict(top_y_px=40, bottom_y_px=110, lithology="Гранит", source="До забоя"),
+                    overlays=[dict(kind="tectonic", name="Дробление", top_y_px=60, bottom_y_px=70)])
+        profile = dict(name="Профиль", wells=[well])
+        project = dict(profiles=[profile])
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp, "слои.xlsx")
+            export_workbook(project, path)
+            book = load_workbook(path)
+            try:
+                header, first, last = book["Слои"].values
+                tail = dict(zip(header,last))
+                self.assertEqual((first[4], tail["Отметка кровли, м"], tail["Отметка низа вскрытого интервала, м"]),
+                                 (85, 85, 50))
+                self.assertIsNone(tail["Подошва, м"])
+                self.assertEqual(tail["Литология"], "Гранит")
+                self.assertEqual(tail["Тектонические нарушения"], "Дробление")
+                self.assertEqual(book.active["G2"].value, "Гранит")
+                self.assertIsNone(book.active["F2"].value)
+                self.assertEqual(book["Наложенные интервалы"]["G2"].value, "2. Гранит")
+            finally:
+                book.close()
+        column, = collect_columns(profile, 1)
+        self.assertIsNone(column.boundary("Гранит",1))
+        well["bottom_interval"]["top_y_px"] = 20
+        with self.assertRaisesRegex(ValueError, "нижний интервал"):
+            export_workbook(project, "invalid.xlsx")
+
     def test_cli_preserves_intervals_beyond_template_capacity(self):
         project = {
             "profiles": [
@@ -63,13 +94,22 @@ class ExportTest(unittest.TestCase):
             self.assertIn("Глубина забоя", audit["V2"].value)
             self.assertIn("требует сверки", audit["V2"].value)
             self.assertIn("требует сверки", audit["M2"].comment.text)
-            self.assertIsNone(main["AN2"].value)
+            self.assertEqual((main["AN2"].value, main["AO2"].value), (2, 2.5))
+            self.assertEqual((main["AP2"].value, main["AQ2"].value), (1, 1.5))
+            self.assertEqual(main["AR2"].value, 4)
+            self.assertEqual(main["AR2"].hyperlink.location, "'Оруднение'!A2")
+            self.assertEqual(main["A2"].hyperlink.location, "'Оруднение'!A2")
+            self.assertIn("4 – 4,5 · На сверку", main["AS2"].value.splitlines())
+            self.assertIn("1154,7 – 1154,2", main["AT2"].value.splitlines())
             self.assertIn("AN1:AO1", main.merged_cells)
             self.assertEqual(main["A3"].value, "007")
             self.assertEqual(main["D3"].value, 88)
             self.assertEqual(main["E3"].data_type, "s")
             self.assertEqual(layers.max_row, 22)
             self.assertEqual(ore.max_row, 5)
+            self.assertEqual((ore["P5"].value, ore["Q5"].value), (1154.7, 1154.2))
+            self.assertIsNone(ore["D5"].value)
+            self.assertIn("требует сверки", ore["O5"].value)
             self.assertIsNotNone(audit["I2"].value)
             headers = {cell.value:cell.column for cell in audit[1]}
             layers_link = audit.cell(2, headers["Слои после 18-го"])

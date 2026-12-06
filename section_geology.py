@@ -1,17 +1,20 @@
 """Подсказки по образцам приложения 10, стр. 9 первой части архива."""
 
+from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-from section_intervals import interval_labels, reconcile_intervals
-from section_legend_model import SOURCES, contacts_for_legend, layer_patch_box, legend_swatches
+from section_intervals import confirmed_label_grade, interval_labels, reconcile_intervals, strict_contour_matches
+from section_ore_revision import CONTOUR_LEGENDS, CONTOUR_REVISION, replace_automatic_ore
+from section_ore_contours import color_crossings, measured_crossing, ore_contours
+from section_legend_model import SOURCES, contacts_for_legend, layer_patch_box, legend_swatches, predict
 from section_hatch_match import HatchMatch, build_templates, match_symbols
 from section_hatch_overlap import overlap_match, overlap_scores
 from section_calibration import vertical_scale
-from section_beds import interval_ornament, traced_floors
+from section_beds import bottom_ornaments, crowded_ornament, interval_ornament, nearby_hatch_axes, traced_floors
 from section_color_contacts import confirmed_color_floors
 from section_overlays import overlays_for_well
 from section_tectonics import clean_tectonic_patch, detect_tectonics
@@ -79,21 +82,48 @@ def refresh_hatch_contacts(image, well, contacts):
         previous = start
         start = end
         key, method = evidence["legend"], evidence["method"]
+        check_inclusions = key == "appendix22" and method == "synthetic"
+        checked = not check_inclusions or "printed_inclusions" in evidence
+        crowded=False
         if evidence.get("sampling") == "between_contacts":
             geometry = [previous,end,*well["mouth_px"],*well["bottom_px"]]
-            if geometry == evidence.get("geometry_px"):
+            geometry.extend(well.get("hatch_neighbor_axes_px",()))
+            if checked and geometry == evidence.get("geometry_px"):
                 continue
-            patch, box = interval_ornament(image,well,previous,end)
+            local = crowded_ornament(image,well,previous,end)
+            crowded = local is not None
+            patch, box = local if crowded else interval_ornament(image,well,previous,end)
             evidence["geometry_px"] = geometry
         else:
             box = list(layer_patch_box(image, well, previous, end))
-            if box == evidence.get("region_px"):
+            if checked and box == evidence.get("region_px"):
                 continue
             left, top, right, bottom = box
             patch = image[top:bottom,left:right]
         clean, sample_box = clean_tectonic_patch(patch, box, well.get("overlays", ()), return_box=True)
         match = match_hatch(clean,key,method)
+        if check_inclusions:
+            from section_legend_evidence import remove_printed_inclusions
+            host, inclusions = remove_printed_inclusions(clean)
+            evidence["printed_inclusions"] = list(inclusions)
+            if inclusions:
+                host_match = match_hatch(host, key, method)
+                if host_match.accepted and host_match.score > match.score:
+                    match = host_match
+        if crowded and method=="synthetic":
+            from section_legend_evidence import _pattern
+            symbols=match_hatch(clean,key,"symbols")
+            marks,_=_pattern(clean,require_separation=True)
+            agreement=bool(match.name and match.name==symbols.name and max(marks.values(),default=0)>=3
+                           and (symbols.accepted or (symbols.score>=.78 and symbols.margin>=.035)))
+            match=replace(match,accepted=agreement,review_reason="" if agreement else
+                          "Способы сравнения штриховки не подтвердили одну породу на чистом фланге")
+            evidence["flank_check"]={"candidate":symbols.name,"score":round(symbols.score,5),"marks":marks}
+        else:
+            evidence.pop("flank_check",None)
         source = f"{ROCK_METHODS[method]} · приложение {key.removeprefix('appendix')}"
+        if evidence.get("printed_inclusions"):
+            source += " · включения по легенде: " + ", ".join(evidence["printed_inclusions"])
         if clean is not patch:
             source += " · учтена зона тектонического нарушения"
             evidence["sample_region_px"] = list(sample_box)
@@ -363,6 +393,179 @@ def automatic_rock(contact):
                 or source.startswith(("Модель штриховок", "Подсказка по штриховке", "Обученная модель по интервалам")))
 
 
+def _bottom_flank(patch, legend, method):
+    """Машинная гипотеза только при видимом повторении нейтрального знака."""
+    from section_legend_evidence import _pattern
+    counts,_ = _pattern(patch,require_separation=True)
+    if max(counts.values(),default=0) < 2:
+        return {"marks":counts,"candidate":None,"accepted":False}
+    if method=="model":
+        if legend in SOURCES:
+            name=predict(patch,legend)
+        else:
+            names,vectors=catalog()
+            name=names[int(np.argmax(vectors @ texture(patch.max(axis=2))))]
+        return {"marks":counts,"candidate":name,"accepted":bool(name)}
+    match=match_hatch(patch,legend,method)
+    accepted=match.accepted and (method!="synthetic" or (match.score>=.25 and match.margin>=.05))
+    return {"marks":counts,"candidate":match.name,"alternative":match.runner_up,
+            "score":round(match.score,5),"margin":round(match.margin,5),"accepted":bool(accepted)}
+
+
+def _bottom_compound_rock(flanks,legend):
+    from collections import Counter
+    from section_legend_evidence import compound_rock
+    counts=Counter()
+    supporting=0
+    for flank in flanks:
+        signs=flank.get("compound_marks",{})
+        if signs:
+            supporting+=1
+            counts.update(signs)
+    if sum(counts.values())<(2 if supporting>1 else 3):
+        return None
+    if not any(f.get("near_compound_marks") for f in flanks):
+        return None
+    name=compound_rock(counts,legend)
+    if name and any(f["candidate"] and f["candidate"]!=name and not f.get("compound_marks") for f in flanks):
+        return None
+    return name
+
+
+def _bottom_winding_rock(image, well, top, bottom, legend, overlays):
+    """Проверить редкие S поверх знаков фундамента, включая знаки, обрезанные забоем."""
+    from section_legend_evidence import winding_strokes, winding_rock
+    name = winding_rock(legend)
+    if not name:
+        return None, []
+    mx, my = well["mouth_px"]
+    bx, by = well["bottom_px"]
+    axis = mx + (bx-mx) * ((top+bottom)/2-my)/(by-my)
+    radius = min(140, max(35, round(.030*image.shape[1])))
+    observations = []
+    for side, patch, box in bottom_ornaments(image, well, top, bottom, wide=True):
+        clean, box = clean_tectonic_patch(patch, box, overlays, return_box=True)
+        for x, full in winding_strokes(clean):
+            observations.append({"side": side, "x_px": box[0]+x, "complete": full})
+    near = {sign["side"] for sign in observations if abs(sign["x_px"]-axis) <= radius}
+    if len(near) == 2 and len(observations) >= 3 and any(sign["complete"] for sign in observations):
+        return name, observations
+    return None, []
+
+
+def classify_bottom_interval(image, well, legend, method="auto"):
+    """Описать наблюдаемую породу от последнего контакта до физического конца ствола."""
+    mouth,bottom=well["mouth_px"][1],well["bottom_px"][1]
+    top=max((row["y"] for row in well.get("contacts",[]) if mouth<row["y"]<=bottom),default=mouth)
+    if top>=bottom:
+        return None
+    bounds={"top_y_px":top,"bottom_y_px":bottom}
+    previous=well.get("bottom_interval")
+    if previous and not automatic_rock(previous):
+        manual=previous | bounds
+        if any(previous.get(k)!=v for k,v in bounds.items()):
+            manual["review_reason"]="Границы интервала изменены после ручной проверки"
+        return manual
+    legend=current_legend(legend)
+    method=resolve_rock_method(legend,method)
+    flanks=[]
+    if image is not None and legend in LEGENDS and method in ROCK_METHODS:
+        overlays=well.get("overlays",())
+        if well.get("overlay_legend")!=legend:
+            overlays=detect_tectonics(image,well,legend)
+        for side,patch,box in bottom_ornaments(image,well,top,bottom):
+            clean,box=clean_tectonic_patch(patch,box,overlays,return_box=True)
+            flank={"side":side,"region_px":box,**_bottom_flank(clean,legend,method)}
+            if method in ("synthetic","symbols"):
+                from section_legend_evidence import _compound_ornament, has_gravel_mixture, has_oblique_ruling
+                signs,other=_compound_ornament(clean)
+                if signs and other<=sum(signs.values()):
+                    flank["compound_marks"]=signs
+                if has_gravel_mixture(clean):
+                    flank["gravel_mixture"]=True
+                l,t,r,b=box
+                mx,my=well["mouth_px"]
+                bx,by=well["bottom_px"]
+                axis=mx+(bx-mx)*((t+b)/2-my)/(by-my)
+                radius=round(np.clip(.016*image.shape[1],32,75))
+                a,z=max(l,round(axis)-radius),min(r,round(axis)+radius)
+                if z-a>=14:
+                    near=clean[:,a-l:z-l]
+                    flank["near_compound_marks"]=_compound_ornament(near)[0]
+                    if near.shape[0] <= 40 and has_oblique_ruling(near):
+                        flank["near_oblique_ruling"]=True
+                    if flank.get("gravel_mixture"):
+                        flank["near_gravel_mixture"]=has_gravel_mixture(near)
+                    if method=="synthetic":
+                        local=_bottom_flank(near,legend,method)
+                        if local["candidate"] and local["accepted"] and local["score"]>=.4:
+                            symbols=match_hatch(near,legend,"symbols")
+                            local["confirmed"]=symbols.accepted and symbols.name==local["candidate"]
+                        flank["near_axis"]=local
+            flanks.append(flank)
+    votes=[flank for flank in flanks if flank["candidate"]]
+    names={f["candidate"] for f in votes}
+    name=_bottom_compound_rock(flanks,legend)
+    if len(flanks)==2 and all(f.get("gravel_mixture") for f in flanks) and any(f.get("near_gravel_mixture") for f in flanks):
+        from section_legend_evidence import gravel_mixture_rock
+        name=gravel_mixture_rock(legend) or name
+    ruled_name = None
+    if not name and len(flanks)==2 and all(f.get("near_oblique_ruling") for f in flanks):
+        from section_legend_evidence import ruling_rock
+        ruled_name = ruling_rock(legend)
+        if ruled_name and not any(f["accepted"] and f["candidate"] != ruled_name for f in votes):
+            name = ruled_name
+    local=[f["near_axis"] for f in flanks if f.get("near_axis",{}).get("candidate")]
+    close_agreement=len(local)==2 and len({f["candidate"] for f in local})==1 and any(f.get("confirmed") for f in local)
+    winding_name, winding_marks = None, []
+    if (method == "synthetic" and image is not None and legend in LEGENDS and bottom-top <= 42
+            and len(flanks) == 2 and not close_agreement and not name
+            and not (len(votes) == 2 and len(names) == 1 and all(f["accepted"] for f in votes))):
+        winding_name, winding_marks = _bottom_winding_rock(image, well, top, bottom, legend, overlays)
+        name = winding_name
+    if close_agreement:
+        name=local[0]["candidate"]
+        reason=""
+    elif name:
+        reason=""
+    elif len(names)>1:
+        reason="Штриховка по сторонам ствола даёт разные породы"
+    elif not votes:
+        reason="Нет читаемого повторяющегося орнамента"
+    else:
+        accepted=[f for f in votes if f["accepted"]]
+        # Единственный доступный фланг должен содержать несколько разнесённых
+        # знаков. У синтетической модели слабые голоса оставляем как подсказку.
+        if accepted and (len(votes)>1 or any(max(f["marks"].values())>=3 and
+                          (method!="synthetic" or (f["score"]>=.4 and f["margin"]>=.12)) for f in accepted)):
+            name=votes[0]["candidate"]
+        reason="" if name else "Недостаточно согласованных признаков породы"
+    source="До забоя · "+ROCK_METHODS.get(method,"Штриховка")
+    if winding_name:
+        source+=" · повторяющийся знак S из легенды по обе стороны ствола"
+    elif name and name == ruled_name:
+        source+=" · параллельная штриховка по обе стороны ствола"
+    elif name and name not in names:
+        source+=" · по составным знакам легенды"
+    if reason:
+        source+=" · требуется сверка"
+    evidence={"sampling":"bottom_interval","legend":legend,"method":method,"flanks":flanks,"review_reason":reason}
+    if winding_marks:
+        evidence["winding_marks"] = winding_marks
+    return bounds | {"lithology":name,"source":source,"rock_reviewed":False,"hatch_match":evidence}
+
+
+def upgrade_bottom_intervals(project,image):
+    """Дополнить только старые скважины. Забой не добавляется в геологические контакты."""
+    updated=False
+    for profile in project["profiles"]:
+        for well in profile["wells"]:
+            if "bottom_interval" not in well:
+                well["bottom_interval"]=classify_bottom_interval(image,well,project.get("legend"),project.get("rock_method") or "auto")
+                updated=True
+    return updated
+
+
 def reclassified_contacts(image, well, legend, method, scale=None):
     """Вернуть новые автоматические названия, сохраняя ручную разметку и порядок строк."""
     existing = well.get("contacts", [])
@@ -401,42 +604,154 @@ def automatic_floors(image, well, legend):
 
 def suggestions(image, well, profile_scale=None, engine=None, bounds=None, legend="appendix10", rock_method="auto"):
     legend = current_legend(legend)
-    x1, top = well["mouth_px"]
-    x2, bottom = well["bottom_px"]
-    width = image.shape[1]
     floors = automatic_floors(image, well, legend)
     contacts = classify_floors(image, well, floors, legend, rock_method, profile_scale)
-    left = max(0, min(x1, x2)-65)
-    strip = image[top:bottom+1, left:min(width, max(x1,x2)+66)]
-    b, g, r = cv2.split(strip.astype(np.int16))
-    intervals = []
+    intervals = ore_contours(image, well, profile_scale, legend)
     labels = interval_labels(image, engine, well, bounds) if engine is not None else []
-    scale = vertical_scale(well,profile_scale) or 0
-    if scale <= 0 or legend not in ("appendix10","appendix23"):
-        return contacts, reconcile_intervals(labels, intervals, None, use_printed_grade=legend == "appendix9")
-    for category, mask in ((">=0.01", (r-g > 30) & (r-b > 30)), ("<0.01", (g-r > 25) & (g-b > 20))):
-        offsets = np.rint(x1-left + (x2-x1)*np.arange(len(strip))/(bottom-top)).astype(int)
-        dx = np.arange(strip.shape[1])[None, :] - offsets[:, None]
-        # Контур тела пересекает ствол с обеих сторон. Односторонние кривые каротажа исключаем.
-        around = (mask & (dx < -2)).sum(1) >= 5
-        around &= (mask & (dx > 2)).sum(1) >= 5
-        for component in np.split(np.flatnonzero(around), np.flatnonzero(np.diff(np.flatnonzero(around)) > 2)+1):
-            if len(component) < 3:
-                continue
-            intervals.append({"category": category, "top_depth_m": round(float(component[0])*scale, 3),
-                              "bottom_depth_m": round(float(component[-1])*scale, 3),
-                              "source": "Цветной контур, приложение "+legend.removeprefix("appendix")})
-    return contacts, reconcile_intervals(labels, intervals, scale)
+    return contacts, reconcile_intervals(labels, intervals, vertical_scale(well,profile_scale),
+                                         use_printed_grade=legend == "appendix9", legend=legend)
 
 
 def interpret_profile(image, wells, engine, bounds, key, vertical_scale=None, rock_method="auto"):
     key = current_legend(key)
+    nearby_hatch_axes(image.shape[1],wells)
     for well in wells:
         overlays = overlays_for_well(image,well,key)
         draft = well | {"overlays":overlays, "overlay_legend":key}
         contacts, ore = suggestions(image,draft,vertical_scale,engine,bounds,key,rock_method)
         well.update(contacts=contacts,ore_intervals=ore,overlays=overlays,overlay_legend=key,
                     interpretation=f"Автоматическая интерпретация · {LEGENDS[key]}")
+        if key in CONTOUR_LEGENDS:
+            well["ore_contour_revision"] = CONTOUR_REVISION
+        well["bottom_interval"]=classify_bottom_interval(image,well,key,rock_method)
+
+
+def _fallback_ore(image, well, engine, bounds, key, profile_scale, *, printed_reference=False):
+    """Строка опробования относится к номеру ствола; цвет сравниваем отдельно."""
+    number = str(well.get("number") or "").strip()
+    labels = interval_labels(image, engine, well, bounds) if engine is not None and number else []
+    depth = well.get("depth_m")
+    if depth is not None and depth > 0:
+        labels = [r for r in labels if r["bottom_depth_m"] <= depth + .035]
+    scale = vertical_scale(well, profile_scale)
+    crossings = color_crossings(image, well)
+    contours, uncertain = [], []
+    for crossing in crossings:
+        if scale:
+            row = measured_crossing(crossing, well["mouth_px"][1], scale, key)
+            if row["bottom_depth_m"] > row["top_depth_m"]:
+                contours.append((crossing, row))
+                continue
+        uncertain.append(crossing)
+
+    # У одной подписанной линзы видимые красные полосы иногда образуют два
+    # отдельных пересечения (кровлю и подошву). Считаем подпись один раз.
+    # Глубины в печати заданы по стволу, у контура — по вертикали. Для
+    # привязки используем одинаковую координату глубины вдоль скважины.
+    height = well["bottom_px"][1] - well["mouth_px"][1]
+    label_scale = depth / height if depth and height > 0 else scale
+    tolerance = max(.5, 6 * (label_scale or 0))
+    comparable = []
+    separate = []
+    for crossing, row in contours:
+        roof = (crossing["y1"] - well["mouth_px"][1]) * label_scale
+        floor = (crossing["y2"] - well["mouth_px"][1]) * label_scale
+        nearby = [i for i, label in enumerate(labels)
+                  if roof < label["bottom_depth_m"] + tolerance and floor > label["top_depth_m"] - tolerance]
+        if not nearby:
+            if key in CONTOUR_LEGENDS and (printed_reference or crossing.get("contour_support")):
+                row["review_issue"] = "Интервал определён по цветовому контуру; требуется проверка его значения."
+                separate.append(row)
+            else:
+                uncertain.append(crossing)
+        else:
+            comparable.append({"top_depth_m": roof, "bottom_depth_m": floor, "measured": row})
+
+    matches = strict_contour_matches(labels, comparable, tolerance)
+    detected = []
+    for i, label in enumerate(labels):
+        entry = dict(label, category=None, source="Подпись под стволом")
+        if i in matches:
+            contour = matches[i]["measured"]
+            entry.update(contour_top_y_px=contour["contour_top_y_px"], contour_bottom_y_px=contour["contour_bottom_y_px"],
+                         contour_top_m=contour["top_depth_m"], contour_bottom_m=contour["bottom_depth_m"],
+                         contour_category=contour["category"], category=contour["category"],
+                         source="Подпись под стволом и цветной контур")
+        grade_checked = confirmed_label_grade(label)
+        if key == "appendix9" and grade_checked:
+            entry["category"] = ">=0.01" if label["grade_percent"] >= .01 else "<0.01"
+        entry["review_issue"] = "Требуется сверка категории оруднения с обозначениями оригинала."
+        if not grade_checked:
+            entry["review_issue"] += " Печатное содержание не подтверждено мощностью и метропроцентом."
+        detected.append(entry)
+    replace_automatic_ore(well, detected + separate)
+    well["ore_candidates_px"] = [{"top_y_px": round(c["y1"], 2), "bottom_y_px": round(c["y2"], 2),
+                                  "color": c["color"]} for c in uncertain]
+
+    if well["ore_intervals"]:
+        status, reason = "detected", "Есть рудные интервалы; источник и границы указаны для каждой строки."
+    elif uncertain:
+        status, reason = "insufficient_evidence", "Есть цветные пересечения без подтверждённой рудной интерпретации."
+    elif engine is None or not number or well["bottom_px"][1]+3 >= (bounds[3] if bounds else image.shape[0]):
+        status, reason = "insufficient_evidence", "Подписи опробования для этой скважины проверить не удалось."
+    else:
+        status, reason = "no_evidence", "Подписей опробования и распознаваемых пересечений рудных тел не найдено."
+    well["ore_search"] = {"status": status, "reason": reason, "candidate_count": len(uncertain)}
+
+
+def _alternative_catalog_rock(image, row, alternative):
+    evidence = row.get("hatch_match") or {}
+    box = evidence.get("sample_region_px") or evidence.get("region_px")
+    if not box:
+        return
+    left, top, right, bottom = map(int, box)
+    other = match_hatch(image[top:bottom,left:right], alternative, "synthetic")
+    if (other.name and other.name != row.get("lithology") and other.accepted
+            and other.score >= .25 and other.margin >= .05):
+        evidence["alternative_catalog"] = {"legend": alternative, "candidate": other.name, "score": round(other.score, 5)}
+        appendix = alternative.removeprefix("appendix")
+        row["source"] += f" · вариант по приложению {appendix}: {other.name} · требуется сверка"
+
+
+def interpret_fallback_profile(image, wells, ocr, area, selection, profile_scale=None, rock_method="auto"):
+    """Разобрать профиль с рабочей гипотезой легенды, сохранив ручные интервалы."""
+    key = selection["legend"]
+    if key not in LEGENDS:
+        raise ValueError("Каталог не содержит выбранную резервную легенду.")
+    basis = selection.get("basis")
+    alternative = None
+    if basis == "hatches" and selection.get("confidence") == "low":
+        alternative = next((r["legend"] for r in selection.get("scores", ()) if r["legend"] != key), None)
+    basis_text = {"printed_legend_reference": "по ссылке на легенду в чертеже",
+                  "default": "по умолчанию, недостаточно образцов орнамента"}.get(basis, "по орнаменту")
+    nearby_hatch_axes(image.shape[1], wells)
+    for well in wells:
+        overlays = overlays_for_well(image, well, key)
+        well.update(overlays=overlays, overlay_legend=key)
+        # У старых ручных границ может отсутствовать поле source.
+        manual = [c for c in well.get("contacts", []) if not automatic_rock(c)
+                  or not c.get("source") and not c.get("hatch_match") and "rock_reviewed" not in c]
+        floors = [c["y"] for c in well["contacts"]] if manual else automatic_floors(image, well, key)
+        manual_at = {c["y"]: c for c in manual}
+        proposed = {c["y"]: c for c in classify_floors(image, well, floors, key, rock_method, profile_scale)}
+        contacts = []
+        for y in sorted(set(floors)):
+            if y in manual_at:
+                contacts.append(manual_at[y])
+                continue
+            row = proposed.get(y, {"y": y, "lithology": None, "source": "Подошва по линии контакта"})
+            row["rock_reviewed"] = False
+            if alternative:
+                _alternative_catalog_rock(image, row, alternative)
+            contacts.append(row)
+        well["contacts"] = contacts
+        well["bottom_interval"] = classify_bottom_interval(image, well, key, rock_method)
+        well["interpretation"] = f"Каталог выбран {basis_text} · {LEGENDS[key]}"
+        reason = "Линии контактов прослежены на разрезе. Названия пород требуют сверки с легендой оригинала."
+        if not contacts:
+            reason = "Внутренние границы не подтверждены. Показан вскрытый интервал от устья до забоя."
+        well["layer_search"] = {"status": "detected" if contacts else "undivided", "reason": reason}
+        _fallback_ore(image, well, ocr, area, key, profile_scale, printed_reference=basis == "printed_legend_reference")
 
 
 def upgrade_overlays(project, image):

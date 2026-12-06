@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import platform
+import shutil
 import sys
 import tempfile
 import zipfile
@@ -61,9 +62,17 @@ def add_tree(archive, directory, target, exclude=()):
 def add_demo(archive, project_file, staging, folder="demo"):
     project = json.loads(project_file.read_text(encoding="utf-8-sig"))
     source = source_path(project_file, project)
+    from section_geology import upgrade_bottom_intervals
+    from section_groundwater_profile import upgrade_project_water
+    from section_ore_revision import upgrade_ore_contours
+    image = read_sheet(source, project.get("pdf_page"), project.get("pdf_max_dim", PDF_MAX_DIM))
+    upgrade_project_water(project, image)
+    upgrade_ore_contours(project, image)
+    upgrade_bottom_intervals(project, image)
     if source.suffix.lower() == ".pdf":
         import cv2
-        image = read_sheet(source, project.pop("pdf_page"), project.pop("pdf_max_dim", PDF_MAX_DIM))
+        project.pop("pdf_page", None)
+        project.pop("pdf_max_dim", None)
         ok, png = cv2.imencode(".png", image)
         if not ok:
             raise ValueError("Не удалось подготовить лист для демонстрации.")
@@ -117,7 +126,15 @@ def build(output, site, demo, sample=None):
             if sample:
                 add_demo(archive,sample,staging,"sample")
                 archive.write(ROOT/"open_sample.cmd","open_sample.cmd")
-        (staging/"bundle.zip").replace(output)
+        # Windows keeps the private ACL of files moved directly out of TemporaryDirectory.
+        # A sibling file inherits the destination directory's access rights.
+        with tempfile.NamedTemporaryFile(dir=output.parent, suffix=".zip", delete=False) as sibling:
+            published = Path(sibling.name)
+        try:
+            shutil.copyfile(staging/"bundle.zip", published)
+            published.replace(output)
+        finally:
+            published.unlink(missing_ok=True)
     print(f"{output} · {output.stat().st_size/1024**2:.1f} МиБ")
 
 

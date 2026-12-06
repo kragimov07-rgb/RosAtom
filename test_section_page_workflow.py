@@ -48,9 +48,15 @@ class PageWorkflowTest(unittest.TestCase):
                 patch("section_app.messagebox.askyesno", return_value=True), \
                 patch("section_app.profile_regions", return_value=areas), \
                 patch("section_app.detect_profile", side_effect=[[{"number":"1"}], [{"number":"2"}]]), \
-                patch("section_app.apply_profile_calibration") as calibrate:
+                patch("section_recognition.apply_profile_calibration") as calibrate, \
+                patch("section_recognition.select_fallback_legend",
+                      return_value={"method":"hatch_catalog","legend":"appendix22","basis":"hatches"}), \
+                patch("section_recognition.interpret_fallback_profile") as interpret:
             Workbench.recognize(app)
         self.assertEqual([call.args[3] for call in calibrate.call_args_list], areas)
         self.assertEqual([p["bounds_px"] for p in app.project["profiles"]], areas)
         self.assertEqual(app.project["profiles"][0]["vertical_m_per_px"],.2)
         self.assertEqual(app.well["number"],"1")
+        self.assertEqual(app.project["legend"], "appendix22")
+        self.assertEqual(app.project["legend_selection"]["basis"], "hatches")
+        self.assertEqual(interpret.call_count, 2)

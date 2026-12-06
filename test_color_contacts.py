@@ -9,6 +9,23 @@ from section_color_contacts import _printed_line, confirmed_color_floors
 
 
 class ColorContactTest(unittest.TestCase):
+    @unittest.skipUnless(Path(__file__).with_name("17435.pdf").is_file(),"Архив 17435 отсутствует")
+    def test_faint_dotted_and_overprinted_contacts_on_sheet_two(self):
+        from section_source import read_sheet
+
+        image = read_sheet(Path(__file__).with_name("17435.pdf"),2,4500)
+        cases = [
+            ([394,224],[393,717],[270.4,404.2,562.8,615.8,659.9],
+             [{"kind":"geochemical","top_y_px":662.5,"bottom_y_px":680.5}],682.5),
+            ([3448,204],[3448,635],[276.8,344.2,602.6],[],554.3),
+        ]
+        for mouth,bottom,known,overlays,expected in cases:
+            with self.subTest(mouth=mouth):
+                well = {"mouth_px":mouth,"bottom_px":bottom}
+                found = confirmed_color_floors(image,well,"appendix22",known,overlays)
+                self.assertEqual(len(found),len(known)+1)
+                self.assertAlmostEqual(next(v for v in found if v not in known),expected,delta=1)
+
     def test_neutral_ink_on_yellow_and_colored_logging_curve(self):
         image = np.full((60,180,3),(195,250,250),np.uint8)
         image[16:19,10:36] = (148,190,190)

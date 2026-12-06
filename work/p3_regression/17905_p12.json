@@ -1,0 +1,708 @@
+{
+  "image": "..\\..\\17905.pdf",
+  "image_size_px": [
+    4500,
+    2152
+  ],
+  "profiles": [
+    {
+      "name": "Профиль 1",
+      "bounds_px": [
+        140,
+        175,
+        3420,
+        1230
+      ],
+      "vertical_m_per_px": null,
+      "wells": [
+        {
+          "number": "7940",
+          "elevation_m": 1188.0,
+          "depth_m": 124.3,
+          "water_depth_m": null,
+          "water_label_y": null,
+          "ocr_text": {
+            "number": "7940",
+            "elevation_m": "1188.00",
+            "depth_m": "124.3",
+            "water_depth_m": null
+          },
+          "mouth_px": [
+            442,
+            349
+          ],
+          "bottom_px": [
+            441,
+            1155
+          ],
+          "contacts": [
+            {
+              "y": 674.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  349,
+                  674.0,
+                  442,
+                  349,
+                  441,
+                  1155
+                ],
+                "region_px": [
+                  232,
+                  408,
+                  436,
+                  616
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.97733,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.0011,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 98%, отрыв 97.6 п.п."
+            },
+            {
+              "y": 700.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  674.0,
+                  700.0,
+                  442,
+                  349,
+                  441,
+                  1155
+                ],
+                "region_px": [
+                  150,
+                  676,
+                  735,
+                  699
+                ],
+                "candidate": "Алевриты",
+                "score": 0.7462,
+                "alternative": "Базальты массивные, пористые, миндалекаменные",
+                "alternative_score": 0.0271,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 75%, отрыв 71.9 п.п."
+            },
+            {
+              "y": 719.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  700.0,
+                  719.0,
+                  442,
+                  349,
+                  441,
+                  1155
+                ],
+                "region_px": [
+                  150,
+                  702,
+                  735,
+                  719
+                ],
+                "candidate": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+                "score": 0.20656,
+                "alternative": "Пепловые туфы",
+                "alternative_score": 0.14823,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Туфобрекчии, шлаки базальтового состава; грубообломочные отложения",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 21%, отрыв 5.8 п.п. · требуется сверка"
+            },
+            {
+              "y": 878.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  719.0,
+                  878.6,
+                  442,
+                  349,
+                  441,
+                  1155
+                ],
+                "region_px": [
+                  149,
+                  721,
+                  735,
+                  910
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.69318,
+                "alternative": "Базальты крупнопористые, пузыристые, шлаковидные",
+                "alternative_score": 0.07545,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 69%, отрыв 61.8 п.п."
+            },
+            {
+              "y": 1023.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  878.6,
+                  1023.0,
+                  442,
+                  349,
+                  441,
+                  1155
+                ],
+                "region_px": [
+                  149,
+                  882,
+                  734,
+                  1022
+                ],
+                "candidate": "Алевриты",
+                "score": 0.1774,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.07074,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 18%, отрыв 10.7 п.п. · требуется сверка"
+            },
+            {
+              "y": 1038.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1023.0,
+                  1038.9,
+                  442,
+                  349,
+                  441,
+                  1155
+                ],
+                "region_px": [
+                  149,
+                  1025,
+                  734,
+                  1040
+                ],
+                "candidate": "Пепловые туфы",
+                "score": 0.38993,
+                "alternative": "Гранодиориты",
+                "alternative_score": 0.11844,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пепловые туфы",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 39%, отрыв 27.1 п.п."
+            },
+            {
+              "y": 1137.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  1038.9,
+                  1137.1,
+                  442,
+                  349,
+                  441,
+                  1155
+                ],
+                "region_px": [
+                  149,
+                  1036,
+                  734,
+                  1141
+                ],
+                "candidate": "Алевриты",
+                "score": 0.72342,
+                "alternative": "Базальты массивные, пористые, миндалекаменные",
+                "alternative_score": 0.03121,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 72%, отрыв 69.2 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "surface_marker_px": [
+            442,
+            349
+          ],
+          "bottom_tick_px": [
+            441,
+            1155
+          ],
+          "contact_candidates_px": [
+            673.5,
+            678.3,
+            692.1,
+            700.0,
+            719.0,
+            878.6,
+            887.3,
+            904.2,
+            918.4,
+            1022.0,
+            1038.9,
+            1048.1,
+            1067.3,
+            1084.3,
+            1136.4
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7940",
+              "normalized": "7940",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Номер и отметка над треугольником устья и непрерывным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1188.00",
+              "normalized": "1188.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Номер и отметка над треугольником устья и непрерывным стволом"
+            },
+            "depth_m": {
+              "raw_text": "124.3",
+              "normalized": "124.3",
+              "method": "Цифры под засечкой на штриховке"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                250,
+                919.4112938859769,
+                2902,
+                919.545163835683
+              ],
+              "y_at_mouth_x_px": 919.420985828037,
+              "surface_y_px": 349,
+              "observed_mouth_px": [
+                442,
+                349
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7317,
+              "label_box_px": [
+                147,
+                897,
+                244,
+                917
+              ]
+            }
+          ],
+          "prefer_signed_scale": true,
+          "scale_calibration": {
+            "m_per_px": 0.15427202397235973,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "7944"
+            ],
+            "reference_y_px": 919.420985828037,
+            "reference_z_m": 1100.0,
+            "surface_y_px": 349,
+            "reference_label": "Fop.1100m"
+          },
+          "overlays": [],
+          "overlay_legend": "appendix30",
+          "interpretation": "Автоматическая интерпретация · Приложение 30 · обученная модель",
+          "bottom_interval": {
+            "top_y_px": 1137.1,
+            "bottom_y_px": 1155,
+            "lithology": null,
+            "source": "До забоя · Текстуры из легенды · требуется сверка",
+            "rock_reviewed": false,
+            "hatch_match": {
+              "sampling": "bottom_interval",
+              "legend": "appendix30",
+              "method": "synthetic",
+              "flanks": [
+                {
+                  "side": "left",
+                  "region_px": [
+                    288,
+                    1138,
+                    436,
+                    1154
+                  ],
+                  "marks": {},
+                  "candidate": null,
+                  "accepted": false,
+                  "near_compound_marks": {},
+                  "near_axis": {
+                    "marks": {},
+                    "candidate": null,
+                    "accepted": false
+                  }
+                },
+                {
+                  "side": "right",
+                  "region_px": [
+                    457,
+                    1138,
+                    594,
+                    1154
+                  ],
+                  "marks": {},
+                  "candidate": null,
+                  "accepted": false,
+                  "near_compound_marks": {},
+                  "near_axis": {
+                    "marks": {},
+                    "candidate": null,
+                    "accepted": false
+                  }
+                }
+              ],
+              "review_reason": "Нет читаемого повторяющегося орнамента"
+            }
+          }
+        },
+        {
+          "number": "7944",
+          "elevation_m": 1195.0,
+          "depth_m": 100.3,
+          "water_depth_m": null,
+          "water_label_y": null,
+          "ocr_text": {
+            "number": "7944",
+            "elevation_m": "1195.00",
+            "depth_m": "100.3",
+            "water_depth_m": null
+          },
+          "mouth_px": [
+            2902,
+            304
+          ],
+          "bottom_px": [
+            2902,
+            955
+          ],
+          "contacts": [
+            {
+              "y": 671.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  304,
+                  671.0,
+                  2902,
+                  304,
+                  2902,
+                  955
+                ],
+                "region_px": [
+                  2692,
+                  370,
+                  2896,
+                  605
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.97722,
+                "alternative": "Пепловые туфы",
+                "alternative_score": 0.0011,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 98%, отрыв 97.6 п.п."
+            },
+            {
+              "y": 722.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  671.0,
+                  722.7,
+                  2902,
+                  304,
+                  2902,
+                  955
+                ],
+                "region_px": [
+                  2610,
+                  675,
+                  3195,
+                  765
+                ],
+                "candidate": "Алевриты",
+                "score": 0.43659,
+                "alternative": "Пески алевритистые",
+                "alternative_score": 0.09232,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 44%, отрыв 34.4 п.п."
+            },
+            {
+              "y": 737.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  722.7,
+                  737.1,
+                  2902,
+                  304,
+                  2902,
+                  955
+                ],
+                "region_px": [
+                  2610,
+                  723,
+                  3195,
+                  762
+                ],
+                "candidate": "Алевриты",
+                "score": 0.21372,
+                "alternative": "Пески алевритистые",
+                "alternative_score": 0.13706,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 21%, отрыв 7.7 п.п. · требуется сверка"
+            },
+            {
+              "y": 762.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  737.1,
+                  762.1,
+                  2902,
+                  304,
+                  2902,
+                  955
+                ],
+                "region_px": [
+                  2610,
+                  739,
+                  3195,
+                  760
+                ],
+                "candidate": "Пепловые туфы",
+                "score": 0.18065,
+                "alternative": "Щебеночник",
+                "alternative_score": 0.10405,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Пепловые туфы",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 18%, отрыв 7.7 п.п. · требуется сверка"
+            },
+            {
+              "y": 904.5,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix30",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  762.1,
+                  904.5,
+                  2902,
+                  304,
+                  2902,
+                  955
+                ],
+                "region_px": [
+                  2610,
+                  723,
+                  3195,
+                  902
+                ],
+                "candidate": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "score": 0.59339,
+                "alternative": "Граниты лейкократовые в основном крупнозернистые, часто порфировидные, преимущественно роговообманковые",
+                "alternative_score": 0.06826,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "source": "Текстуры из легенды · приложение 30 · доля голосов 59%, отрыв 52.5 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "surface_marker_px": [
+            2902,
+            304
+          ],
+          "bottom_tick_px": [
+            2902,
+            955
+          ],
+          "contact_candidates_px": [
+            670.3,
+            692.1,
+            721.0,
+            737.1,
+            762.1,
+            903.5,
+            918.2,
+            951.0
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "7944",
+              "normalized": "7944",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Номер и отметка над треугольником устья и непрерывным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1195.00",
+              "normalized": "1195.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Номер и отметка над треугольником устья и непрерывным стволом"
+            },
+            "depth_m": {
+              "raw_text": "100.3",
+              "normalized": "100.3",
+              "method": "Числа на нейтральном растре"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1100.0,
+              "line_px": [
+                250,
+                919.4112938859769,
+                2902,
+                919.545163835683
+              ],
+              "y_at_mouth_x_px": 919.545163835683,
+              "surface_y_px": 304,
+              "observed_mouth_px": [
+                2902,
+                304
+              ],
+              "label": "Fop.1100m",
+              "confidence": 0.7317,
+              "label_box_px": [
+                147,
+                897,
+                244,
+                917
+              ]
+            }
+          ],
+          "prefer_signed_scale": true,
+          "scale_calibration": {
+            "m_per_px": 0.15433473542058374,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "7940"
+            ],
+            "reference_y_px": 919.545163835683,
+            "reference_z_m": 1100.0,
+            "surface_y_px": 304,
+            "reference_label": "Fop.1100m"
+          },
+          "overlays": [],
+          "overlay_legend": "appendix30",
+          "interpretation": "Автоматическая интерпретация · Приложение 30 · обученная модель",
+          "bottom_interval": {
+            "top_y_px": 904.5,
+            "bottom_y_px": 955,
+            "lithology": null,
+            "source": "До забоя · Текстуры из легенды · требуется сверка",
+            "rock_reviewed": false,
+            "hatch_match": {
+              "sampling": "bottom_interval",
+              "legend": "appendix30",
+              "method": "synthetic",
+              "flanks": [
+                {
+                  "side": "left",
+                  "region_px": [
+                    2749,
+                    908,
+                    2897,
+                    952
+                  ],
+                  "marks": {},
+                  "candidate": null,
+                  "accepted": false,
+                  "near_compound_marks": {},
+                  "near_axis": {
+                    "marks": {},
+                    "candidate": null,
+                    "accepted": false
+                  }
+                },
+                {
+                  "side": "right",
+                  "region_px": [
+                    2918,
+                    908,
+                    3055,
+                    952
+                  ],
+                  "marks": {
+                    "горизонтальные штрихи": 3,
+                    "треугольные знаки": 2
+                  },
+                  "candidate": "Щебеночник",
+                  "alternative": "Гравелисто-галечные отложения",
+                  "score": 0.34335,
+                  "margin": 0.24738,
+                  "accepted": true,
+                  "near_compound_marks": {},
+                  "near_axis": {
+                    "marks": {
+                      "горизонтальные штрихи": 2,
+                      "точки": 4
+                    },
+                    "candidate": "Гравелисто-галечные отложения",
+                    "alternative": "Глинисто-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+                    "score": 0.24995,
+                    "margin": 0.1344,
+                    "accepted": false
+                  }
+                }
+              ],
+              "review_reason": "Недостаточно согласованных признаков породы"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "legend": "appendix30",
+  "rock_method": "auto",
+  "pdf_page": 12,
+  "pdf_max_dim": 4500
+}

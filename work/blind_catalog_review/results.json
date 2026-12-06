@@ -1,0 +1,345 @@
+{
+  "case-a": {
+    "selection": {
+      "legend": "appendix22",
+      "method": "hatch_catalog",
+      "confidence": "high",
+      "basis": "printed_legend_reference",
+      "sample_count": 29,
+      "well_count": 4,
+      "margin": 0.03185,
+      "scores": [
+        {
+          "legend": "appendix13",
+          "score": 0.45552,
+          "support": 8
+        },
+        {
+          "legend": "appendix23",
+          "score": 0.42367,
+          "support": 3
+        },
+        {
+          "legend": "appendix30",
+          "score": 0.38093,
+          "support": 1
+        },
+        {
+          "legend": "appendix22",
+          "score": 0.36768,
+          "support": 5
+        },
+        {
+          "legend": "appendix17",
+          "score": 0.33832,
+          "support": 1
+        },
+        {
+          "legend": "appendix9",
+          "score": 0.31274,
+          "support": 2
+        },
+        {
+          "legend": "appendix10",
+          "score": 0.25927,
+          "support": 4
+        }
+      ],
+      "printed_references": [
+        {
+          "legend": "appendix22",
+          "text": "YcJIOBHbIe 0603HayeHH9 CM. IpHJI. 22",
+          "box_px": [
+            3242,
+            1454,
+            3578,
+            1482
+          ]
+        }
+      ]
+    },
+    "geometry_only_boxes_verified": 32,
+    "notes_offering_another_catalog": [],
+    "wells": [
+      "8006",
+      "8005",
+      "8004",
+      "8003"
+    ],
+    "interval_rows": 21,
+    "layers_with_name": 20,
+    "ore_intervals": 1,
+    "layer_status_rows": 0,
+    "ore_status_rows": 3,
+    "ore_status_by_well": {
+      "8006": "Подписей опробования и распознаваемых пересечений рудных тел не найдено.",
+      "8004": "Подписей опробования и распознаваемых пересечений рудных тел не найдено.",
+      "8003": "Подписей опробования и распознаваемых пересечений рудных тел не найдено."
+    },
+    "reference_layers": 17,
+    "base_at_midpoint": 13,
+    "reference_contacts": 14,
+    "contacts_within_1m": 13
+  },
+  "case-b": {
+    "selection": {
+      "legend": "appendix9",
+      "method": "hatch_catalog",
+      "confidence": "high",
+      "basis": "printed_legend_reference",
+      "sample_count": 31,
+      "well_count": 4,
+      "margin": 0.01143,
+      "scores": [
+        {
+          "legend": "appendix30",
+          "score": 0.49282,
+          "support": 7
+        },
+        {
+          "legend": "appendix10",
+          "score": 0.48139,
+          "support": 7
+        },
+        {
+          "legend": "appendix17",
+          "score": 0.41769,
+          "support": 3
+        },
+        {
+          "legend": "appendix23",
+          "score": 0.38165,
+          "support": 1
+        },
+        {
+          "legend": "appendix13",
+          "score": 0.38008,
+          "support": 2
+        },
+        {
+          "legend": "appendix9",
+          "score": 0.3332,
+          "support": 0
+        },
+        {
+          "legend": "appendix22",
+          "score": 0.28632,
+          "support": 1
+        }
+      ],
+      "printed_references": [
+        {
+          "legend": "appendix9",
+          "text": "YcJIOBHbIe 0603HayeHI9 CM. IpWJI. 9",
+          "box_px": [
+            3041,
+            2220,
+            3415,
+            2253
+          ]
+        }
+      ]
+    },
+    "geometry_only_boxes_verified": 31,
+    "notes_offering_another_catalog": [],
+    "wells": [
+      "8263",
+      "8301",
+      "8302",
+      "8303"
+    ],
+    "interval_rows": 34,
+    "layers_with_name": 30,
+    "ore_intervals": 10,
+    "layer_status_rows": 0,
+    "ore_status_rows": 0,
+    "ore_status_by_well": {},
+    "reference_pairs": 10,
+    "exact_pairs": 10,
+    "extra_pairs": [],
+    "missing_pairs": [],
+    "exact_by_well": {
+      "8263": 1,
+      "8301": 3,
+      "8302": 4,
+      "8303": 2
+    }
+  },
+  "case-a-no-ref": {
+    "selection": {
+      "legend": "appendix22",
+      "method": "hatch_catalog",
+      "confidence": "low",
+      "basis": "hatches",
+      "sample_count": 29,
+      "well_count": 4,
+      "margin": 0.20805,
+      "scores": [
+        {
+          "legend": "appendix22",
+          "score": 0.49446,
+          "support": 3,
+          "hatch_score": 0.36808
+        },
+        {
+          "legend": "appendix13",
+          "score": 0.28641,
+          "support": 8,
+          "hatch_score": 0.35145
+        },
+        {
+          "legend": "appendix30",
+          "score": 0.27066,
+          "support": 2,
+          "hatch_score": 0.33832
+        },
+        {
+          "legend": "appendix17",
+          "score": 0.26843,
+          "support": 1,
+          "hatch_score": 0.33449
+        },
+        {
+          "legend": "appendix23",
+          "score": 0.25262,
+          "support": 1,
+          "hatch_score": 0.31473
+        },
+        {
+          "legend": "appendix9",
+          "score": 0.2381,
+          "support": 2,
+          "hatch_score": 0.29763
+        },
+        {
+          "legend": "appendix10",
+          "score": 0.22855,
+          "support": 4,
+          "hatch_score": 0.28569
+        }
+      ],
+      "color_evidence": {
+        "interval_count": 3,
+        "used": true,
+        "scores": [
+          {
+            "legend": "appendix22",
+            "score": 1.0,
+            "support": 3
+          },
+          {
+            "legend": "appendix13",
+            "score": 0.02625,
+            "support": 0
+          },
+          {
+            "legend": "appendix17",
+            "score": 0.00417,
+            "support": 0
+          },
+          {
+            "legend": "appendix23",
+            "score": 0.00417,
+            "support": 0
+          },
+          {
+            "legend": "appendix10",
+            "score": 0.0,
+            "support": 0
+          },
+          {
+            "legend": "appendix30",
+            "score": 0.0,
+            "support": 0
+          },
+          {
+            "legend": "appendix9",
+            "score": 0.0,
+            "support": 0
+          }
+        ],
+        "hatch_legend": "appendix22",
+        "hatch_margin": 0.01663
+      }
+    },
+    "geometry_only_boxes_verified": 32,
+    "notes_offering_another_catalog": [
+      {
+        "well": "8006",
+        "y_px": 270.4,
+        "legend": "appendix13",
+        "candidate": "Галечно-песчаные отложения, слабосвязанные",
+        "score": 0.29811
+      },
+      {
+        "well": "8006",
+        "y_px": 404.2,
+        "legend": "appendix13",
+        "candidate": "Алевролиты",
+        "score": 0.59168
+      },
+      {
+        "well": "8006",
+        "y_px": 659.9,
+        "legend": "appendix13",
+        "candidate": "Пески дресвянистые, хлидолиты, слабосвязанные",
+        "score": 0.47399
+      },
+      {
+        "well": "8005",
+        "y_px": 262.8,
+        "legend": "appendix13",
+        "candidate": "Пески глинистые, слабосвязанные",
+        "score": 0.50285
+      },
+      {
+        "well": "8005",
+        "y_px": 404.0,
+        "legend": "appendix13",
+        "candidate": "Алевролиты",
+        "score": 0.82275
+      },
+      {
+        "well": "8004",
+        "y_px": 374.9,
+        "legend": "appendix13",
+        "candidate": "Алевролиты",
+        "score": 0.69995
+      },
+      {
+        "well": "8003",
+        "y_px": 344.2,
+        "legend": "appendix13",
+        "candidate": "Алевролиты",
+        "score": 0.3863
+      },
+      {
+        "well": "8003",
+        "y_px": 602.6,
+        "legend": "appendix13",
+        "candidate": "Алевролиты",
+        "score": 0.36505
+      }
+    ],
+    "wells": [
+      "8006",
+      "8005",
+      "8004",
+      "8003"
+    ],
+    "interval_rows": 21,
+    "layers_with_name": 20,
+    "ore_intervals": 1,
+    "layer_status_rows": 0,
+    "ore_status_rows": 3,
+    "ore_status_by_well": {
+      "8006": "Подписей опробования и распознаваемых пересечений рудных тел не найдено.",
+      "8004": "Подписей опробования и распознаваемых пересечений рудных тел не найдено.",
+      "8003": "Подписей опробования и распознаваемых пересечений рудных тел не найдено."
+    },
+    "reference_layers": 17,
+    "base_at_midpoint": 13,
+    "reference_contacts": 14,
+    "contacts_within_1m": 13
+  }
+}

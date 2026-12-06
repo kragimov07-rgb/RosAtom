@@ -9,6 +9,18 @@ from section_geology import without_horizon_candidates
 
 
 class ContactTest(unittest.TestCase):
+    def test_short_continuous_contact_survives_without_hatch_dashes_or_datum(self):
+        from section_beds import traced_floors
+        image = np.full((565, 3700, 3), 255, np.uint8)
+        well = dict(mouth_px=[300, 60], bottom_px=[300, 545],
+                    height_references=[dict(line_px=[50, 320, 3600, 320])])
+        cv2.line(image,(300,60),(300,545),(0,0,0),1)
+        for x in range(230,390,19):
+            cv2.line(image,(x,180),(x+8,180),(75,75,75),1)
+        cv2.line(image,(232,280),(359,280),(70,70,70),1)
+        cv2.line(image,(50,320),(3600,320),(70,70,70),1)
+        self.assertEqual(traced_floors(image,well,[180,280,320]), [280])
+
     def test_symmetric_thick_boundary_is_measured_at_center(self):
         image = np.full((220, 280, 3), 255, np.uint8)
         line = (140, 20, 140, 200)

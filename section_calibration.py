@@ -41,6 +41,11 @@ def _near_vertical(well, geometry):
     return geometry[1] <= geometry[0] * (0.15 if verified else 0.1)
 
 
+def is_near_vertical(well):
+    geometry = _geometry(well)
+    return geometry is not None and _near_vertical(well, geometry)
+
+
 def vertical_scale(well, profile_scale=None):
     """Вертикальные м/px из глубины до забоя; масштаб профиля служит резервом."""
     own = own_vertical_scale(well)
@@ -122,7 +127,7 @@ def _read_label(gray, start, y, width, engine):
     ink = (crop < 190).astype(np.uint8)
     _, _, stats, _ = cv2.connectedComponentsWithStats(ink)
     chars = sorted((x, x+w, yy, yy+h) for x, yy, w, h, area in stats[1:]
-                   if 0.08*len(crop) <= h < 0.95*len(crop) and 2 <= w <= 2*h and area >= 4
+                   if 0.08*len(crop) <= h < 0.95*len(crop) and 2 <= w <= 3*h and area >= 4
                    and yy+h > 0.48*len(crop))
     if not chars:
         return None
@@ -252,6 +257,24 @@ def recover_surface_markers(wells, image):
         if surface is not None:
             for anchor in missing:
                 anchor.update(surface_y_px=surface, surface_source="Вершина треугольника на линии рельефа")
+            # Иногда ось распознана от верхнего ребра треугольника. Одна
+            # скважина даёт независимую проверку вершины: устье и глубина
+            # должны воспроизвести подписанную высотную горизонталь.
+            mx, my = well["mouth_px"]
+            bottom = well["bottom_px"][1]
+            depth, elevation = well.get("depth_m"), well.get("elevation_m")
+            if (not well.get("surface_marker_px") and is_near_vertical(well)
+                    and _finite(depth) and depth > 0 and _finite(elevation)
+                    and my + 2 < surface < bottom):
+                def residual(anchor, mouth):
+                    position = (anchor["y_at_mouth_x_px"] - mouth) / (bottom - mouth)
+                    return abs(elevation - position * depth - anchor["z_m"])
+
+                if all(my < a["y_at_mouth_x_px"] < bottom and
+                       residual(a, surface) <= max(.25, depth / (bottom-surface))
+                       and residual(a, my) > max(.50, 2 * residual(a, surface)) for a in missing):
+                    well["mouth_px"] = [mx, surface]
+                    well["surface_marker_px"] = [mx, surface]
             found = True
     return found
 
@@ -332,9 +355,7 @@ def _find_horizons(image, engine, bounds, wells):
                 continue
             mx, my = well["mouth_px"]
             marker = well.get("surface_marker_px") == [mx,my]
-            surface_y = my if well.get("geometry_reviewed") else _surface_row(gray, mx, my, geom[0], near_marker=marker)
-            if surface_y is None and marker:
-                surface_y = my
+            surface_y = my if marker or well.get("geometry_reviewed") else _surface_row(gray, mx, my, geom[0])
             at_well = float((mx-x0)*slope + intercept + y0)
             # Подтверждённая OCR горизонталь может пересекать наклонную поверхность.
             # Без отдельного измерения поверхности её используем только как линию разметки.
@@ -358,7 +379,8 @@ def _from_horizons(wells, refine_known):
         candidates = []
         for anchor in well.get("height_references", []):
             x, surface = anchor["observed_mouth_px"][0], anchor["surface_y_px"]
-            if surface is None or (well.get("geometry_reviewed") and surface != well["mouth_px"][1]):
+            fixed_collar = well.get("geometry_reviewed") or well.get("surface_marker_px") == well["mouth_px"]
+            if surface is None or (fixed_collar and surface != well["mouth_px"][1]):
                 continue
             if well["mouth_px"] not in (anchor["observed_mouth_px"], [x, surface]):
                 continue
@@ -415,6 +437,7 @@ def _from_horizons(wells, refine_known):
 
 
 def _check_signed_depths(wells, image, engine, bounds):
+    from axcore.terminal import terminal_tick
     from section_cv import contact_candidates, read_tick_depth, recover_depth
 
     l,t,r,b = bounds or (0,0,image.shape[1],image.shape[0])
@@ -463,6 +486,11 @@ def _check_signed_depths(wells, image, engine, bounds):
         evidence.update(raw_text=getattr(value,"raw",str(value)), normalized=str(value), method=method)
         well["depth_m"], ocr_text["depth_m"] = float(value),str(value)
         bx,by = draft["bottom_px"]
+        if not confirmed_tick:
+            local = terminal_tick(crop,draft["mouth_px"],(bx,by))
+            if local and abs(local[0]-bx)<=5 and abs(local[1]-by)<=3:
+                bx,by = local
+                well["bottom_tick_px"] = [bx+l,by+t]
         well["bottom_px"] = [bx+l,by+t]
         well["prefer_signed_scale"] = True
         positions = contact_candidates(crop,(*draft["mouth_px"],bx,by))

@@ -1,0 +1,1138 @@
+{
+  "image": "..\\..\\..\\17435.pdf",
+  "image_size_px": [
+    4500,
+    1506
+  ],
+  "profiles": [
+    {
+      "name": "Профиль 1",
+      "bounds_px": null,
+      "vertical_m_per_px": null,
+      "wells": [
+        {
+          "number": "8006",
+          "elevation_m": 1061.0,
+          "depth_m": 97.0,
+          "water_depth_m": 5.0,
+          "water_label_y": 229.5,
+          "ocr_text": {
+            "number": "8006",
+            "elevation_m": "1061.00",
+            "depth_m": "97.0",
+            "water_depth_m": "5.0"
+          },
+          "mouth_px": [
+            394,
+            224
+          ],
+          "bottom_px": [
+            393,
+            717
+          ],
+          "contacts": [
+            {
+              "lithology": "Пески глинистые + конгломераты",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-41-43.jpg",
+                "row_in_well": 1,
+                "base_rock": "Пески глинистые",
+                "additional": "конгломераты",
+                "lower_m": 1051.9532,
+                "lower_kind": "contact"
+              },
+              "y": 269.980128,
+              "source": "Внешняя таблица, photo_2026-12-06_13-41-43.jpg, строка 1 скважины. На фото 1051,9532 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Супеси",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-41-43.jpg",
+                "row_in_well": 2,
+                "base_rock": "Супеси",
+                "additional": null,
+                "lower_m": 1025.3154,
+                "lower_kind": "contact"
+              },
+              "y": 405.36606,
+              "source": "Внешняя таблица, photo_2026-12-06_13-41-43.jpg, строка 2 скважины. На фото 1025,3154 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Алевриты",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-41-43.jpg",
+                "row_in_well": 3,
+                "base_rock": "Алевриты",
+                "additional": null,
+                "lower_m": 993.6516,
+                "lower_kind": "contact"
+              },
+              "y": 566.296507,
+              "source": "Внешняя таблица, photo_2026-12-06_13-41-43.jpg, строка 3 скважины. На фото 993,6516 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные + Фрагменты растительной органики, частично или полностью углефицированные",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-41-43.jpg",
+                "row_in_well": 4,
+                "base_rock": "Пески, песчаники разнозернистые слабосвязанные",
+                "additional": "Фрагменты растительной органики, частично или полностью углефицированные",
+                "lower_m": 983.097,
+                "lower_kind": "contact"
+              },
+              "y": 619.93999,
+              "source": "Внешняя таблица, photo_2026-12-06_13-41-43.jpg, строка 4 скважины. На фото 983,097 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Песчано-дресвянистые отложения",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-41-43.jpg",
+                "row_in_well": 5,
+                "base_rock": "Песчано-дресвянистые отложения",
+                "additional": null,
+                "lower_m": 974.5528,
+                "lower_kind": "contact"
+              },
+              "y": 663.365666,
+              "source": "Внешняя таблица, photo_2026-12-06_13-41-43.jpg, строка 5 скважины. На фото 974,5528 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Коры выветривания пород кристаллического фундамента",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-41-43.jpg",
+                "row_in_well": 6,
+                "base_rock": "Коры выветривания пород кристаллического фундамента",
+                "additional": null,
+                "lower_m": 970.0294,
+                "lower_kind": "contact"
+              },
+              "y": 686.35573,
+              "source": "Внешняя таблица, photo_2026-12-06_13-41-43.jpg, строка 6 скважины. На фото 970,0294 м. Положение на стволе рассчитано по отметке таблицы."
+            }
+          ],
+          "ore_intervals": [],
+          "surface_marker_px": [
+            394,
+            224
+          ],
+          "bottom_tick_px": [
+            393,
+            717
+          ],
+          "contact_candidates_px": [
+            269.4,
+            306.1,
+            323.9,
+            341.7,
+            376.4,
+            404.2,
+            404.0,
+            421.4,
+            439.1,
+            473.8,
+            534.1,
+            545.4,
+            562.8,
+            615.0,
+            660.1
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8006",
+              "normalized": "8006",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1061.00",
+              "normalized": "1061.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "97.0",
+              "normalized": "97.0",
+              "method": "Десятичная подпись у засечки по контурам цифр"
+            },
+            "water_depth_m": {
+              "raw_text": "5.0",
+              "normalized": "5.0",
+              "method": "Голубая подпись над стрелкой уровня воды"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1000.0,
+              "line_px": [
+                89,
+                533.9999999999999,
+                3649,
+                533.9999999999999
+              ],
+              "y_at_mouth_x_px": 533.9999999999999,
+              "surface_y_px": 224,
+              "observed_mouth_px": [
+                394,
+                224
+              ],
+              "label": "Fop.1000m",
+              "confidence": 0.7902,
+              "label_box_px": [
+                87,
+                516,
+                181,
+                532
+              ]
+            }
+          ],
+          "prefer_signed_scale": true,
+          "scale_calibration": {
+            "m_per_px": 0.19677419354838716,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "8003",
+              "8004",
+              "8005"
+            ],
+            "reference_y_px": 533.9999999999999,
+            "reference_z_m": 1000.0,
+            "surface_y_px": 224,
+            "reference_label": "Fop.1000m"
+          },
+          "groundwater": {
+            "status": "detected",
+            "kind": "marker",
+            "point_px": [
+              393.94,
+              252.0
+            ],
+            "support_px": [
+              [
+                393.94,
+                252.0
+              ],
+              [
+                415,
+                252.0
+              ]
+            ],
+            "leader_px": [
+              [
+                415,
+                237
+              ],
+              [
+                441,
+                237
+              ]
+            ],
+            "marker_bbox_px": [
+              393.94,
+              237,
+              441,
+              252.0
+            ],
+            "geometry_px": [
+              394,
+              224,
+              393,
+              717
+            ],
+            "profile_axes": "3cbe73c6046a841abaf74aeea7811ee40189cbdda7e4864d25f5f548d9d88efd",
+            "legend": "appendix22",
+            "bounds_px": null,
+            "well_depth_m": 97.0,
+            "label": {
+              "depth_m": 5.0,
+              "raw_text": "5.0",
+              "label_y": 229.5,
+              "method": "Подпись у стрелки уровня воды"
+            }
+          },
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, хлоритизированные",
+              "top_y_px": 662.5,
+              "bottom_y_px": 680.5,
+              "color_hex": "#E4ECE3",
+              "legend_color_hex": "#E4EBE3",
+              "source": "Геохимические типы осадков · 17435.pdf, стр. 1 · приложение 22 · заливка по обе стороны ствола",
+              "review": true
+            }
+          ],
+          "overlay_legend": "appendix22",
+          "interpretation": "Слои перенесены вручную из таблицы на фотографии. Устье, забой и масштаб взяты из разреза.",
+          "bottom_interval": {
+            "lithology": "Гранодиориты",
+            "rock_reviewed": true,
+            "external_reference": {
+              "photo": "photo_2026-12-06_13-41-43.jpg",
+              "row_in_well": 7,
+              "base_rock": "Гранодиориты",
+              "additional": null,
+              "lower_m": 963.9982,
+              "lower_kind": "bottom_of_well"
+            },
+            "top_y_px": 686.35573,
+            "bottom_y_px": 717,
+            "source": "Внешняя таблица, photo_2026-12-06_13-41-43.jpg, строка 7 скважины. На фото 963,9982 м. Нижний интервал заканчивается на забое."
+          },
+          "water_elevation_m": 1056.0,
+          "water_elevation_source": "Подпись глубины у голубого указателя",
+          "water_elevation_status": "Распознана подпись у обозначения воды. Глубина по рисунку расходится с указанной глубиной до воды. Требуется сверка"
+        },
+        {
+          "number": "8005",
+          "elevation_m": 1062.0,
+          "depth_m": 109.7,
+          "water_depth_m": 0.0,
+          "water_label_y": 196.0,
+          "ocr_text": {
+            "number": "8005",
+            "elevation_m": "1062.00",
+            "depth_m": "109.7",
+            "water_depth_m": "0.0"
+          },
+          "mouth_px": [
+            1409,
+            219
+          ],
+          "bottom_px": [
+            1420,
+            775
+          ],
+          "contacts": [
+            {
+              "y": 262.8,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  219,
+                  262.8,
+                  1409,
+                  219,
+                  1420,
+                  775
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  1117,
+                  222,
+                  1703,
+                  266
+                ],
+                "candidate": "Пески глинистые",
+                "score": 0.26619,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.11027,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески глинистые",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 27%, отрыв 15.6 п.п."
+            },
+            {
+              "y": 404.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  262.8,
+                  404.0,
+                  1409,
+                  219,
+                  1420,
+                  775
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  1118,
+                  265,
+                  1706,
+                  402
+                ],
+                "candidate": "Супеси",
+                "score": 0.96165,
+                "alternative": "Алевриты",
+                "alternative_score": 0.0084,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Супеси",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 96%, отрыв 95.3 п.п."
+            },
+            {
+              "y": 561.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  404.0,
+                  561.6,
+                  1409,
+                  219,
+                  1420,
+                  775
+                ],
+                "printed_inclusions": [
+                  "Фрагменты растительной органики, частично или полностью углефицированные"
+                ],
+                "region_px": [
+                  1121,
+                  406,
+                  1709,
+                  560
+                ],
+                "candidate": "Алевриты",
+                "score": 0.97049,
+                "alternative": "Супеси",
+                "alternative_score": 0.00252,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · включения по легенде: Фрагменты растительной органики, частично или полностью углефицированные · доля голосов 97%, отрыв 96.8 п.п."
+            }
+          ],
+          "ore_intervals": [
+            {
+              "top_depth_m": 92.25,
+              "bottom_depth_m": 92.85,
+              "thickness_m": 0.6,
+              "grade_percent": 0.013,
+              "metal_thickness": 0.0076,
+              "label_text": "92.25-92.85-0.60-0.013-0.0076",
+              "label_px": [
+                1301,
+                889,
+                270,
+                15
+              ],
+              "category": null,
+              "source": "Подпись под стволом",
+              "review_issue": "Категория требует проверки контура"
+            }
+          ],
+          "surface_marker_px": [
+            1409,
+            219
+          ],
+          "bottom_tick_px": [
+            1420,
+            775
+          ],
+          "contact_candidates_px": [
+            262.6,
+            270.9,
+            305.4,
+            340.6,
+            377.0,
+            404.0,
+            406.6,
+            439.2,
+            475.1,
+            534.0,
+            545.9,
+            561.8
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8005",
+              "normalized": "8005",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "elevation_m": {
+              "raw_text": "1062.00",
+              "normalized": "1062.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Две совмещённые строки над осью ствола"
+            },
+            "depth_m": {
+              "raw_text": "109.7",
+              "normalized": "109.7",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "0.0",
+              "normalized": "0.0",
+              "method": "Голубая подпись над стрелкой уровня воды"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1000.0,
+              "line_px": [
+                89,
+                533.9999999999999,
+                3649,
+                533.9999999999999
+              ],
+              "y_at_mouth_x_px": 533.9999999999999,
+              "surface_y_px": 219,
+              "observed_mouth_px": [
+                1409,
+                219
+              ],
+              "label": "Fop.1000m",
+              "confidence": 0.7902,
+              "label_box_px": [
+                87,
+                516,
+                181,
+                532
+              ]
+            }
+          ],
+          "prefer_signed_scale": true,
+          "scale_calibration": {
+            "m_per_px": 0.1968253968253969,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "8003",
+              "8004",
+              "8006"
+            ],
+            "reference_y_px": 533.9999999999999,
+            "reference_z_m": 1000.0,
+            "surface_y_px": 219,
+            "reference_label": "Fop.1000m"
+          },
+          "groundwater": {
+            "status": "ambiguous",
+            "reason": "У ствола выявлено несколько возможных уровней воды",
+            "geometry_px": [
+              1409,
+              219,
+              1420,
+              775
+            ],
+            "profile_axes": "3cbe73c6046a841abaf74aeea7811ee40189cbdda7e4864d25f5f548d9d88efd",
+            "legend": "appendix22",
+            "bounds_px": null
+          },
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, обеленные (каолинизированные)",
+              "top_y_px": 573.5,
+              "bottom_y_px": 684.5,
+              "color_hex": "#DBEBF8",
+              "legend_color_hex": "#DBEBF8",
+              "source": "Геохимические типы осадков · 17435.pdf, стр. 1 · приложение 22 · заливка по обе стороны ствола",
+              "review": false
+            }
+          ],
+          "overlay_legend": "appendix22",
+          "interpretation": "Автоматическая интерпретация · Приложение 22 · обученная модель",
+          "bottom_interval": {
+            "top_y_px": 561.6,
+            "bottom_y_px": 775,
+            "lithology": "Коры выветривания пород кристаллического фундамента",
+            "source": "До забоя · Текстуры из легенды",
+            "rock_reviewed": false,
+            "hatch_match": {
+              "sampling": "bottom_interval",
+              "legend": "appendix22",
+              "method": "synthetic",
+              "flanks": [
+                {
+                  "side": "left",
+                  "region_px": [
+                    1265,
+                    656,
+                    1415,
+                    772
+                  ],
+                  "marks": {
+                    "точки": 27,
+                    "горизонтальные штрихи": 13,
+                    "открытые знаки": 2
+                  },
+                  "candidate": "Коры выветривания пород кристаллического фундамента",
+                  "alternative": "Супеси",
+                  "score": 0.85946,
+                  "margin": 0.81337,
+                  "accepted": true,
+                  "near_compound_marks": {
+                    "S": 1
+                  },
+                  "near_axis": {
+                    "marks": {
+                      "точки": 13,
+                      "горизонтальные штрихи": 5
+                    },
+                    "candidate": "Коры выветривания пород кристаллического фундамента",
+                    "alternative": "Супеси",
+                    "score": 0.79644,
+                    "margin": 0.76958,
+                    "accepted": true,
+                    "confirmed": false
+                  }
+                },
+                {
+                  "side": "right",
+                  "region_px": [
+                    1434,
+                    656,
+                    1573,
+                    772
+                  ],
+                  "marks": {
+                    "точки": 22,
+                    "горизонтальные штрихи": 7
+                  },
+                  "candidate": "Коры выветривания пород кристаллического фундамента",
+                  "alternative": "Супеси",
+                  "score": 0.62108,
+                  "margin": 0.53827,
+                  "accepted": true,
+                  "compound_marks": {
+                    "S": 1
+                  },
+                  "near_compound_marks": {
+                    "S": 1
+                  },
+                  "near_axis": {
+                    "marks": {
+                      "точки": 11,
+                      "горизонтальные штрихи": 3
+                    },
+                    "candidate": "Коры выветривания пород кристаллического фундамента",
+                    "alternative": "Супеси",
+                    "score": 0.748,
+                    "margin": 0.70339,
+                    "accepted": true,
+                    "confirmed": false
+                  }
+                }
+              ],
+              "review_reason": ""
+            }
+          },
+          "water_elevation_m": null,
+          "water_elevation_source": "Нет измерения",
+          "water_elevation_status": "Уровень воды не определён. У ствола выявлено несколько возможных уровней воды"
+        },
+        {
+          "number": "8004",
+          "elevation_m": 1063.0,
+          "depth_m": 97.5,
+          "water_depth_m": 2.5,
+          "water_label_y": 198.0,
+          "ocr_text": {
+            "number": "8004",
+            "elevation_m": "1063.00",
+            "depth_m": "97.5",
+            "water_depth_m": "2.5"
+          },
+          "mouth_px": [
+            2445,
+            215
+          ],
+          "bottom_px": [
+            2444,
+            709
+          ],
+          "contacts": [
+            {
+              "lithology": "Пески глинистые",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-41-54.jpg",
+                "row_in_well": 1,
+                "base_rock": "Пески глинистые",
+                "additional": null,
+                "lower_m": 1049.4298,
+                "lower_kind": "contact"
+              },
+              "y": 283.75568,
+              "source": "Внешняя таблица, photo_2026-12-06_13-41-54.jpg, строка 1 скважины. На фото 1049,4298 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Супеси",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-41-54.jpg",
+                "row_in_well": 2,
+                "base_rock": "Супеси",
+                "additional": null,
+                "lower_m": 1029.8336,
+                "lower_kind": "contact"
+              },
+              "y": 383.043093,
+              "source": "Внешняя таблица, photo_2026-12-06_13-41-54.jpg, строка 2 скважины. На фото 1029,8336 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Алевриты",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-41-54.jpg",
+                "row_in_well": 3,
+                "base_rock": "Алевриты",
+                "additional": null,
+                "lower_m": 993.1386,
+                "lower_kind": "contact"
+              },
+              "y": 568.964427,
+              "source": "Внешняя таблица, photo_2026-12-06_13-41-54.jpg, строка 3 скважины. На фото 993,1386 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-41-54.jpg",
+                "row_in_well": 4,
+                "base_rock": "Пески, песчаники разнозернистые слабосвязанные",
+                "additional": null,
+                "lower_m": 970.5216,
+                "lower_kind": "contact"
+              },
+              "y": 683.557227,
+              "source": "Внешняя таблица, photo_2026-12-06_13-41-54.jpg, строка 4 скважины. На фото 970,5216 м. Положение на стволе рассчитано по отметке таблицы."
+            }
+          ],
+          "ore_intervals": [],
+          "bottom_tick_px": [
+            2444,
+            709
+          ],
+          "contact_candidates_px": [
+            214.2,
+            282.0,
+            306.0,
+            341.8,
+            369.4,
+            374.4,
+            404.0,
+            438.1,
+            474.8,
+            509.3,
+            534.0,
+            544.1,
+            566.0,
+            678.7
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8004",
+              "normalized": "8004",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1063.00",
+              "normalized": "1063.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "97.5",
+              "normalized": "97.5",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "2.5",
+              "normalized": "2.5",
+              "method": "Голубая подпись над стрелкой уровня воды"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1000.0,
+              "line_px": [
+                89,
+                533.9999999999999,
+                3649,
+                533.9999999999999
+              ],
+              "y_at_mouth_x_px": 533.9999999999999,
+              "surface_y_px": 215,
+              "observed_mouth_px": [
+                2445,
+                202
+              ],
+              "label": "Fop.1000m",
+              "confidence": 0.7902,
+              "label_box_px": [
+                87,
+                516,
+                181,
+                532
+              ],
+              "surface_source": "Вершина треугольника на линии рельефа"
+            }
+          ],
+          "surface_marker_px": [
+            2445,
+            215
+          ],
+          "prefer_signed_scale": true,
+          "scale_calibration": {
+            "m_per_px": 0.19749216300940445,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "8003",
+              "8005",
+              "8006"
+            ],
+            "reference_y_px": 533.9999999999999,
+            "reference_z_m": 1000.0,
+            "surface_y_px": 215,
+            "reference_label": "Fop.1000m"
+          },
+          "groundwater": {
+            "status": "detected",
+            "kind": "marker",
+            "point_px": [
+              2444.97,
+              227.5
+            ],
+            "support_px": [
+              [
+                2444.97,
+                227.5
+              ],
+              [
+                2466,
+                227.5
+              ]
+            ],
+            "leader_px": [
+              [
+                2466,
+                207
+              ],
+              [
+                2492,
+                207
+              ]
+            ],
+            "marker_bbox_px": [
+              2444.97,
+              207,
+              2492,
+              227.5
+            ],
+            "geometry_px": [
+              2445,
+              215,
+              2444,
+              709
+            ],
+            "profile_axes": "3cbe73c6046a841abaf74aeea7811ee40189cbdda7e4864d25f5f548d9d88efd",
+            "legend": "appendix22",
+            "bounds_px": null,
+            "well_depth_m": 97.5,
+            "label": {
+              "depth_m": 2.5,
+              "raw_text": "2.5",
+              "label_y": 197.0,
+              "method": "Подпись у стрелки уровня воды"
+            }
+          },
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, обеленные (каолинизированные)",
+              "top_y_px": 631.5,
+              "bottom_y_px": 675.5,
+              "color_hex": "#DBEBF8",
+              "legend_color_hex": "#DBEBF8",
+              "source": "Геохимические типы осадков · 17435.pdf, стр. 1 · приложение 22 · заливка по обе стороны ствола",
+              "review": false
+            },
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, хлоритизированные",
+              "top_y_px": 682.5,
+              "bottom_y_px": 709.0,
+              "color_hex": "#E4EBE3",
+              "legend_color_hex": "#E4EBE3",
+              "source": "Геохимические типы осадков · 17435.pdf, стр. 1 · приложение 22 · заливка по обе стороны ствола",
+              "review": false
+            }
+          ],
+          "overlay_legend": "appendix22",
+          "interpretation": "Слои перенесены вручную из таблицы на фотографии. Устье, забой и масштаб взяты из разреза.",
+          "bottom_interval": {
+            "lithology": "Коры выветривания пород кристаллического фундамента",
+            "rock_reviewed": true,
+            "external_reference": {
+              "photo": "photo_2026-12-06_13-41-54.jpg",
+              "row_in_well": 5,
+              "base_rock": "Коры выветривания пород кристаллического фундамента",
+              "additional": null,
+              "lower_m": 965.4956,
+              "lower_kind": "bottom_of_well"
+            },
+            "top_y_px": 683.557227,
+            "bottom_y_px": 709,
+            "source": "Внешняя таблица, photo_2026-12-06_13-41-54.jpg, строка 5 скважины. На фото 965,4956 м. Нижний интервал заканчивается на забое."
+          },
+          "water_elevation_m": 1060.5,
+          "water_elevation_source": "Подпись глубины у голубого указателя",
+          "water_elevation_status": "Распознана подпись у обозначения воды"
+        },
+        {
+          "number": "8003",
+          "elevation_m": 1065.0,
+          "depth_m": 84.8,
+          "water_depth_m": 1.5,
+          "water_label_y": 185.0,
+          "ocr_text": {
+            "number": "8003",
+            "elevation_m": "1065.00",
+            "depth_m": "84.8",
+            "water_depth_m": "1.5"
+          },
+          "mouth_px": [
+            3448,
+            204
+          ],
+          "bottom_px": [
+            3448,
+            635
+          ],
+          "contacts": [
+            {
+              "lithology": "Пески глинистые",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-42-01.jpg",
+                "row_in_well": 1,
+                "base_rock": "Пески глинистые",
+                "additional": null,
+                "lower_m": 1050.5348,
+                "lower_kind": "contact"
+              },
+              "y": 277.520061,
+              "source": "Внешняя таблица, photo_2026-12-06_13-42-01.jpg, строка 1 скважины. На фото 1050,5348 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Супеси",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-42-01.jpg",
+                "row_in_well": 2,
+                "base_rock": "Супеси",
+                "additional": null,
+                "lower_m": 1037.0672,
+                "lower_kind": "contact"
+              },
+              "y": 345.969774,
+              "source": "Внешняя таблица, photo_2026-12-06_13-42-01.jpg, строка 2 скважины. На фото 1037,0672 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Алевриты",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-42-01.jpg",
+                "row_in_well": 3,
+                "base_rock": "Алевриты",
+                "additional": null,
+                "lower_m": 995.6668,
+                "lower_kind": "contact"
+              },
+              "y": 556.389259,
+              "source": "Внешняя таблица, photo_2026-12-06_13-42-01.jpg, строка 3 скважины. На фото 995,6668 м. Положение на стволе рассчитано по отметке таблицы."
+            },
+            {
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "rock_reviewed": true,
+              "external_reference": {
+                "photo": "photo_2026-12-06_13-42-01.jpg",
+                "row_in_well": 4,
+                "base_rock": "Пески, песчаники разнозернистые слабосвязанные",
+                "additional": null,
+                "lower_m": 986.1896,
+                "lower_kind": "contact"
+              },
+              "y": 604.557575,
+              "source": "Внешняя таблица, photo_2026-12-06_13-42-01.jpg, строка 4 скважины. На фото 986,1896 м. Положение на стволе рассчитано по отметке таблицы."
+            }
+          ],
+          "ore_intervals": [],
+          "surface_marker_px": [
+            3448,
+            204
+          ],
+          "bottom_tick_px": [
+            3448,
+            635
+          ],
+          "contact_candidates_px": [
+            277.0,
+            287.3,
+            323.8,
+            344.4,
+            490.0,
+            534.0,
+            602.6
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8003",
+              "normalized": "8003",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1065.00",
+              "normalized": "1065.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "84.8",
+              "normalized": "84.8",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "1.5",
+              "normalized": "1.5",
+              "method": "Голубая подпись над стрелкой уровня воды"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1000.0,
+              "line_px": [
+                89,
+                533.9999999999999,
+                3649,
+                533.9999999999999
+              ],
+              "y_at_mouth_x_px": 533.9999999999999,
+              "surface_y_px": 204,
+              "observed_mouth_px": [
+                3448,
+                204
+              ],
+              "label": "Fop.1000m",
+              "confidence": 0.7902,
+              "label_box_px": [
+                87,
+                516,
+                181,
+                532
+              ]
+            }
+          ],
+          "prefer_signed_scale": true,
+          "scale_calibration": {
+            "m_per_px": 0.19696969696969704,
+            "source": "По отметке устья и подписанной горизонтали",
+            "reference_wells": [
+              "8004",
+              "8005",
+              "8006"
+            ],
+            "reference_y_px": 533.9999999999999,
+            "reference_z_m": 1000.0,
+            "surface_y_px": 204,
+            "reference_label": "Fop.1000m"
+          },
+          "groundwater": {
+            "status": "detected",
+            "kind": "marker",
+            "point_px": [
+              3448.0,
+              212.0
+            ],
+            "support_px": [
+              [
+                3448.0,
+                212.0
+              ],
+              [
+                3468,
+                212.0
+              ]
+            ],
+            "leader_px": [
+              [
+                3469,
+                193
+              ],
+              [
+                3495,
+                193
+              ]
+            ],
+            "marker_bbox_px": [
+              3448.0,
+              193,
+              3495,
+              212.0
+            ],
+            "geometry_px": [
+              3448,
+              204,
+              3448,
+              635
+            ],
+            "profile_axes": "3cbe73c6046a841abaf74aeea7811ee40189cbdda7e4864d25f5f548d9d88efd",
+            "legend": "appendix22",
+            "bounds_px": null,
+            "well_depth_m": 84.8,
+            "label": {
+              "depth_m": 1.5,
+              "raw_text": "1.5",
+              "label_y": 185.0,
+              "method": "Подпись у стрелки уровня воды"
+            }
+          },
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, хлоритизированные",
+              "top_y_px": 605.5,
+              "bottom_y_px": 635.0,
+              "color_hex": "#E4EBE3",
+              "legend_color_hex": "#E4EBE3",
+              "source": "Геохимические типы осадков · 17435.pdf, стр. 1 · приложение 22 · заливка по обе стороны ствола",
+              "review": true,
+              "review_reason": "У ствола видна узкая окрашенная полоса. Её границы требуют сверки."
+            }
+          ],
+          "overlay_legend": "appendix22",
+          "interpretation": "Слои перенесены вручную из таблицы на фотографии. Устье, забой и масштаб взяты из разреза.",
+          "bottom_interval": {
+            "lithology": "Коры выветривания пород кристаллического фундамента",
+            "rock_reviewed": true,
+            "external_reference": {
+              "photo": "photo_2026-12-06_13-42-01.jpg",
+              "row_in_well": 5,
+              "base_rock": "Коры выветривания пород кристаллического фундамента",
+              "additional": null,
+              "lower_m": 980.204,
+              "lower_kind": "bottom_of_well"
+            },
+            "top_y_px": 604.557575,
+            "bottom_y_px": 635,
+            "source": "Внешняя таблица, photo_2026-12-06_13-42-01.jpg, строка 5 скважины. На фото 980,204 м. Нижний интервал заканчивается на забое."
+          },
+          "water_elevation_m": 1063.5,
+          "water_elevation_source": "Подпись глубины у голубого указателя",
+          "water_elevation_status": "Распознана подпись у обозначения воды"
+        }
+      ]
+    }
+  ],
+  "legend": "appendix22",
+  "rock_method": "auto",
+  "pdf_page": 2,
+  "pdf_max_dim": 4500
+}

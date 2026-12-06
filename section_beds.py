@@ -90,6 +90,28 @@ def _crossing_signal(ink, x, y, offsets, reach, *, both_sides=False):
     return (.65*np.minimum(a,b)+.35*np.maximum(a,b)).reshape(len(offsets),-1).max(axis=1)
 
 
+def _short_boundary(ink, blocked, x, y, offsets, reach):
+    """Проверить контакт у соседнего ствола или края, где дальняя трасса прерывается."""
+    # Справа от оси бывает каротаж. Требуем сплошной штрих на одном фланге
+    # и независимое продолжение на другом, оставляя небольшие разрывы пера.
+    traces, weights = [], []
+    for sign, fraction in ((-1, .37), (1, .26)):
+        length = min(60, round(reach * fraction))
+        if length < 20 or not 0 <= x + sign * length < ink.shape[1]:
+            return None
+        dx = sign * np.arange(4, length + 1, dtype=np.float32)
+        slopes = np.arange(-.85, .86, 1/length, dtype=np.float32)
+        trace, strength, visible = _side_trace(ink, blocked, x, y, dx, offsets, slopes, 2)
+        traces.append(np.where(visible, trace, 0))
+        weights.append(strength)
+    strong, weak = np.max(traces, axis=0), np.min(traces, axis=0)
+    valid = (strong >= .98) & (weak >= .80)
+    if not valid.any():
+        return None
+    local = _crossing_signal(ink, x, y, offsets, reach, both_sides=True)
+    return np.where(valid, (.4 + np.mean(weights, axis=0)) * (weak + local), 0.)
+
+
 def traced_floors(image, well, candidates):
     """Вернуть пересечения, поддержанные линией за пределами ближайших знаков."""
     x1, top = well["mouth_px"]
@@ -159,9 +181,12 @@ def traced_floors(image, well, candidates):
                                                         offsets, near_slopes, gap)
                 local_support.append(visible & (traced >= 2/3) & (strength >= .12))
             valid = distant & np.logical_and.reduce(local_support)
-        if not valid.any():
-            continue
-        far_score = np.where(valid, support * (.35+signal), 0.)
+        if valid.any():
+            far_score = np.where(valid, support * (.35+signal), 0.)
+        else:
+            far_score = _short_boundary(ink, blocked, x-l, candidate-t, offsets, reach)
+            if far_score is None:
+                continue
         # Допускаем изгиб до трёх пикселей между дальним штрихом и осью.
         nearby = cv2.dilate(far_score[:,None],np.ones((13,1),np.uint8)).ravel()
         local = _crossing_signal(ink, x-l, candidate-t, offsets, reach)
@@ -290,3 +315,123 @@ def interval_ornament(image, well, start, end):
     active_y = np.flatnonzero(interior.any(axis=1))
     first, last = active_y[0],active_y[-1]+1
     return cv2.cvtColor(255-gray[first:last],cv2.COLOR_GRAY2BGR), [l,int(t+first),r,int(t+last)]
+
+
+def nearby_hatch_axes(image_width,wells):
+    """Близкие стволы одного профиля, на которых соседние кривые попадают в окно породы."""
+    limit=min(85,max(26,.017*image_width))
+    for well in wells:
+        neighbors=[]
+        mx,my=well["mouth_px"]
+        bx,by=well["bottom_px"]
+        for other in wells:
+            if other is well:
+                continue
+            x,y=other["mouth_px"]
+            x2,y2=other["bottom_px"]
+            t,b=max(my,y),min(by,y2)
+            if b<=t:
+                continue
+            middle=(t+b)/2
+            distance=x+(x2-x)*(middle-y)/(y2-y)-mx-(bx-mx)*(middle-my)/(by-my)
+            if abs(distance)<=limit:
+                neighbors.append([x,y,x2,y2])
+        if neighbors:
+            well["hatch_neighbor_axes_px"]=sorted(neighbors)
+        else:
+            well.pop("hatch_neighbor_axes_px",None)
+
+
+def crowded_ornament(image,well,start,end):
+    """Локальный левый фланг пары. Обе границы прослеживаются от её настоящего ствола."""
+    mx,my=well["mouth_px"]
+    bx,by=well["bottom_px"]
+    def axis(y):
+        return mx+(bx-mx)*(y-my)/(by-my)
+    center=(start+end)/2
+    own=round(axis(center))
+    neighbors=[x+(x2-x)*(center-y)/(y2-y) for x,y,x2,y2 in well.get("hatch_neighbor_axes_px",())
+               if y<=center<=y2 and y2>y]
+    if not neighbors:
+        return None
+    reach=round(np.clip(.032*image.shape[1],68,160))
+    # При нескольких соседях выходим за левую ось и её каротажную кривую.
+    right=max(0,round(min(own,*neighbors)-7))
+    left=max(0,right-reach)
+    if right-left<20:
+        return None
+    xa,xb=round(axis(start)),round(axis(end))
+    far=max(right,xa+1,xb+1)
+    top=max(0,int(start)-reach//2)
+    bottom=min(image.shape[0],int(end)+reach//2+2)
+    crop=image[top:bottom,left:far]
+    light=crop.max(axis=2)
+    color=_colored_annotations(crop,light)
+    contrast=cv2.morphologyEx(light,cv2.MORPH_BLACKHAT,np.ones((13,1),np.uint8)).astype(np.float32)/255
+    contrast[color]=0
+    edges=[]
+    for x,y in ((xa,start),(xb,end)):
+        xs,yy=_follow_line(contrast,x-left,y-top,0)
+        edges.append(np.interp(np.arange(right-left),xs[::-1],yy[::-1]))
+    upper,lower=edges
+    ys=np.arange(bottom-top)[:,None]
+    pad=min(3.,.14*(end-start))
+    mask=(ys>upper+pad)&(ys<lower-pad)
+    # Знаки у краёв допустимы только в пределах локального интервала.
+    mask &= (ys>start-top-min(.55*(end-start),.18*reach)) & (ys<end-top+min(.55*(end-start),.18*reach))
+    mask &= ~color[:,:right-left] & (_label_interiors(crop)[:,:right-left]==0)
+    contrast=cv2.morphologyEx(light[:,:right-left],cv2.MORPH_BLACKHAT,np.ones((13,13),np.uint8))
+    contrast[~mask]=0
+    active=np.uint8(contrast>10)
+    if not active.any():
+        return np.full((1,1,3),255,np.uint8),[left,round(start),left+1,round(start)+1]
+    x,y,w,h=cv2.boundingRect(active)
+    x0,y0=max(0,x-3),max(0,y-3)
+    x1,y1=min(right-left,x+w+3),min(bottom-top,y+h+3)
+    patch=cv2.cvtColor(255-contrast[y0:y1,x0:x1],cv2.COLOR_GRAY2BGR)
+    return patch,[left+x0,top+y0,left+x1,top+y1]
+
+
+def bottom_ornaments(image, well, start, end, *, wide=False):
+    """Два независимых участка внутри последнего интервала, выше физической засечки."""
+    mx, my = well["mouth_px"]
+    bx, by = well["bottom_px"]
+    reach = round(np.clip(image.shape[1]*.065, 100, 330) if wide else np.clip(image.shape[1]*.034, 60, 170))
+    # Около наклонного контакта дальний фланг может уже относиться к соседнему
+    # слою. У самой засечки исключаем её толщину и подпись глубины под ней.
+    padding = 1 if wide else min(3, max(1, round((end-start)*.08)))
+    top = max(0, round(start+padding), round(end-.78*reach))
+    bottom = min(image.shape[0], round(end-padding))
+    if bottom-top < 5 or by <= my:
+        return
+    axis = mx+(bx-mx)*(np.arange(top,bottom)-my)/(by-my)
+    for side in ("left","right"):
+        if side == "left":
+            left, right = max(0,round(axis.min()-reach)), min(image.shape[1],round(axis.max()-5))
+        else:
+            left, right = max(0,round(axis.min()+16)), min(image.shape[1],round(axis.max()+reach))
+        if right-left < 12:
+            continue
+        crop = image[top:bottom,left:right]
+        light = crop.max(axis=2)
+        ink = cv2.morphologyEx(light, cv2.MORPH_BLACKHAT, np.ones((13,13),np.uint8))
+        ink[_colored_annotations(crop,light) | (_label_interiors(crop)>0)] = 0
+        dx = np.arange(left,right)[None,:]-axis[:,None]
+        ink[(dx>=-5) if side=="left" else (dx<=16)] = 0
+        # Наклонный верхний контакт прослеживаем только там, где он виден
+        # внутри окна. Засечка заканчивает ствол и не продолжается на флангах.
+        if top <= start+padding and end-start < reach:
+            margin = min(reach//2, max(12,round(end-start)))
+            t = max(0,int(start)-margin)
+            x = int(np.clip(round(mx+(bx-mx)*(start-my)/(by-my)),0,image.shape[1]-1))
+            a,b = min(left,x), max(right,x+1)
+            band = image[t:bottom,a:b]
+            light = band.max(axis=2)
+            contrast = cv2.morphologyEx(light,cv2.MORPH_BLACKHAT,np.ones((13,1),np.uint8)).astype(np.float32)/255
+            contrast[_colored_annotations(band,light)] = 0
+            xs,ys = _follow_line(contrast,x-a,start-t,0 if side=="left" else b-a-1)
+            if side=="left":
+                xs,ys=xs[::-1],ys[::-1]
+            upper = np.interp(np.arange(left-a,right-a), xs,ys)+t
+            ink[np.arange(top,bottom)[:,None] <= upper+padding] = 0
+        yield side, cv2.cvtColor(255-ink,cv2.COLOR_GRAY2BGR), [left,top,right,bottom]

@@ -1,0 +1,1012 @@
+{
+  "image": "..\\..\\..\\17435.pdf",
+  "image_size_px": [
+    4500,
+    1531
+  ],
+  "profiles": [
+    {
+      "name": "Профиль 1",
+      "bounds_px": null,
+      "vertical_m_per_px": null,
+      "wells": [
+        {
+          "number": "8002",
+          "elevation_m": 1054.0,
+          "depth_m": 92.0,
+          "water_depth_m": 0.0,
+          "water_label_y": 148.0,
+          "ocr_text": {
+            "number": "8002",
+            "elevation_m": "1054.00",
+            "depth_m": "92.0",
+            "water_depth_m": "0.0"
+          },
+          "mouth_px": [
+            437,
+            173
+          ],
+          "bottom_px": [
+            440,
+            702
+          ],
+          "contacts": [
+            {
+              "y": 522.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  173,
+                  522.0,
+                  437,
+                  173,
+                  440,
+                  702
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  228,
+                  236,
+                  432,
+                  459
+                ],
+                "candidate": "Алевриты",
+                "score": 0.94246,
+                "alternative": "Супеси",
+                "alternative_score": 0.00495,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 94%, отрыв 93.8 п.п."
+            },
+            {
+              "y": 589.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  522.0,
+                  589.6,
+                  437,
+                  173,
+                  440,
+                  702
+                ],
+                "printed_inclusions": [
+                  "Фрагменты растительной органики, частично или полностью углефицированные"
+                ],
+                "region_px": [
+                  147,
+                  526,
+                  732,
+                  588
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.17821,
+                "alternative": "Пески глинистые",
+                "alternative_score": 0.09379,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · включения по легенде: Фрагменты растительной органики, частично или полностью углефицированные · доля голосов 18%, отрыв 8.4 п.п. · требуется сверка"
+            },
+            {
+              "y": 682.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  589.6,
+                  682.6,
+                  437,
+                  173,
+                  440,
+                  702
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  147,
+                  593,
+                  733,
+                  689
+                ],
+                "candidate": "Конгломераты крупногалечные, валунно-галечные",
+                "score": 0.29863,
+                "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                "alternative_score": 0.22246,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Конгломераты крупногалечные, валунно-галечные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 30%, отрыв 7.6 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "contact_candidates_px": [
+            172.5,
+            178.0,
+            213.3,
+            253.6,
+            293.4,
+            334.1,
+            373.3,
+            415.0,
+            455.0,
+            484.0,
+            495.0,
+            522.0,
+            588.6,
+            682.6
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8002",
+              "normalized": "8002",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1054.00",
+              "normalized": "1054.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "92.0",
+              "normalized": "92.0",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "0.0",
+              "normalized": "0.0",
+              "method": "Голубая подпись над стрелкой уровня воды"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1000.0,
+              "line_px": [
+                91,
+                483.45890241179916,
+                3530,
+                483.5887507974578
+              ],
+              "y_at_mouth_x_px": 483.47196654132455,
+              "surface_y_px": 173,
+              "observed_mouth_px": [
+                437,
+                158
+              ],
+              "label": "Fop.1000m",
+              "confidence": 0.8154,
+              "label_box_px": [
+                89,
+                458,
+                196,
+                479
+              ],
+              "surface_source": "Вершина треугольника на линии рельефа"
+            }
+          ],
+          "surface_marker_px": [
+            437,
+            173
+          ],
+          "groundwater": {
+            "status": "detected",
+            "kind": "marker",
+            "point_px": [
+              437.0,
+              173.5
+            ],
+            "support_px": [
+              [
+                437.0,
+                173.5
+              ],
+              [
+                453,
+                173.5
+              ]
+            ],
+            "leader_px": [
+              [
+                454,
+                157
+              ],
+              [
+                491,
+                157
+              ]
+            ],
+            "marker_bbox_px": [
+              437.0,
+              157,
+              491,
+              173.5
+            ],
+            "geometry_px": [
+              437,
+              173,
+              440,
+              702
+            ],
+            "profile_axes": "95995dbbc94f72bdf6267de156432ee3065f108daba86f3c4dedb4631bc75411",
+            "legend": "appendix22",
+            "bounds_px": null,
+            "well_depth_m": 92.0,
+            "label": {
+              "depth_m": 0.0,
+              "raw_text": "0.0",
+              "label_y": 148.0,
+              "method": "Подпись у стрелки уровня воды"
+            }
+          },
+          "overlays": [],
+          "overlay_legend": "appendix22",
+          "interpretation": "Автоматическая интерпретация · Приложение 22 · обученная модель",
+          "bottom_interval": {
+            "top_y_px": 682.6,
+            "bottom_y_px": 702,
+            "lithology": "Песчаники метаморфизованные",
+            "source": "До забоя · Текстуры из легенды · параллельная штриховка по обе стороны ствола",
+            "rock_reviewed": false,
+            "hatch_match": {
+              "sampling": "bottom_interval",
+              "legend": "appendix22",
+              "method": "synthetic",
+              "flanks": [
+                {
+                  "side": "left",
+                  "region_px": [
+                    287,
+                    685,
+                    435,
+                    700
+                  ],
+                  "marks": {},
+                  "candidate": null,
+                  "accepted": false,
+                  "near_compound_marks": {},
+                  "near_oblique_ruling": true,
+                  "near_axis": {
+                    "marks": {},
+                    "candidate": null,
+                    "accepted": false
+                  }
+                },
+                {
+                  "side": "right",
+                  "region_px": [
+                    456,
+                    685,
+                    593,
+                    700
+                  ],
+                  "marks": {
+                    "точки": 2
+                  },
+                  "candidate": "Песчаники метаморфизованные",
+                  "alternative": "Гранодиориты",
+                  "score": 0.19115,
+                  "margin": 0.08331,
+                  "accepted": false,
+                  "near_compound_marks": {},
+                  "near_oblique_ruling": true,
+                  "near_axis": {
+                    "marks": {
+                      "точки": 2
+                    },
+                    "candidate": "Песчаники метаморфизованные",
+                    "alternative": "Гранодиориты",
+                    "score": 0.2469,
+                    "margin": 0.1079,
+                    "accepted": false
+                  }
+                }
+              ],
+              "review_reason": ""
+            }
+          },
+          "water_elevation_m": 1054.0,
+          "water_elevation_source": "Подпись глубины у голубого указателя",
+          "water_elevation_status": "Распознана подпись у обозначения воды"
+        },
+        {
+          "number": "8000",
+          "elevation_m": 1053.0,
+          "depth_m": 101.8,
+          "water_depth_m": null,
+          "water_label_y": null,
+          "ocr_text": {
+            "number": "8000",
+            "elevation_m": "1053.00",
+            "depth_m": "101.8",
+            "water_depth_m": null
+          },
+          "mouth_px": [
+            1722,
+            163
+          ],
+          "bottom_px": [
+            1722,
+            765
+          ],
+          "contacts": [
+            {
+              "y": 179.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  163,
+                  179.0,
+                  1722,
+                  163,
+                  1722,
+                  765
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  1430,
+                  167,
+                  2015,
+                  177
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false,
+                "review_reason": ""
+              },
+              "lithology": null,
+              "source": "Текстуры из легенды · приложение 22 · требуется сверка"
+            },
+            {
+              "y": 525.9,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  179.0,
+                  525.9,
+                  1722,
+                  163,
+                  1722,
+                  765
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  1512,
+                  241,
+                  1716,
+                  463
+                ],
+                "candidate": "Алевриты",
+                "score": 0.90585,
+                "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "alternative_score": 0.00645,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 91%, отрыв 89.9 п.п."
+            },
+            {
+              "y": 612.4,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  525.9,
+                  612.4,
+                  1722,
+                  163,
+                  1722,
+                  765
+                ],
+                "printed_inclusions": [
+                  "Фрагменты растительной органики, частично или полностью углефицированные"
+                ],
+                "region_px": [
+                  1430,
+                  528,
+                  2015,
+                  619
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.39097,
+                "alternative": "Конгломераты крупногалечные, валунно-галечные",
+                "alternative_score": 0.15128,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · включения по легенде: Фрагменты растительной органики, частично или полностью углефицированные · доля голосов 39%, отрыв 24.0 п.п."
+            }
+          ],
+          "ore_intervals": [],
+          "bottom_tick_px": [
+            1722,
+            765
+          ],
+          "contact_candidates_px": [
+            179.0,
+            182.4,
+            213.4,
+            253.6,
+            293.9,
+            334.1,
+            374.5,
+            414.9,
+            455.0,
+            483.9,
+            494.3,
+            524.9,
+            612.4
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8000",
+              "normalized": "8000",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1053.00",
+              "normalized": "1053.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "101.8",
+              "normalized": "101.8",
+              "method": "Числа на нейтральном растре"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1000.0,
+              "line_px": [
+                91,
+                483.45890241179916,
+                3530,
+                483.5887507974578
+              ],
+              "y_at_mouth_x_px": 483.52048505704755,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                1722,
+                163
+              ],
+              "label": "Fop.1000m",
+              "confidence": 0.8154,
+              "label_box_px": [
+                89,
+                458,
+                196,
+                479
+              ]
+            }
+          ],
+          "groundwater": {
+            "status": "not_found",
+            "geometry_px": [
+              1722,
+              163,
+              1722,
+              765
+            ],
+            "profile_axes": "95995dbbc94f72bdf6267de156432ee3065f108daba86f3c4dedb4631bc75411",
+            "legend": "appendix22",
+            "bounds_px": null
+          },
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, хлоритизированные",
+              "top_y_px": 615.5,
+              "bottom_y_px": 680.5,
+              "color_hex": "#E4EBE3",
+              "legend_color_hex": "#E4EBE3",
+              "source": "Геохимические типы осадков · 17435.pdf, стр. 1 · приложение 22 · заливка по обе стороны ствола",
+              "review": true,
+              "review_reason": "У ствола видна узкая окрашенная полоса. Её границы требуют сверки."
+            }
+          ],
+          "overlay_legend": "appendix22",
+          "interpretation": "Автоматическая интерпретация · Приложение 22 · обученная модель",
+          "bottom_interval": {
+            "top_y_px": 612.4,
+            "bottom_y_px": 765,
+            "lithology": "Коры выветривания пород кристаллического фундамента",
+            "source": "До забоя · Текстуры из легенды",
+            "rock_reviewed": false,
+            "hatch_match": {
+              "sampling": "bottom_interval",
+              "legend": "appendix22",
+              "method": "synthetic",
+              "flanks": [
+                {
+                  "side": "left",
+                  "region_px": [
+                    1569,
+                    646,
+                    1717,
+                    762
+                  ],
+                  "marks": {
+                    "открытые знаки": 8,
+                    "горизонтальные штрихи": 8,
+                    "точки": 7
+                  },
+                  "candidate": "Коры выветривания пород кристаллического фундамента",
+                  "alternative": "Гранодиориты",
+                  "score": 0.66502,
+                  "margin": 0.61827,
+                  "accepted": true,
+                  "near_compound_marks": {},
+                  "near_axis": {
+                    "marks": {
+                      "открытые знаки": 7,
+                      "горизонтальные штрихи": 6
+                    },
+                    "candidate": "Коры выветривания пород кристаллического фундамента",
+                    "alternative": "Гранодиориты",
+                    "score": 0.42642,
+                    "margin": 0.33597,
+                    "accepted": true,
+                    "confirmed": false
+                  }
+                },
+                {
+                  "side": "right",
+                  "region_px": [
+                    1738,
+                    646,
+                    1875,
+                    762
+                  ],
+                  "marks": {
+                    "открытые знаки": 8,
+                    "точки": 5,
+                    "горизонтальные штрихи": 6
+                  },
+                  "candidate": "Коры выветривания пород кристаллического фундамента",
+                  "alternative": "Гранодиориты",
+                  "score": 0.6452,
+                  "margin": 0.60207,
+                  "accepted": true,
+                  "near_compound_marks": {},
+                  "near_axis": {
+                    "marks": {
+                      "точки": 4
+                    },
+                    "candidate": "Коры выветривания пород кристаллического фундамента",
+                    "alternative": "Гранодиориты",
+                    "score": 0.23908,
+                    "margin": 0.04139,
+                    "accepted": false
+                  }
+                }
+              ],
+              "review_reason": ""
+            }
+          },
+          "water_elevation_m": null,
+          "water_elevation_source": "Нет измерения",
+          "water_elevation_status": "Уровень воды не определён"
+        },
+        {
+          "number": "8001",
+          "elevation_m": 1053.0,
+          "depth_m": 80.7,
+          "water_depth_m": 5.0,
+          "water_label_y": 179.5,
+          "ocr_text": {
+            "number": "8001",
+            "elevation_m": "1053.00",
+            "depth_m": "80.7",
+            "water_depth_m": "5.0"
+          },
+          "mouth_px": [
+            3296,
+            163
+          ],
+          "bottom_px": [
+            3295,
+            643
+          ],
+          "contacts": [
+            {
+              "y": 179.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  163,
+                  179.0,
+                  3296,
+                  163,
+                  3295,
+                  643
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  3004,
+                  166,
+                  3589,
+                  177
+                ],
+                "candidate": null,
+                "score": 0.0,
+                "alternative": null,
+                "alternative_score": 0.0,
+                "accepted": false,
+                "review_reason": ""
+              },
+              "lithology": null,
+              "source": "Текстуры из легенды · приложение 22 · требуется сверка"
+            },
+            {
+              "y": 495.1,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  179.0,
+                  495.1,
+                  3296,
+                  163,
+                  3295,
+                  643
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  3086,
+                  236,
+                  3290,
+                  438
+                ],
+                "candidate": "Алевриты",
+                "score": 0.90037,
+                "alternative": "Базальты массивные тонкозернистые и скрытокристаллические",
+                "alternative_score": 0.0068,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Алевриты",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 90%, отрыв 89.4 п.п."
+            },
+            {
+              "y": 531.6,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  495.1,
+                  531.6,
+                  3296,
+                  163,
+                  3295,
+                  643
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  3003,
+                  493,
+                  3588,
+                  530
+                ],
+                "candidate": "Конгломераты крупногалечные, валунно-галечные",
+                "score": 0.32326,
+                "alternative": "Пески глинистые",
+                "alternative_score": 0.11512,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Конгломераты крупногалечные, валунно-галечные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 32%, отрыв 20.8 п.п."
+            },
+            {
+              "y": 559.7,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  531.6,
+                  559.7,
+                  3296,
+                  163,
+                  3295,
+                  643
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  3003,
+                  528,
+                  3588,
+                  567
+                ],
+                "candidate": "Пески, песчаники разнозернистые слабосвязанные",
+                "score": 0.70155,
+                "alternative": "Пески глинистые",
+                "alternative_score": 0.02797,
+                "accepted": true,
+                "review_reason": ""
+              },
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 70%, отрыв 67.4 п.п."
+            },
+            {
+              "y": 570.0,
+              "hatch_match": {
+                "method": "synthetic",
+                "legend": "appendix22",
+                "sampling": "between_contacts",
+                "geometry_px": [
+                  559.7,
+                  570.0,
+                  3296,
+                  163,
+                  3295,
+                  643
+                ],
+                "printed_inclusions": [],
+                "region_px": [
+                  3003,
+                  548,
+                  3588,
+                  577
+                ],
+                "candidate": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+                "score": 0.1898,
+                "alternative": "Глинисто-песчано-дресвянистые отложения (хлидолиты)",
+                "alternative_score": 0.13352,
+                "accepted": true,
+                "review_reason": "мало голосов за первый вариант или близкие оценки"
+              },
+              "lithology": "Песчано-дресвянистые отложения с примесью щебня и мелкой слабоокатанной гальки",
+              "source": "Текстуры из легенды · приложение 22 · доля голосов 19%, отрыв 5.6 п.п. · требуется сверка"
+            }
+          ],
+          "ore_intervals": [],
+          "bottom_tick_px": [
+            3295,
+            643
+          ],
+          "contact_candidates_px": [
+            178.2,
+            184.1,
+            213.2,
+            292.9,
+            334.0,
+            371.3,
+            414.8,
+            455.0,
+            483.8,
+            495.3,
+            530.6,
+            559.9,
+            570.0
+          ],
+          "ocr_evidence": {
+            "number": {
+              "raw_text": "8001",
+              "normalized": "8001",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "elevation_m": {
+              "raw_text": "1053.00",
+              "normalized": "1053.00",
+              "method": "Числа на нейтральном растре",
+              "geometry": "Подпись над найденным линейным стволом"
+            },
+            "depth_m": {
+              "raw_text": "80.7",
+              "normalized": "80.7",
+              "method": "Числа на нейтральном растре"
+            },
+            "water_depth_m": {
+              "raw_text": "5.0",
+              "normalized": "5.0",
+              "method": "Числа на цветовой маске"
+            }
+          },
+          "height_references": [
+            {
+              "z_m": 1000.0,
+              "line_px": [
+                91,
+                483.45890241179916,
+                3530,
+                483.5887507974578
+              ],
+              "y_at_mouth_x_px": 483.5799155191083,
+              "surface_y_px": null,
+              "observed_mouth_px": [
+                3296,
+                163
+              ],
+              "label": "Fop.1000m",
+              "confidence": 0.8154,
+              "label_box_px": [
+                89,
+                458,
+                196,
+                479
+              ]
+            }
+          ],
+          "groundwater": {
+            "status": "detected",
+            "kind": "marker",
+            "point_px": [
+              3295.91,
+              208.0
+            ],
+            "support_px": [
+              [
+                3295.91,
+                208.0
+              ],
+              [
+                3318,
+                208.0
+              ]
+            ],
+            "leader_px": [
+              [
+                3319,
+                187
+              ],
+              [
+                3355,
+                187
+              ]
+            ],
+            "marker_bbox_px": [
+              3295.91,
+              187,
+              3355,
+              208.0
+            ],
+            "geometry_px": [
+              3296,
+              163,
+              3295,
+              643
+            ],
+            "profile_axes": "95995dbbc94f72bdf6267de156432ee3065f108daba86f3c4dedb4631bc75411",
+            "legend": "appendix22",
+            "bounds_px": null,
+            "well_depth_m": 80.7,
+            "label": {
+              "depth_m": 5.0,
+              "raw_text": "5.0",
+              "label_y": 178.5,
+              "method": "Подпись у стрелки уровня воды"
+            }
+          },
+          "overlays": [
+            {
+              "kind": "geochemical",
+              "name": "Полуокисленные, монтмориллонитизированные",
+              "top_y_px": 533.5,
+              "bottom_y_px": 557.5,
+              "color_hex": "#F3F7E2",
+              "legend_color_hex": "#F2F7E1",
+              "source": "Геохимические типы осадков · 17435.pdf, стр. 1 · приложение 22 · заливка по обе стороны ствола",
+              "review": false
+            }
+          ],
+          "overlay_legend": "appendix22",
+          "interpretation": "Автоматическая интерпретация · Приложение 22 · обученная модель",
+          "bottom_interval": {
+            "top_y_px": 570.0,
+            "bottom_y_px": 643,
+            "lithology": "Коры выветривания пород кристаллического фундамента",
+            "source": "До забоя · Текстуры из легенды",
+            "rock_reviewed": false,
+            "hatch_match": {
+              "sampling": "bottom_interval",
+              "legend": "appendix22",
+              "method": "synthetic",
+              "flanks": [
+                {
+                  "side": "left",
+                  "region_px": [
+                    3142,
+                    573,
+                    3290,
+                    640
+                  ],
+                  "marks": {
+                    "открытые знаки": 3,
+                    "точки": 7
+                  },
+                  "candidate": "Коры выветривания пород кристаллического фундамента",
+                  "alternative": "Песчаники метаморфизованные",
+                  "score": 0.6205,
+                  "margin": 0.56252,
+                  "accepted": true,
+                  "compound_marks": {
+                    "S": 1,
+                    "+ с разрывом": 1,
+                    "×": 1
+                  },
+                  "near_compound_marks": {
+                    "×": 1
+                  },
+                  "near_axis": {
+                    "marks": {
+                      "точки": 3
+                    },
+                    "candidate": "Песчаники метаморфизованные",
+                    "alternative": "Диориты",
+                    "score": 0.24145,
+                    "margin": 0.08225,
+                    "accepted": false
+                  }
+                },
+                {
+                  "side": "right",
+                  "region_px": [
+                    3311,
+                    573,
+                    3448,
+                    640
+                  ],
+                  "marks": {
+                    "точки": 8,
+                    "горизонтальные штрихи": 3
+                  },
+                  "candidate": "Коры выветривания пород кристаллического фундамента",
+                  "alternative": "Пески, песчаники разнозернистые слабосвязанные",
+                  "score": 0.66577,
+                  "margin": 0.63183,
+                  "accepted": true,
+                  "near_compound_marks": {},
+                  "near_axis": {
+                    "marks": {
+                      "точки": 4
+                    },
+                    "candidate": "Коры выветривания пород кристаллического фундамента",
+                    "alternative": "Диориты",
+                    "score": 0.86147,
+                    "margin": 0.85107,
+                    "accepted": true,
+                    "confirmed": false
+                  }
+                }
+              ],
+              "review_reason": ""
+            }
+          },
+          "water_elevation_m": 1048.0,
+          "water_elevation_source": "Подпись глубины у голубого указателя",
+          "water_elevation_status": "Распознана подпись у обозначения воды. Глубина по рисунку расходится с указанной глубиной до воды. Требуется сверка"
+        }
+      ]
+    }
+  ],
+  "legend": "appendix22",
+  "rock_method": "auto",
+  "pdf_page": 3,
+  "pdf_max_dim": 4500
+}

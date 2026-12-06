@@ -139,22 +139,55 @@ def confirmed_label_grade(row):
     return abs(product-thickness*grade) <= error
 
 
-def reconcile_intervals(labels, contours, scale, *, use_printed_grade=False):
+def strict_contour_matches(labels, contours, tolerance):
+    """Сопоставить две границы и исключить неоднозначные привязки между соседними линзами."""
+    candidates = []
+    for label in labels:
+        top, bottom = label["top_depth_m"], label["bottom_depth_m"]
+        matches = []
+        for i, contour in enumerate(contours):
+            roof, floor = contour["top_depth_m"], contour["bottom_depth_m"]
+            overlap = min(bottom, floor) - max(top, roof)
+            if (max(abs(top-roof), abs(bottom-floor)) <= tolerance
+                    and overlap >= .5 * min(bottom-top, floor-roof)):
+                matches.append(i)
+        candidates.append(matches)
+    return {
+        row: contours[indices[0]] for row, indices in enumerate(candidates)
+        if len(indices) == 1 and sum(indices[0] in other for other in candidates) == 1
+    }
+
+
+def reconcile_intervals(labels, contours, scale, *, use_printed_grade=False, legend=None):
+    labels = list(labels)
     unmatched = list(contours)
     combined = []
     tolerance = max(.5, (scale or 0)*6)
-    for row in labels:
+    matches = strict_contour_matches(labels, unmatched, tolerance) if legend == "appendix23" else None
+    for index, row in enumerate(labels):
         top, bottom = row["top_depth_m"], row["bottom_depth_m"]
-        nearby = [v for v in unmatched if v["top_depth_m"] <= bottom+tolerance and v["bottom_depth_m"] >= top-tolerance]
-        contour = min(nearby, key=lambda v: abs(v["top_depth_m"]+v["bottom_depth_m"]-top-bottom), default=None)
+        if matches is not None:
+            contour = matches.get(index)
+        else:
+            nearby = [v for v in unmatched if v["top_depth_m"] <= bottom+tolerance and v["bottom_depth_m"] >= top-tolerance]
+            contour = min(nearby, key=lambda v: abs(v["top_depth_m"]+v["bottom_depth_m"]-top-bottom), default=None)
         row = dict(row, category=None, source="Подпись под стволом")
         if contour:
             unmatched.remove(contour)
             category = contour["category"]
             row.update(contour_category=category, contour_top_m=contour["top_depth_m"], contour_bottom_m=contour["bottom_depth_m"],
                        source="Подпись под стволом и цветной контур")
+            for key in ("contour_top_y_px", "contour_bottom_y_px", "contour_support"):
+                if key in contour:
+                    row[key] = contour[key]
             grade_category = ">=0.01" if row["grade_percent"]>=.01 else "<0.01"
-            if category != grade_category:
+            # В этом приложении красная граница задаёт борт всей залежи.
+            # Отдельная проба внутри неё может иметь меньшее среднее содержание.
+            if legend == "appendix23" and category == ">=0.01" and confirmed_label_grade(row):
+                row.update(category=category, source="Границы по подписи, бортовая категория по контуру приложения 23")
+                if category != grade_category:
+                    row["grade_note"] = "Среднее содержание интервала и бортовая категория залежи различаются."
+            elif category != grade_category:
                 row["review_issue"] = "Цвет контура и содержание в подписи требуют сверки"
             else:
                 row["category"] = category

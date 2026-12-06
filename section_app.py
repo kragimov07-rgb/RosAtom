@@ -14,20 +14,25 @@ from rapidocr_onnxruntime import RapidOCR
 
 from axcore.pdf import open_archive
 from section_cv import detect_profile
-from section_beds import interval_ornament
+from section_beds import crowded_ornament, interval_ornament, nearby_hatch_axes
 from section_calibration import absolute_elevation_at, apply_profile_calibration, vertical_scale
 from section_layout import profile_regions
+from section_ore import ORE_COLORS, ORE_LABELS, iter_ore_intervals
+from section_ore_revision import CONTOUR_LEGENDS, replace_automatic_ore, upgrade_ore_contours
 from section_export import OVERLAY_TYPES, export_workbook
-from section_geology import (LEGENDS, ROCK_METHODS, automatic_rock, classify_floors, interpret_profile, match_hatch,
+from section_groundwater_profile import refresh_profile_water
+from section_recognition import complete_profiles, needs_catalog_recovery, recover_catalog_project, selection_note
+from section_water_level import resolve_water_level
+from section_geology import (LEGENDS, ROCK_METHODS, automatic_rock, classify_bottom_interval, classify_floors, match_hatch,
                              migrate_sample_project, reclassified_contacts, refresh_hatch_contacts, resolve_rock_method,
-                             suggestions, upgrade_overlays, uses_retired_catalog)
+                             suggestions, upgrade_bottom_intervals, upgrade_overlays, uses_retired_catalog)
 from section_overlays import overlays_for_well
 from section_tectonics import clean_tectonic_patch
-from section_legend_model import SOURCES, identify_archive, layer_patch_box, legend_swatches
+from section_legend_model import identify_archive, layer_patch_box, legend_swatches
 from section_source import PDF_MAX_DIM, read_sheet, save_project, source_path
 
 
-CHOOSE_LEGEND = "Выберите легенду разреза"
+CHOOSE_LEGEND = "Автоподбор из общей базы легенд"
 
 
 class OverlayDialog(simpledialog.Dialog):
@@ -135,6 +140,7 @@ class Workbench:
             ("Добавить скважину по двум точкам", lambda: self.tool("new", "Укажите устье, затем забой")),
             ("Исправить подписи", self.edit_labels),
             ("Уточнить устье и забой", lambda: self.tool("ends", "Укажите устье, затем забой")),
+            ("Указать уровень воды", lambda: self.tool("water", "Щёлкните пересечение уровня воды с выбранным стволом")),
             ("Резервный масштаб профиля", self.set_scale),
             ("Положение устья на плане", lambda: self.tool("plan", "Щёлкните устье этой скважины на плане")),
             ("Измерить масштаб плана", lambda: self.tool("ruler", "Щёлкните два деления масштабной линейки")),
@@ -160,6 +166,9 @@ class Workbench:
         ttk.Button(method_bar, text="Сверить слой", command=self.compare_hatch).pack(side="right")
         self.rock_status = tk.StringVar()
         ttk.Label(side, textvariable=self.rock_status, wraplength=355).pack(anchor="w")
+        self.show_candidates = tk.BooleanVar(value=False)
+        ttk.Checkbutton(side, text="Показать кандидаты границ", variable=self.show_candidates,
+                        command=self.draw).pack(anchor="w")
         for label, fn in [
             ("Добавить подошву на чертеже", lambda: self.tool("layer", "Щёлкните по границе слоя")),
             ("Уточнить выбранную подошву", self.move_floor),
@@ -171,7 +180,9 @@ class Workbench:
         ]:
             ttk.Button(side, text=label, command=fn).pack(fill="x", pady=1)
         self.status = tk.StringVar(value="Откройте растр или страницу PDF. Колесо меняет масштаб, правая кнопка перемещает лист.")
-        ttk.Label(root, textvariable=self.status, padding=6).pack(fill="x")
+        status_bar = ttk.Label(root, textvariable=self.status, padding=6, wraplength=800)
+        status_bar.pack(fill="x")
+        status_bar.bind("<Configure>", lambda event: status_bar.configure(wraplength=max(100,event.width-12)))
         self.canvas.bind("<Configure>", lambda _: self.draw())
         self.canvas.bind("<Button-1>", self.click)
         self.canvas.bind("<MouseWheel>", self.wheel)
@@ -219,21 +230,35 @@ class Workbench:
             changed = migrate_sample_project(self.project, data)
         default = "model" if project and project.get("profiles") else "auto"
         self.rock_method.set(ROCK_METHODS.get(self.project.get("rock_method"), ROCK_METHODS[default]))
-        key = self.project.get("legend") or identify_archive(file, archive)
+        recovered = False
+        if needs_catalog_recovery(self.project):
+            if self.engine is None:
+                self.engine = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
+            recover_catalog_project(self.project, data, self.engine)
+            recovered = True
+        key = self.project.get("legend")
+        if key is None and self.project.get("legend_mode") != "none":
+            key = identify_archive(file, archive)
         self.legend.set(LEGENDS.get(key, CHOOSE_LEGEND))
         if key in LEGENDS:
             self.project["legend"] = key
+        for profile in self.project["profiles"]:
+            nearby_hatch_axes(w, profile["wells"])
         overlays_added = upgrade_overlays(self.project,data)
+        tails_added = upgrade_bottom_intervals(self.project,data)
+        ore_updated = upgrade_ore_contours(self.project, data)
         if page is not None:
             self.project.update(pdf_page=page, pdf_max_dim=max_dim)
         self.profile = next((p for p in self.project["profiles"] if p["wells"]), None)
         self.well = self.profile["wells"][0] if self.profile else None
         self.rock_status.set("Загружены сохранённые названия пород" if self.profile else "")
+        if self.project.get("legend_selection"):
+            self.rock_status.set(selection_note(self.project["legend_selection"]))
         if migrated:
             self.rock_status.set(f"Применена легенда приложения 23 · изменено названий {changed}")
         self.bounds = self.anchor = None
         self.mode = ""
-        self.dirty = migrated or overlays_added
+        self.dirty = migrated or overlays_added or tails_added or ore_updated or recovered
         self.refresh()
         self.fit()
         self.status.set(f"{Path(file).name}" + (f" · страница {page}" if page else "") + f" · {w} × {h} px")
@@ -299,6 +324,11 @@ class Workbench:
                 active = well is self.well
                 color = "#d07620" if active else "#008580"
                 canvas.create_line(x*z+ox,y*z+oy,u*z+ox,v*z+oy,fill=color,width=3)
+                level = resolve_water_level(well, profile.get("vertical_m_per_px"))
+                if level.point_px:
+                    wx, wy = level.point_px
+                    canvas.create_oval(wx*z+ox-4,wy*z+oy-4,wx*z+ox+4,wy*z+oy+4,
+                                       fill="#147aa7",outline="white",tags="groundwater")
                 if well.get("geometry_reviewed") or well.get("bottom_tick_px")==well["bottom_px"]:
                     canvas.create_line(u*z+ox-5,v*z+oy,u*z+ox+5,v*z+oy,fill=color,width=2)
                 if active:
@@ -306,7 +336,11 @@ class Workbench:
                     def on_trunk(cy):
                         return (x + (u-x)*(cy-y)/(v-y))*z+ox, cy*z+oy
                     contacts = well.get("contacts", [])
-                    for cy in well.get("contact_candidates_px", []):
+                    tail = well.get("bottom_interval")
+                    if tail and self.selected_record()[0] == "bottom_interval":
+                        canvas.create_line(*on_trunk(tail["top_y_px"]), *on_trunk(tail["bottom_y_px"]),
+                                           fill="#a94164", width=5, tags="bottom_interval")
+                    for cy in well.get("contact_candidates_px", []) if self.show_candidates.get() else ():
                         if y < cy <= v and all(abs(cy-c["y"]) > 2 for c in contacts):
                             px, py = on_trunk(cy)
                             canvas.create_line(px-6, py, px+6, py, fill="#7e54bf", width=2)
@@ -315,13 +349,16 @@ class Workbench:
                         px, py = on_trunk(cy)
                         canvas.create_oval(px-5,py-5,px+5,py+5,
                                            fill="#d53030" if sel == (i,) else "#f9ae38")
-                    scale = vertical_scale(well, profile.get("vertical_m_per_px"))
-                    if scale is not None and scale > 0:
-                        for i, interval in enumerate(well.get("ore_intervals", []), len(contacts)):
-                            ax, ay = on_trunk(y + interval["top_depth_m"]/scale)
-                            bx, by = on_trunk(y + interval["bottom_depth_m"]/scale)
-                            color = {">=0.01": "#b92940", "<0.01": "#208553"}.get(interval.get("category"), "#777777")
-                            canvas.create_line(ax+9, ay, bx+9, by, fill=color, width=7 if sel==(i,) else 4)
+                    for i, ore in enumerate(iter_ore_intervals(well, profile.get("vertical_m_per_px")), len(contacts)):
+                        if ore.top_y_px is None or ore.bottom_y_px is None:
+                            continue
+                        ax, ay = on_trunk(ore.top_y_px)
+                        bx, by = on_trunk(ore.bottom_y_px)
+                        color = ORE_COLORS[ore.category]
+                        canvas.create_line(ax+9, ay, bx+9, by, fill=color,
+                                           width=7 if sel==(i,) else 4, tags="ore_interval")
+                        for px, py in ((ax, ay), (bx, by)):
+                            canvas.create_line(px+4, py, px+14, py, fill=color, width=2, tags="ore_boundary")
                     start = len(contacts) + len(well.get("ore_intervals", []))
                     for i, entry in enumerate(well.get("overlays", []),start):
                         ax, ay = on_trunk(entry["top_y_px"])
@@ -354,13 +391,18 @@ class Workbench:
         self.tree.delete(*self.tree.get_children())
         for pi, profile in enumerate(self.project["profiles"]):
             apply_profile_calibration(profile["wells"])
+            if refresh_profile_water(self.image, profile["wells"], profile.get("bounds_px"),
+                                     self.selected_legend(), self.engine):
+                self.dirty = True
             pid = str(pi)
             self.tree.insert("", "end", iid=pid, text=profile["name"], open=True)
             for wi,well in enumerate(profile["wells"]):
                 iid = f"{pi}/{wi}"
-                review = any(well.get(field) is None for field in ("elevation_m","depth_m","water_depth_m"))
+                level = resolve_water_level(well, profile.get("vertical_m_per_px"))
+                water_note = "уровень воды не определён" if level.elevation_m is None else f"вода {level.elevation_m:.2f} м абс."
+                review = any(well.get(field) is None for field in ("elevation_m","depth_m"))
                 suffix = any(c.isalpha() for c in str(well["number"])) and well.get("ocr_text") and not well.get("labels_reviewed")
-                self.tree.insert(pid,"end",iid=iid,text=f"Скважина {well['number']}" + (" · сверить подписи" if review or suffix else ""))
+                self.tree.insert(pid,"end",iid=iid,text=f"Скважина {well['number']} · {water_note}" + (" · сверить подписи" if review or suffix else ""))
                 if well is self.well:
                     self.tree.selection_set(iid)
         self.list_entries()
@@ -372,18 +414,21 @@ class Workbench:
             ids = list(map(int,sel[0].split("/")))
             self.profile = self.project["profiles"][ids[0]]
             self.well = self.profile["wells"][ids[1]] if len(ids)>1 else None
-            if self.mode in ("move_floor","overlay") and self.well is not previous_well:
+            if self.mode in ("move_floor","overlay","water") and self.well is not previous_well:
                 self.mode,self.anchor = "",None
             if self.well and not self.busy and not self.mode:
                 def value(key):
                     number = self.well.get(key)
                     return "?" if number is None else f"{number:g} м"
                 scale = vertical_scale(self.well, self.profile.get("vertical_m_per_px"))
+                level = resolve_water_level(self.well, self.profile.get("vertical_m_per_px"))
+                water_text = "не определена" if level.elevation_m is None else f"{level.elevation_m:.2f} м абс."
                 scale_label = f" · {scale:.5g} м/пикс." if scale is not None else ""
                 checked = self.well.get("geometry_reviewed") or self.well.get("bottom_tick_px")==self.well["bottom_px"]
                 tip = "" if checked else " · положение забоя требует сверки"
+                water_note = level.status if level.source == "Нет измерения" else f"Вода {water_text} · {level.source} · {level.status}"
                 self.status.set(f"Скв. {self.well['number']} · устье {value('elevation_m')} · забой {value('depth_m')} от устья"
-                                f" · до воды {value('water_depth_m')}{scale_label}{tip}")
+                                f" · {water_note}{scale_label}{tip}")
             self.list_entries()
             self.draw()
 
@@ -391,14 +436,22 @@ class Workbench:
         self.entries.delete(0,"end")
         if self.well:
             refresh_hatch_contacts(self.image, self.well, self.well.get("contacts", []))
+            tail = self.well.get("bottom_interval")
+            bottom = self.well["bottom_px"][1]
+            top = max((c["y"] for c in self.well.get("contacts", [])), default=self.well["mouth_px"][1])
+            if "bottom_interval" in self.well and (
+                    (tail is None and top < bottom) or
+                    (tail is not None and (tail["top_y_px"], tail["bottom_y_px"]) != (top, bottom))):
+                if self.selected_legend():
+                    self.well["bottom_interval"] = classify_bottom_interval(
+                        self.image, self.well, self.selected_legend(), self.selected_rock_method())
             scale = self.profile.get("vertical_m_per_px") if self.profile else None
             for c in self.well.get("contacts",[]):
                 height = absolute_elevation_at(self.well, c["y"], scale)
                 position = f"{height:.2f} м абс." if height is not None else f"{c['y']:g} px · нет абс. отметки"
                 self.entries.insert("end", f"{position}   {c.get('lithology') or 'Порода требует сверки'}")
-            for o in self.well.get("ore_intervals",[]):
-                category = o.get("category") or "категория требует проверки"
-                self.entries.insert("end", f"Руда   {o['top_depth_m']:g}–{o['bottom_depth_m']:g} м   {category}")
+            for ore in iter_ore_intervals(self.well, scale):
+                self.entries.insert("end", f"Руда   {ore.top_depth_m:g}–{ore.bottom_depth_m:g} м от устья   {ORE_LABELS[ore.category]}")
             for entry in self.well.get("overlays",[]):
                 top, bottom = entry["top_y_px"],entry["bottom_y_px"]
                 upper = absolute_elevation_at(self.well, top, scale)
@@ -409,6 +462,13 @@ class Workbench:
                     extent = (f"{upper:.2f}" if top==bottom else f"{upper:.2f}–{lower:.2f}") + " м абс."
                 group = "Тектоника" if entry["kind"]=="tectonic" else "Геохимия"
                 self.entries.insert("end",f"{group}   {extent}   {entry['name']}")
+            tail = self.well.get("bottom_interval")
+            if tail:
+                upper, lower = (absolute_elevation_at(self.well, tail[k], scale)
+                                for k in ("top_y_px", "bottom_y_px"))
+                extent = (f"{upper:.2f}–{lower:.2f} м абс." if upper is not None and lower is not None
+                          else f"{tail['top_y_px']:g}–{tail['bottom_y_px']:g} px")
+                self.entries.insert("end", f"До забоя   {extent}   {tail.get('lithology') or 'Порода требует сверки'}")
 
     def selected_record(self):
         selected = self.entries.curselection()
@@ -419,14 +479,29 @@ class Workbench:
                 if index < size:
                     return field, index
                 index -= size
+            if index == 0 and self.well.get("bottom_interval"):
+                return "bottom_interval", 0
         return None, None
 
     def show_entry(self, event=None):
         field, index = self.selected_record()
+        if field == "bottom_interval":
+            tail = self.well[field]
+            reason = tail.get("review_reason") or tail.get("hatch_match",{}).get("review_reason")
+            self.status.set(" · ".join(filter(None, (tail.get("source") or "Интервал до забоя", reason))))
         if field=="overlays":
             entry = self.well[field][index]
             self.status.set(" · ".join(filter(None,(entry["name"],entry.get("source"),
                             "Требуется сверка" if entry.get("review") else None))))
+        if field == "ore_intervals":
+            ore = list(iter_ore_intervals(self.well, self.profile.get("vertical_m_per_px")))[index]
+            heights = (f"Кровля {ore.top_elevation_m:g} м абс. · подошва {ore.bottom_elevation_m:g} м абс."
+                       if ore.top_elevation_m is not None and ore.bottom_elevation_m is not None
+                       else "Абсолютные отметки требуют высотной привязки")
+            grade = ore.entry.get("grade_percent")
+            mean_grade = f"Среднее содержание {str(grade).replace('.', ',')} %" if grade is not None else ""
+            self.status.set(" · ".join(filter(None, (heights, ORE_LABELS[ore.category], mean_grade,
+                                                    ore.source, ore.entry.get("grade_note"), ore.review_issue))))
         self.draw()
 
     def focus_well(self, event=None):
@@ -462,10 +537,10 @@ class Workbench:
         legend, method = self.selected_legend(), self.selected_rock_method()
         previous_legend = self.project.get("legend")
         previous_method = self.project.get("rock_method", "model")
+        previous_selection = self.project.get("legend_selection")
+        explicit = legend is not None and (legend != previous_legend or getattr(event, "widget", None) is self.legend_box)
         if legend is None:
-            if previous_legend:
-                self.legend.set(LEGENDS[previous_legend])
-            self.rock_status.set("Для определения пород выберите легенду")
+            self.rock_status.set("При распознавании всего листа программа подберёт легенду из общей базы")
             return
         if not self.project["profiles"]:
             self.project.update(legend=legend, rock_method=method)
@@ -482,8 +557,22 @@ class Workbench:
                     for well in profile["wells"]:
                         overlays = overlays_for_well(self.image,well,legend)
                         draft = well | {"overlays":overlays,"overlay_legend":legend}
-                        updates.append((well, overlays, *reclassified_contacts(self.image, draft, legend, method,
-                                                                               profile.get("vertical_m_per_px"))))
+                        contacts, count, changed = reclassified_contacts(self.image, draft, legend, method,
+                                                                          profile.get("vertical_m_per_px"))
+                        tail = classify_bottom_interval(self.image, draft | {"contacts":contacts}, legend, method)
+                        ore_update = None
+                        if explicit and previous_selection:
+                            from section_intervals import interval_labels, reconcile_intervals
+                            from section_ore_contours import ore_contours
+                            if self.engine is None:
+                                self.engine = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
+                            bounds = profile.get("bounds_px")
+                            scale = profile.get("vertical_m_per_px")
+                            labels = interval_labels(self.image, self.engine, well, bounds)
+                            contours = ore_contours(self.image, well, scale, legend)
+                            ore_update = reconcile_intervals(labels, contours, vertical_scale(well, scale),
+                                                             use_printed_grade=legend == "appendix9", legend=legend)
+                        updates.append((well, overlays, contacts, count, changed, tail, ore_update))
                 result.put(updates)
             except Exception as exc:
                 result.put(exc)
@@ -500,49 +589,79 @@ class Workbench:
                 self.rock_status.set(f"Пересчёт не выполнен. {updates}")
                 return
             selected = self.entries.curselection()
-            total = checked = changed = 0
-            for well, overlays, contacts, n, different in updates:
-                well.update(contacts=contacts,overlays=overlays,overlay_legend=legend)
+            total = checked = changed = bottom_checked = 0
+            for well, overlays, contacts, n, different, tail, ore_update in updates:
+                bottom_checked += bool(tail and not tail.get("rock_reviewed"))
+                well.update(contacts=contacts,overlays=overlays,overlay_legend=legend,bottom_interval=tail)
+                if ore_update is not None:
+                    replace_automatic_ore(well, ore_update)
+                    for field in ("layer_search", "ore_search", "ore_candidates_px"):
+                        well.pop(field, None)
                 if n:
                     well["interpretation"] = f"{ROCK_METHODS[method]} · {LEGENDS[legend]}"
                 total += len(contacts)
                 checked += n
                 changed += different
             self.project.update(legend=legend, rock_method=method)
+            if explicit:
+                self.project.pop("legend_selection", None)
+                self.project.pop("legend_mode", None)
+                for profile in self.project["profiles"]:
+                    profile.pop("legend_selection", None)
             self.dirty = True
-            self.list_entries()
+            self.refresh()
             if selected:
                 self.entries.selection_set(selected[0])
             self.draw()
-            self.rock_status.set(f"Пересчитано {checked} · названия изменились у {changed} · сохранено ручных {total-checked}")
+            self.rock_status.set(f"Пересчитано {checked} · названия изменились у {changed} · сохранено ручных {total-checked}"
+                                 f" · проверено интервалов до забоя {bottom_checked}")
 
         threading.Thread(target=worker, daemon=True).start()
         self.root.after(70, finish)
 
     def compare_hatch(self):
         floor = self.selected_floor()
+        terminal = self.selected_record()[0] == "bottom_interval"
+        if terminal:
+            floor = self.well["bottom_interval"]
         legend = self.selected_legend()
         if self.busy or floor is None or legend is None:
             self.status.set("Выберите скважину, слой и легенду для сравнения.")
             return
         method = resolve_rock_method(legend, self.selected_rock_method())
         key = legend
-        previous = max((c["y"] for c in self.well["contacts"] if c["y"] < floor["y"]),
+        end = floor["bottom_y_px"] if terminal else floor["y"]
+        previous = max((c["y"] for c in self.well["contacts"] if c["y"] < end),
                        default=self.well["mouth_px"][1])
-        if method == "synthetic":
-            patch, box = interval_ornament(self.image,self.well,previous,floor["y"])
+        if terminal:
+            evidence = floor.get("hatch_match",{})
+            flanks = evidence.get("flanks",[])
+            boxes = [f["region_px"] for f in flanks]
+            mx, my = self.well["mouth_px"]
+            bx, by = self.well["bottom_px"]
+            left = min((b[0] for b in boxes), default=max(0,min(mx,bx)-65))
+            right = max((b[2] for b in boxes), default=max(mx,bx)+66)
+            top = min((b[1] for b in boxes), default=previous)
+            patch = self.image[round(top):round(end)+1, round(left):round(right)]
+            names = dict.fromkeys([floor.get("lithology"), *(f.get("candidate") for f in flanks)])
+            ranked = [(name,None) for name in names if name][:2]
+            verdict = evidence.get("review_reason") or floor.get("review_reason") or floor["source"]
         else:
-            box = layer_patch_box(self.image, self.well, previous, floor["y"])
-            l,t,r,b = box
-            patch = self.image[t:b,l:r]
-        patch = clean_tectonic_patch(patch,box,self.well.get("overlays",()))
-        if method == "model":
+            if method == "synthetic":
+                local = crowded_ornament(self.image,self.well,previous,end)
+                patch, box = local if local is not None else interval_ornament(self.image,self.well,previous,end)
+            else:
+                box = layer_patch_box(self.image, self.well, previous, end)
+                l,t,r,b = box
+                patch = self.image[t:b,l:r]
+            patch = clean_tectonic_patch(patch,box,self.well.get("overlays",()))
+        if not terminal and method == "model":
             contacts = classify_floors(self.image,self.well,[c["y"] for c in self.well["contacts"]],
                                        legend,method,self.profile.get("vertical_m_per_px"))
             name = next((c["lithology"] for c in contacts if c["y"] == floor["y"]), None)
             ranked = [(name,None)]
             verdict = "Предсказание штатного классификатора" if name else "Недостаточно данных для определения породы"
-        else:
+        elif not terminal:
             match = match_hatch(patch,key,method)
             ranked = [(match.name,match.score),(match.runner_up,match.runner_up_score)]
             if not match.name:
@@ -552,15 +671,16 @@ class Workbench:
                 if match.legend_checks:
                     verdict = ("В легенде совпали " + ", ".join(match.legend_checks)
                                + f". Первым по голосам был вариант «{match.original_vote[0]}» ({match.original_vote[1]:.0%}).")
-                if match.review_reason:
-                    verdict += "\nТребуется сверка — " + match.review_reason
+                reason = floor.get("hatch_match",{}).get("review_reason") or match.review_reason
+                if reason:
+                    verdict += "\nТребуется сверка — " + reason
             else:
                 verdict = "Первый образец прошёл порог сходства" if match.accepted else "Требуется ручная сверка"
         win = tk.Toplevel(self.root)
         win.title(f"Скважина {self.well['number']} · приложение {key.removeprefix('appendix')}")
         win.transient(self.root)
         win.grab_set()
-        ttk.Label(win, text=f"{ROCK_METHODS[method]} · {previous:g}–{floor['y']:g} px",
+        ttk.Label(win, text=f"{ROCK_METHODS[method]} · {previous:g}–{end:g} px",
                   font=("Arial",13,"bold")).grid(row=0,column=0,columnspan=3,pady=8)
         names, swatches = legend_swatches(key)
         win.images = []
@@ -576,6 +696,8 @@ class Workbench:
                 ttk.Label(win,image=photo).grid(row=2,column=col,padx=10)
             ttk.Label(win,text=caption,wraplength=235).grid(row=3,column=col,padx=12,pady=8,sticky="n")
         patch_title = "Штриховка между границами" if method == "synthetic" else "Фрагмент слоя"
+        if terminal:
+            patch_title = "Исходный рисунок у забоя"
         display(0,patch_title,patch,"В проекте — "+(floor.get("lithology") or "порода не указана"))
         def choose(name):
             floor.update(lithology=name,source="Проверено пользователем",rock_reviewed=True)
@@ -637,7 +759,7 @@ class Workbench:
         x,y = [round((p-o)/self.zoom) for p,o in zip((e.x,e.y),self.origin)]
         if not (0 <= x < self.rgb.width and 0 <= y < self.rgb.height):
             return
-        if self.mode in ("ends","plan","layer","move_floor","overlay") and self.well is None:
+        if self.mode in ("ends","plan","layer","move_floor","overlay","water") and self.well is None:
             self.status.set("Выберите скважину в списке.")
             return
         if self.mode in ("region","ends","new","ruler"):
@@ -679,6 +801,7 @@ class Workbench:
                     self.well = dict(number=number,elevation_m=None,depth_m=None,water_depth_m=None,contacts=[],ore_intervals=[])
                     self.profile["wells"].append(self.well)
                 self.well.update(mouth_px=[a,b],bottom_px=[x,y],geometry_reviewed=True)
+                nearby_hatch_axes(self.image.shape[1], self.profile["wells"])
                 self.well.pop("bottom_tick_px", None)
                 self.well.pop("surface_marker_px", None)
                 self.well.pop("height_references", None)
@@ -690,10 +813,27 @@ class Workbench:
                         evidence = row.get("hatch_match",{})
                         evidence.pop("region_px",None)
                         evidence.pop("geometry_px",None)
+                if self.selected_legend():
+                    self.well["bottom_interval"] = classify_bottom_interval(
+                        self.image, self.well, self.selected_legend(), self.selected_rock_method())
                 self.dirty = True
             else:
                 self.status.set("Выберите забой ниже устья.")
                 return
+        elif self.mode == "water":
+            mx, my = self.well["mouth_px"]
+            bx, by = self.well["bottom_px"]
+            if by <= my or not my <= y <= by:
+                self.status.set("Укажите уровень в пределах выбранного ствола.")
+                return
+            axis = mx + (bx-mx)*(y-my)/(by-my)
+            if abs(x-axis)*self.zoom > 12:
+                self.status.set("Щёлкните на оси выбранной скважины.")
+                return
+            self.well["groundwater"] = dict(status="manual", point_px=[round(axis,2),y],
+                                            geometry_px=[mx,my,bx,by])
+            self.well["water_depth_reviewed"] = False
+            self.dirty = True
         elif self.mode=="overlay":
             if not self.well["mouth_px"][1] <= y <= self.well["bottom_px"][1]:
                 self.status.set("Выберите положение между устьем и забоем выбранной скважины.")
@@ -773,6 +913,14 @@ class Workbench:
                                            or key=="water_depth_m" and number<0):
                     raise ValueError(f"Проверьте поле «{label}».")
                 change[key] = number
+        observation = self.well.get("groundwater") or {}
+        changed_depth = change["water_depth_m"] != self.well.get("water_depth_m")
+        # Подтверждение других подписей не отменяет графически выбранный уровень.
+        self.well["water_depth_reviewed"] = bool(change["water_depth_m"] is not None and
+            (changed_depth or self.well.get("water_depth_reviewed", self.well.get("labels_reviewed", False))
+             or not observation.get("point_px")))
+        if changed_depth and change["water_depth_m"] is not None and observation.get("status") == "manual":
+            self.well.pop("groundwater")
         self.well.update(change)
         self.well["labels_reviewed"] = True
         self.dirty=True
@@ -786,7 +934,7 @@ class Workbench:
         if scale is not None:
             self.profile["vertical_m_per_px"]=scale
             self.dirty=True
-            self.list_entries()
+            self.refresh()
             self.draw()
 
     def add_ore(self):
@@ -819,7 +967,8 @@ class Workbench:
         draft = self.well | {"overlays":overlays,"overlay_legend":selected}
         markers,ore=suggestions(self.image, draft, self.profile.get("vertical_m_per_px"),
                                 self.engine, self.profile.get("bounds_px"), legend=selected, rock_method=self.selected_rock_method())
-        if messagebox.askyesno(self.legend.get(), f"Добавить слои ({len(markers)}), интервалы руды ({len(ore)}) и обновить наложенные интервалы ({len(overlays)})?"):
+        ore_action = "обновить автоматические интервалы руды" if selected in CONTOUR_LEGENDS else "добавить интервалы руды"
+        if messagebox.askyesno(self.legend.get(), f"Добавить слои ({len(markers)}), {ore_action} ({len(ore)}) и обновить наложенные интервалы ({len(overlays)})?"):
             self.well.update(overlays=overlays,overlay_legend=selected)
             self.project["legend"] = selected
             self.project["rock_method"] = self.selected_rock_method()
@@ -827,9 +976,14 @@ class Workbench:
             contacts=self.well.setdefault("contacts",[])
             contacts.extend(c for c in markers if all(abs(c["y"]-v["y"])>1 for v in contacts))
             contacts.sort(key=lambda c:c["y"])
-            intervals=self.well.setdefault("ore_intervals",[])
-            intervals.extend(o for o in ore if not any(abs(o["top_depth_m"]-v["top_depth_m"])<.001 and
-                             abs(o["bottom_depth_m"]-v["bottom_depth_m"])<.001 for v in intervals))
+            self.well["bottom_interval"] = classify_bottom_interval(
+                self.image,self.well,selected,self.selected_rock_method())
+            if selected in CONTOUR_LEGENDS:
+                replace_automatic_ore(self.well, ore, keep_unmatched=True)
+            else:
+                intervals=self.well.setdefault("ore_intervals",[])
+                intervals.extend(o for o in ore if not any(abs(o["top_depth_m"]-v["top_depth_m"])<.001 and
+                                 abs(o["bottom_depth_m"]-v["bottom_depth_m"])<.001 for v in intervals))
             self.dirty=True
             self.list_entries()
             self.draw()
@@ -837,7 +991,11 @@ class Workbench:
     def remove_entry(self):
         field, i = self.selected_record()
         if not self.busy and field:
-            self.well[field].pop(i)
+            if field == "bottom_interval":
+                self.well[field].update(lithology=None, source="Проверено пользователем · порода не определена", rock_reviewed=True)
+                self.well[field].pop("hatch_match", None)
+            else:
+                self.well[field].pop(i)
             self.dirty=True
             self.list_entries()
             self.draw()
@@ -871,6 +1029,15 @@ class Workbench:
         if field=="overlays":
             self.edit_overlay(self.well[field][i],i)
             return
+        if field == "bottom_interval":
+            entry = self.well[field]
+            name = simpledialog.askstring("Слой до забоя", "Литология", initialvalue=entry.get("lithology") or "")
+            if name is not None:
+                entry.update(lithology=name or None, source="Проверено пользователем", rock_reviewed=True)
+                entry.pop("hatch_match", None)
+                self.dirty = True
+                self.list_entries()
+            return
         contacts=self.well.get("contacts",[])
         if field=="contacts":
             entry=contacts[i]
@@ -886,15 +1053,21 @@ class Workbench:
             contacts.sort(key=lambda c:c["y"])
         else:
             entry=self.well["ore_intervals"][i]
-            upper=simpledialog.askfloat("Интервал","Глубина кровли, м",initialvalue=entry["top_depth_m"],minvalue=0)
+            vertical = entry.get("depth_reference") == "vertical" or (entry.get("source") or "").startswith("Цветной контур")
+            reference = "по вертикали" if vertical else "по стволу"
+            upper=simpledialog.askfloat("Интервал",f"Глубина кровли {reference}, м",initialvalue=entry["top_depth_m"],minvalue=0)
             if upper is None:
                 return
-            lower=simpledialog.askfloat("Интервал","Глубина подошвы, м",initialvalue=entry["bottom_depth_m"],minvalue=upper+.0001)
+            lower=simpledialog.askfloat("Интервал",f"Глубина подошвы {reference}, м",initialvalue=entry["bottom_depth_m"],minvalue=upper+.0001)
             if lower is None:
                 return
             high=messagebox.askyesnocancel("Категория","Бортовое содержание ≥ 0,01 %?")
             if high is None:
                 return
+            if vertical:
+                entry["depth_reference"] = "vertical"
+            if entry.get("review_issue"):
+                entry["original_review_issue"] = entry.pop("review_issue")
             entry.update(category=">=0.01" if high else "<0.01",top_depth_m=upper,bottom_depth_m=lower,source="Проверено пользователем")
         self.dirty=True
         self.list_entries()
@@ -903,6 +1076,7 @@ class Workbench:
     def remove_well(self):
         if not self.busy and self.well and messagebox.askyesno("Удалить",f"Удалить скважину {self.well['number']} из разметки?"):
             self.profile["wells"].remove(self.well)
+            nearby_hatch_axes(self.image.shape[1], self.profile["wells"])
             self.well=None
             self.dirty=True
             self.refresh()
@@ -921,6 +1095,13 @@ class Workbench:
                 return
         self.set_busy(True)
         key = self.selected_legend()
+        prior_selection = self.project.get("legend_selection")
+        selected_by_catalog = prior_selection and key == prior_selection.get("legend")
+        # A partial rerun belongs to the same sheet as previously processed profiles.
+        keep_sheet_legend = bounds is not None and existing and self.project.get("legend") and key is None
+        if keep_sheet_legend:
+            key = self.project["legend"]
+            selected_by_catalog = bool(prior_selection)
         rock_method = self.selected_rock_method()
         self.status.set("Идёт локальное распознавание…")
         def worker():
@@ -932,12 +1113,12 @@ class Workbench:
                 for index, area in enumerate(areas, 1):
                     prior = next((p for p in existing if p.get("bounds_px")==area), {})
                     wells = detect_profile(self.image, self.engine, area)
-                    apply_profile_calibration(wells, self.image, self.engine, area, read_horizons=key in SOURCES)
-                    if key is not None:
-                        interpret_profile(self.image, wells, self.engine, area, key, prior.get("vertical_m_per_px"), rock_method)
                     number = index if bounds is None else len(existing)+1
                     profiles.append({"name":f"Профиль {number}", **prior, "bounds_px":area, "wells":wells})
-                self.results.put(profiles)
+                legend, selection = complete_profiles(self.image, profiles, self.engine,
+                    None if selected_by_catalog else key, rock_method,
+                    selection=prior_selection if selected_by_catalog and bounds is not None else None)
+                self.results.put((profiles, legend, selection))
             except Exception as exc:
                 self.results.put(exc)
         threading.Thread(target=worker,daemon=True).start()
@@ -950,24 +1131,30 @@ class Workbench:
             if isinstance(result,Exception):
                 self.status.set(str(result))
                 return
+            result, legend, selection = result
             if bounds is None:
                 self.project["profiles"] = result
             elif previous is None:
                 existing.extend(result)
             else:
                 existing[existing.index(previous)] = result[0]
-            if key is not None:
-                self.project["legend"]=key
-                self.project["rock_method"]=rock_method
+            self.project.update(legend=legend, rock_method=rock_method)
+            self.project.pop("legend_mode", None)
+            self.legend.set(LEGENDS[legend])
+            if selection:
+                self.project["legend_selection"] = selection
+            else:
+                self.project.pop("legend_selection", None)
             self.profile = next((p for p in result if p["wells"]),result[0])
             self.well = next(iter(self.profile["wells"]), None)
             found = [w for p in result for w in p["wells"]]
             self.dirty=True
-            self.rock_status.set(f"{ROCK_METHODS[rock_method]} · {sum(len(w.get('contacts',[])) for w in found)} слоёв"
-                                 if key else "Для определения пород выберите легенду")
+            layer_count = sum(len(w.get("contacts",[])) + bool(w.get("bottom_interval")) for w in found)
+            label = selection_note(selection) if selection else ROCK_METHODS[rock_method]
+            self.rock_status.set(f"{label} · слоёв {layer_count}")
             self.refresh()
             self.draw()
-            message = "Сверьте подписи и контакты." if key else "Для определения пород выберите легенду разреза."
+            message = "Сверьте названия по исходному чертежу." if selection else "Сверьте подписи и контакты."
             self.status.set(f"Профилей {len(result)}, найдено скважин {len(found)}. {message}")
         self.root.after(150,finish)
 
@@ -1004,44 +1191,12 @@ class Workbench:
         show_model(self.root,profile,on_select=locate,selected_well=self.well["number"] if self.well else None)
 
     def show_legend(self):
-        from section_geochemistry import color_legends
-        from section_overlays import tectonic_names
+        from section_legend_view import show_legend_window
         key = self.selected_legend()
         if key is None:
             self.status.set("Выберите легенду разреза в списке над кнопкой предложения слоёв.")
             return
-        win = tk.Toplevel(self.root)
-        win.title("Условные обозначения · "+self.legend.get())
-        win.geometry("710x610")
-        ttk.Style(win).configure("Rock.Treeview", rowheight=44)
-        entries = ttk.Treeview(win, show="tree", style="Rock.Treeview", selectmode="none")
-        scroll = ttk.Scrollbar(win, command=entries.yview)
-        entries.configure(yscrollcommand=scroll.set)
-        scroll.pack(side="right", fill="y")
-        entries.pack(fill="both", expand=True)
-        win.title("Условные обозначения · приложение "+key.removeprefix("appendix"))
-        names, samples = legend_swatches(key)
-        pictures = [Image.fromarray(row[:,:,::-1]).resize((90,41)) for row in samples]
-        win.swatches = []
-        rocks = entries.insert("", "end",text="Породы",open=True)
-        for name,picture in zip(names,pictures):
-            icon = ImageTk.PhotoImage(picture,master=win)
-            win.swatches.append(icon)
-            entries.insert(rocks, "end",image=icon,text="   "+str(name))
-        faults = tectonic_names(key)
-        if faults:
-            group = entries.insert("", "end",text="Тектонические нарушения",open=True)
-            for name in faults:
-                entries.insert(group, "end",text=str(name))
-        palette = color_legends().get(key,{})
-        swatches = palette.get("swatches",[])+palette.get("manual_swatches",[])
-        if swatches:
-            group = entries.insert("", "end",text="Геохимические типы осадков",open=True)
-            for swatch in swatches:
-                icon = ImageTk.PhotoImage(Image.new("RGB",(90,36),tuple(swatch["rgb"])),master=win)
-                win.swatches.append(icon)
-                manual = " · ручная сверка" if swatch in palette.get("manual_swatches",[]) else ""
-                entries.insert(group, "end",image=icon,text="   "+swatch["name"]+manual)
+        return show_legend_window(self.root, key)
 
 
 if __name__=="__main__":

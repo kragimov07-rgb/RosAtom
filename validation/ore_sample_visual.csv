@@ -1,0 +1,7 @@
+well,interval_count,lens_on_sheet,axis_x_px,contour_roof_y_px,contour_floor_y_px,contour_tolerance_px,collar_elevation_m,printed_top_depth_m,printed_bottom_depth_m,printed_thickness_m,printed_grade_percent,printed_metal_thickness,top_elevation_m,bottom_elevation_m,contour_category,printed_grade_category
+7320,0,,,,,,1145.50,,,,,,,,,
+7351,0,,,,,,1149.50,,,,,,,,,
+7321,1,1,1514,1160,1169,2,1154.60,89.25,90.45,1.20,0.015,0.0183,1065.35,1064.15,>=0.01,>=0.01
+7350,1,2,1805,943,948,2,1158.70,65.65,66.25,0.60,0.008,0.0045,1093.05,1092.45,>=0.01,<0.01
+7322,1,2,2297,938,967,2,1161.90,68.15,71.95,3.8,0.01,0.0361,1093.75,1089.95,>=0.01,>=0.01
+7323,0,,,,,,1167.80,,,,,,,,,

@@ -7,6 +7,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from axcore.collar import collar_markers
+from axcore.terminal import terminal_from_collar
 from axcore.wells import detect_trunks, terminal_tick
 from section_layout import without_tables
 from section_source import read_sheet as load_image
@@ -161,6 +163,31 @@ def refine_bottom(image, x, y, label_y):
 
 def refine_symbols(image, engine, well):
     """Use the mouth triangle and the bottom tick to align OCR boxes."""
+    if well.get("geometry_reviewed"):
+        return
+    collar = well.pop("_confirmed_collar", None)
+    wide_tick = None
+    if collar is not None:
+        well["mouth_px"] = list(collar)
+        well["surface_marker_px"] = list(collar)
+        tick = terminal_from_collar(image, collar, well["bottom_px"])
+        if tick is not None:
+            local = terminal_tick(image, collar, well["bottom_px"])
+            span = well["bottom_px"][1]-collar[1]
+            # A broad search can follow a parallel curve on heavily hatched
+            # sheets. Keep an independently confirmed local end near the
+            # preliminary axis. Nearby strokes in the footer itself are
+            # distinguished by the continuous ray coming from the collar.
+            if (local is not None and abs(local[1]-tick[1]) > max(18, .04*span)
+                    and abs(local[1]-well["bottom_px"][1]) <= max(15, .09*span)):
+                tick = local
+        if tick is not None:
+            value = read_tick_depth(image, engine, tick, tick[1]-collar[1])
+            if value is not None:
+                well.update(bottom_px=list(tick),bottom_tick_px=list(tick),depth_m=float(value))
+                well.setdefault("ocr_text",{})["depth_m"] = value
+                return
+            wide_tick = tick
     x,y=well["mouth_px"]
     bx,by=well["bottom_px"]
     height,width=image.shape[:2]
@@ -201,7 +228,7 @@ def refine_symbols(image, engine, well):
                     and all(s.size and (s.max(axis=0)>29).mean()>=.75 for s in sides)):
                 best = (scores[py,px],(cx+strip_left,cy+head_top))
                 down_marker = best[1]
-    if best[1] and best[1][1]<by:
+    if collar is None and best[1] and best[1][1]<by:
         x,y=best[1]
         well["mouth_px"]=[x,y]
         if down_marker == best[1]:
@@ -240,6 +267,10 @@ def refine_symbols(image, engine, well):
             well.update(depth_m=float(depth),bottom_px=[cx,cy])
             well.setdefault("ocr_text",{})["depth_m"]=depth
             break
+    if wide_tick is not None and well.get("depth_m") is None:
+        # Keep this as a fallback until the search for a different bar with
+        # a printed depth has had a chance to resolve the ambiguity.
+        well["_unlabeled_tick"] = list(wide_tick)
     if well.get("water_depth_m") is None:
         # Isolate cyan writing above the water arrow from nearby log curves.
         height_px=well["bottom_px"][1]-y
@@ -615,6 +646,67 @@ def _read_depth_through_hatching(engine, gray):
     return reads[0] if reads[0] == reads[1] else None
 
 
+def _small_depth_at_tick(image, engine, tick):
+    """Read a small decimal printed just below or beside the terminal bar."""
+    x, y = map(round, tick)
+    left, top = max(0,x-45), max(0,y-9)
+    gray = image[top:y+29,left:x+46].max(axis=2)
+    if min(gray.shape,default=0)<8:
+        return None
+    _,_,stats,_ = cv2.connectedComponentsWithStats(np.uint8(gray<155))
+    boxes = [(int(a),int(b),int(w),int(h)) for a,b,w,h,_ in stats[1:]]
+    digits = [(a,b,w,h) for a,b,w,h in boxes if 6<=h<=15 and .24*h<=w<=1.05*h
+              and b+top>=y-4 and b+top<=y+14 and 0<a and a+w<len(gray[0])]
+    words = {}
+    for a,b,w,h in digits:
+        # A detached decimal locates the baseline even in an off-centre
+        # label. Join adjacent digit-sized strokes in their printed order.
+        points = [px for px,py,pw,ph in boxes if max(pw,ph)<=.34*h and px+pw<=a
+                  and a-px-pw<=.62*h and abs(py+ph-b-h)<=.32*h]
+        for point in points:
+            baseline = sorted(q for q in digits if abs(q[1]+q[3]-b-h)<=max(2,.27*h)
+                              and abs(q[1]-b)<=max(2,.30*h))
+            before = [q for q in baseline if q[0]+q[2]<=point and point-q[0]-q[2]<=.65*h]
+            if not before:
+                continue
+            start = end = baseline.index(before[-1])
+            while start and baseline[start][0]-(baseline[start-1][0]+baseline[start-1][2])<=.62*h:
+                start -= 1
+            after = baseline.index((a,b,w,h))
+            if after != end+1:
+                continue
+            finish = after
+            while finish+1<len(baseline) and baseline[finish+1][0]-(baseline[finish][0]+baseline[finish][2])<=.62*h:
+                finish += 1
+            nd, nf = end-start+1, finish-after+1
+            if not (1<=nd<=4 and 1<=nf<=2):
+                continue
+            group = baseline[start:finish+1]
+            x1,y1 = group[0][0],min(q[1] for q in group)
+            x2,y2 = max(q[0]+q[2] for q in group),max(q[1]+q[3] for q in group)
+            # A hatch touching just one digit can grow its contour below
+            # the shared baseline of the neighbouring digits.
+            y2 = min(y2, round(float(np.median([q[1]+q[3] for q in group])))+1)
+            if not left+x1-2*h <= x <= left+x2+2*h:
+                continue
+            words[(x1,y1,x2,y2)] = (nd,nf)
+    readings = set()
+    for (x1,y1,x2,y2),(nd,nf) in words.items():
+        word = gray[y1:y2,x1:x2]
+        variants = [word, (np.minimum(word,200)*(255./200)).astype(np.uint8), np.uint8(word>155)*255]
+        matches = []
+        for variant in variants:
+            line = cv2.resize(variant,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC)
+            line = cv2.copyMakeBorder(line,4,4,5,5,cv2.BORDER_CONSTANT,value=255)
+            result,_ = engine.text_recognizer([cv2.cvtColor(line,cv2.COLOR_GRAY2BGR)])
+            if result and result[0][1]>=.65:
+                value = NumericReading(result[0][0],"Десятичная подпись у засечки по контурам цифр")
+                if re.fullmatch(rf"\d{{{nd}}}\.\d{{{nf}}}",value) and float(value)>0:
+                    matches.append(value)
+        readings.update(v for v in matches if matches.count(v)>=2)
+    return readings.pop() if len(readings)==1 else None
+
+
 def read_tick_depth(image, engine, tick, span):
     """Прочитать ближайшую подпись непосредственно под подтверждённой засечкой."""
     x, y = map(round, tick)
@@ -623,6 +715,8 @@ def read_tick_depth(image, engine, tick, span):
     readings = recognize_numbers(engine, image, (x-half, y+2, x+half+1, y+below+1), "gray", min_scale=3)
     centered = [r for r in readings if abs(r[1]-x) <= half*.65 and r[3] >= .78]
     value = closest_depth(centered, y)[0]
+    if value is None:
+        value = _small_depth_at_tick(image, engine, tick)
     patch = image[y+2:y+below+1,max(0,x-half):x+half+1]
     if value is None and min(patch.shape[:2]) >= 12:
         gray = patch.max(axis=2)
@@ -809,6 +903,82 @@ def trace_labeled_trunk(image,box):
     return best[1]
 
 
+def marked_header(image, engine, x, y, h):
+    """Read two vertically ordered labels above one physical collar, even on crowded sections."""
+    for half, rise in ((max(24, 3*h), max(49, 6*h)), (max(34, 4*h), max(65, 8*h))):
+        readings = recognize_numbers(engine, image, (x-half, y-rise, x+half+1, y-max(8, h)),
+                                     "gray", allow_suffix=True, min_scale=3)
+        pairs = []
+        for number, nx, ny, ns in readings:
+            if not re.fullmatch(r"\d{2,8}[A-Za-zА-Яа-яЁё]{0,5}", number):
+                continue
+            for elevation, ex, ey, es in readings:
+                gap = ey-ny
+                if ("." not in elevation or not max(4, .45*h) <= gap <= max(18, 3*h)
+                        or max(abs(nx-x), abs(ex-x)) > max(12, 1.4*h)
+                        or abs(nx-ex) > max(5, .8*h)):
+                    continue
+                cost = (abs(nx-x) + abs(ex-x) + abs(nx-ex)) / max(1,h) + 2-ns-es
+                pairs.append((cost, number, elevation, nx, ny, gap))
+        if not pairs:
+            continue
+        cost, number, elevation, nx, ny, gap = min(pairs)
+        if not number.isdigit():
+            # Underlines often turn a final zero into a Q. Read the actual line a
+            # second time, trimming its underline. Keep genuine alphanumeric IDs.
+            hh = max(3, round(.36*gap))
+            hw = max(12, round(1.12*gap*len(number)/4))
+            second = read_header_line(engine,image,(round(nx)-hw,round(ny)-hh,2*hw+1,2*hh+1),True)
+            if (second and second.isdigit() and len(second) == len(number)
+                    and number[:-1] == second[:-1] and number[-1:].upper() in {"Q","O","О"}
+                    and second[-1:] == "0"):
+                number = second
+        return cost, number, elevation
+    return None
+
+
+def recover_marked_wells(image, engine, wells):
+    """Use triangular collars as independent anchors for aligned labels and sustained shafts."""
+    claimed = set()
+    for x, y, h in collar_markers(image, with_height=True):
+        pair = marked_header(image,engine,x,y,h)
+        if pair is None:
+            continue
+        _, number, elevation = pair
+        # A second triangular hole immediately below a real collar may still
+        # see the same header. A repeated number at another x or in another
+        # drawing is allowed, as are two nearby wells of equal elevation.
+        if any(wells[i]["number"] == number and abs(x-wells[i]["_confirmed_collar"][0]) <= max(12,h)
+               and abs(y-wells[i]["_confirmed_collar"][1]) <= max(45,5*h) for i in claimed):
+            continue
+        existing = [(abs(wx-x)*3 + abs(wy-y), i) for i, well in enumerate(wells)
+                    for wx,wy in [well["mouth_px"]]
+                    if i not in claimed and abs(wx-x) <= max(12,h)
+                    and abs(wy-y) <= max(65,6*h)]
+        if existing:
+            _, idx = min(existing)
+            well = wells[idx]
+            old = well["number"]
+            if (old != number and number.isdigit() and old[:-1] == number[:-1]
+                    and old[-1:].upper() in {"Q","O","О"} and number.endswith("0")
+                    and float(elevation) == well["elevation_m"]):
+                well["number"] = well["ocr_text"]["number"] = number
+            if well["number"] != number and float(elevation) != well["elevation_m"]:
+                continue
+        else:
+            # Seed the search on the marker, independently of the adjacent bore.
+            trace = trace_labeled_trunk(image,(x-12,y-h,24,h-1))
+            if trace is None or abs(trace[0]-x)>max(11,1.3*h):
+                continue
+            well = well_labels(engine,image,(x,y,trace[2],trace[3]),header_pair=pair)
+            idx = len(wells)
+            wells.append(well)
+        well["_confirmed_collar"] = [x,y]
+        if well["number"] == number and well["elevation_m"] == float(elevation):
+            well["header_anchor"] = "Номер и отметка над треугольником устья и непрерывным стволом"
+        claimed.add(idx)
+
+
 def recover_by_label(image, engine, wells, lines):
     known=[v["mouth_px"][0] for v in wells]
     candidates=(pair for gap in (8,13,22) for pair in label_candidates(image,known,gap))
@@ -875,10 +1045,11 @@ def detect_profile(image, engine, bounds=None):
             continue
         wells.append(well)
     recover_by_label(candidate_image, engine, wells, lines)
+    recover_marked_wells(candidate_image, engine, wells)
     for well in wells:
         initial_bottom = well["bottom_px"]
         refine_symbols(crop,engine,well)
-        tick = terminal_tick(crop, well["mouth_px"], initial_bottom)
+        tick = well.get("bottom_tick_px") or terminal_tick(crop, well["mouth_px"], initial_bottom)
         if tick is None and well["bottom_px"] != initial_bottom:
             tick = terminal_tick(crop, well["mouth_px"], well["bottom_px"])
         if tick is not None:
@@ -896,9 +1067,14 @@ def detect_profile(image, engine, bounds=None):
         if well["depth_m"] is None:
             # На тёмных засечках светлый ореол может объединить штрих с соседней подписью.
             recover_depth(crop, engine, well, scale, ink_threshold=170, try_grid=supported_scale)
+        fallback = well.pop("_unlabeled_tick", None)
         tick = well.get("bottom_tick_px")
         if tick is None:
             tick = terminal_tick(crop, well["mouth_px"], well["bottom_px"])
+        if tick is None and fallback is not None and well.get("depth_m") is None:
+            # A plausible bar without a depth stays provisional. Calibration
+            # can still search for a different endpoint using signed horizons.
+            well["bottom_px"] = fallback
         if tick is not None and (list(tick) != well["bottom_px"] or "bottom_tick_px" not in well):
             align_to_tick(crop, engine, well, tick)
         recover_water(crop, engine, well)
@@ -924,6 +1100,8 @@ def detect_profile(image, engine, bounds=None):
 
 
 def write_overlay(path, image, profiles):
+    from section_ore import ORE_COLORS, iter_ore_intervals
+    from section_water_level import resolve_water_level
     overlay = image.copy()
     thickness = max(2, round(max(image.shape[:2]) / 2200))
     for profile in profiles:
@@ -934,9 +1112,30 @@ def write_overlay(path, image, profiles):
             x1, y1 = well["mouth_px"]
             x2, y2 = well["bottom_px"]
             cv2.line(overlay, (x1, y1), (x2, y2), (225, 125, 20), thickness)
-            for y in well["contact_candidates_px"]:
+            if well.get("bottom_tick_px") == well["bottom_px"] or well.get("geometry_reviewed"):
+                cv2.line(overlay,(x2-4*thickness,y2),(x2+4*thickness,y2),(100,90,10),thickness)
+            # После интерпретации показываем тот же набор подошв, что и в Excel.
+            if well.get("interpretation") or well.get("contacts") or "bottom_interval" in well:
+                markers = [row["y"] for row in well.get("contacts", [])]
+            else:
+                markers = well.get("contact_candidates_px", [])
+            for y in markers:
                 x = round(x1 + (y - y1) * (x2 - x1) / (y2 - y1))
                 cv2.circle(overlay, (x, round(y)), thickness * 3, (20, 140, 240), thickness)
+            for ore in iter_ore_intervals(well, profile.get("vertical_m_per_px")):
+                if ore.top_y_px is None or ore.bottom_y_px is None or y2 <= y1:
+                    continue
+                color = tuple(bytes.fromhex(ORE_COLORS[ore.category][1:])[::-1])
+                points = [(round(x1+(y-y1)*(x2-x1)/(y2-y1))+4*thickness, round(y))
+                          for y in (ore.top_y_px, ore.bottom_y_px)]
+                cv2.line(overlay, *points, color, 2*thickness)
+                for x, y in points:
+                    cv2.line(overlay, (x-2*thickness,y), (x+2*thickness,y), color, thickness)
+            water = resolve_water_level(well, profile.get("vertical_m_per_px"))
+            if water.point_px:
+                center = tuple(round(v) for v in water.point_px)
+                cv2.circle(overlay, center, thickness * 3, (255,255,255), thickness+1)
+                cv2.circle(overlay, center, thickness * 2, (150,95,0), thickness)
     success, data = cv2.imencode(".png", overlay)
     if not success:
         raise ValueError("Не удалось сформировать наложение.")

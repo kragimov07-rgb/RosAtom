@@ -1,0 +1,53 @@
+{
+  "tolerance_m": 0.25,
+  "before": {
+    "recognized_wells": 4,
+    "contact_matched": 3,
+    "contact_expected": 17,
+    "contact_unmatched_predictions": 13,
+    "bottom_of_well_matched": 4,
+    "bottom_of_well_expected": 4,
+    "bottom_of_well_unmatched_predictions": 0,
+    "full_description_and_boundary": 3,
+    "base_at_midpoint": 12,
+    "rows": 21
+  },
+  "after": {
+    "recognized_wells": 4,
+    "contact_matched": 3,
+    "contact_expected": 17,
+    "contact_unmatched_predictions": 14,
+    "bottom_of_well_matched": 4,
+    "bottom_of_well_expected": 4,
+    "bottom_of_well_unmatched_predictions": 0,
+    "full_description_and_boundary": 5,
+    "base_at_midpoint": 15,
+    "rows": 21
+  },
+  "at_1_m": {
+    "before": {
+      "recognized_wells": 4,
+      "contact_matched": 11,
+      "contact_expected": 17,
+      "contact_unmatched_predictions": 5,
+      "bottom_of_well_matched": 4,
+      "bottom_of_well_expected": 4,
+      "bottom_of_well_unmatched_predictions": 0,
+      "full_description_and_boundary": 7,
+      "base_at_midpoint": 12,
+      "rows": 21
+    },
+    "after": {
+      "recognized_wells": 4,
+      "contact_matched": 13,
+      "contact_expected": 17,
+      "contact_unmatched_predictions": 4,
+      "bottom_of_well_matched": 4,
+      "bottom_of_well_expected": 4,
+      "bottom_of_well_unmatched_predictions": 0,
+      "full_description_and_boundary": 11,
+      "base_at_midpoint": 15,
+      "rows": 21
+    }
+  }
+}

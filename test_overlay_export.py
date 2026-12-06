@@ -33,7 +33,10 @@ class OverlayExportTest(unittest.TestCase):
             export_workbook(project, path)
             book = load_workbook(path)
             try:
-                self.assertEqual(book.active.max_column, 41)
+                self.assertEqual(book.active["AR2"].value, 0)
+                self.assertIsNone(book.active["AR2"].hyperlink)
+                self.assertTrue(all(book.active[c].value is None for c in ("AN2","AO2","AP2","AQ2","AS2","AT2")))
+                self.assertEqual(book["Оруднение"].max_row, 1)
                 self.assertEqual([book.active[c].value for c in ("D2","E2","F2","G2")],
                                  [70, "Песок", 55, "Глина"])
                 sand, clay = records(book["Слои"])

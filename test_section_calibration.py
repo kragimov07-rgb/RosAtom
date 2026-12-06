@@ -20,6 +20,26 @@ def example(number, x, depth):
 
 
 class CalibrationTest(unittest.TestCase):
+    def test_signed_horizon_and_measured_depth_check_triangle_tip(self):
+        from section_calibration import recover_surface_markers
+
+        wells = [example("01", 100, 40), example("02", 200, 30), example("03", 300, 40)]
+        for well in wells:
+            x,_ = well["mouth_px"]
+            well["mouth_px"] = [x, 10]
+            well["height_references"] = [{
+                "observed_mouth_px": [x, 10], "surface_y_px": None,
+                "y_at_mouth_x_px": 120, "z_m": 100.0,
+            }]
+        wells[-1]["geometry_reviewed"] = True
+        image = np.full((240, 400, 3), 255, np.uint8)
+        with patch("section_calibration._triangle_surface", return_value=20):
+            recover_surface_markers(wells, image)
+        self.assertEqual(wells[0]["mouth_px"], [100, 20])
+        self.assertEqual(absolute_elevation_at(wells[0],120),100)
+        self.assertEqual(wells[1]["mouth_px"], [200, 10])
+        self.assertEqual(wells[2]["mouth_px"], [300, 10])
+
     def test_depths_beneath_signed_terminal_bars_on_hatched_archival_scan(self):
         from rapidocr_onnxruntime import RapidOCR
         from section_cv import read_tick_depth
@@ -75,6 +95,20 @@ class CalibrationTest(unittest.TestCase):
             reference, = well["height_references"]
             self.assertEqual(reference["label_box_px"], [65, 110, 84, 121])
             self.assertAlmostEqual(reference["y_at_mouth_x_px"], 130)
+
+    def test_signed_horizon_keeps_a_collar_already_located_on_the_terrain(self):
+        image = np.full((300,640,3),255,np.uint8)
+        cv2.line(image,(0,130),(639,130),(0,0,0),1)
+        wells = [example("01",160,40),example("02",450,40)]
+        for well in wells:
+            x,y = well["mouth_px"]
+            well["surface_marker_px"] = [x,y]
+            cv2.line(image,(x-24,y+4),(x+24,y+4),(60,60,60),1)
+        with patch("section_calibration._read_label",return_value=(100,"Fop.100M",.99,[0,100,30,110])):
+            apply_profile_calibration(wells,image,object(),None,read_horizons=True)
+        for well in wells:
+            self.assertEqual(well["mouth_px"],well["surface_marker_px"])
+            self.assertEqual(well["height_references"][0]["surface_y_px"],20)
 
     def test_signed_horizon_recovers_missing_depth_at_two_resolutions(self):
         for zoom in (1, 2):

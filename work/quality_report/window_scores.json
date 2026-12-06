@@ -1,0 +1,889 @@
+{
+  "pixel_tolerance": 2,
+  "absolute_elevation_tolerance_m": 0.25,
+  "reference": "Ручная разметка в validation; высоты относительно подписанной горизонтали. Сопоставление tools/check_inference_revision.py, score_windows.",
+  "pages": {
+    "17435_p11": {
+      "geometry_px": {
+        "tp": 13,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9285714285714286,
+        "recall": 1.0,
+        "f1": 0.9629629629629629
+      },
+      "windows": [
+        {
+          "well": "8011",
+          "window_px": [
+            250.0,
+            440.0
+          ],
+          "predictions": [
+            {
+              "row": 1,
+              "y_px": 269.3,
+              "elevation_m": 1125.6212,
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные"
+            },
+            {
+              "row": 2,
+              "y_px": 286.7,
+              "elevation_m": 1121.5509,
+              "lithology": "Алевриты"
+            },
+            {
+              "row": 3,
+              "y_px": 328.1,
+              "elevation_m": 1111.8662,
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+            },
+            {
+              "row": 4,
+              "y_px": 361.2,
+              "elevation_m": 1104.1232,
+              "lithology": "Алевриты"
+            },
+            {
+              "row": 5,
+              "y_px": 383.3,
+              "elevation_m": 1098.9534,
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные"
+            },
+            {
+              "row": 6,
+              "y_px": 387.7,
+              "elevation_m": 1097.9241,
+              "lithology": "Алевриты"
+            },
+            {
+              "row": 7,
+              "y_px": 409.3,
+              "elevation_m": 1092.8712,
+              "lithology": "Алевриты"
+            },
+            {
+              "row": 8,
+              "y_px": 421.5,
+              "elevation_m": 1090.0173,
+              "lithology": "Алевриты"
+            }
+          ],
+          "matched_y_pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "references": [
+            {
+              "y_px": 269.5,
+              "height_m": 1125.749487767584,
+              "expected": "Пески, песчаники разнозернистые слабосвязанные",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 1,
+                "y_px": 269.3,
+                "elevation_m": 1125.6212,
+                "lithology": "Пески, песчаники разнозернистые слабосвязанные"
+              },
+              "joint": true
+            },
+            {
+              "y_px": 286.5,
+              "height_m": 1121.8023165137613,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            },
+            {
+              "y_px": 328.0,
+              "height_m": 1112.1665749235474,
+              "expected": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            },
+            {
+              "y_px": 361.1,
+              "height_m": 1104.4812003058103,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            },
+            {
+              "y_px": 383.0,
+              "height_m": 1099.3963149847095,
+              "expected": "Пески, песчаники разнозернистые слабосвязанные",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            },
+            {
+              "y_px": 409.3,
+              "height_m": 1093.2898088685015,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            },
+            {
+              "y_px": 421.7,
+              "height_m": 1090.4106957186546,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            }
+          ]
+        },
+        {
+          "well": "8015",
+          "window_px": [
+            274.0,
+            510.0
+          ],
+          "predictions": [
+            {
+              "row": 1,
+              "y_px": 289.6,
+              "elevation_m": 1121.0149,
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные"
+            },
+            {
+              "row": 2,
+              "y_px": 335.7,
+              "elevation_m": 1109.9181,
+              "lithology": "Алевриты"
+            },
+            {
+              "row": 3,
+              "y_px": 373.1,
+              "elevation_m": 1100.9156,
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные"
+            },
+            {
+              "row": 4,
+              "y_px": 413.7,
+              "elevation_m": 1091.1427,
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+            },
+            {
+              "row": 5,
+              "y_px": 486,
+              "elevation_m": 1073.7393,
+              "lithology": "Алевриты"
+            },
+            {
+              "row": 6,
+              "y_px": 494.1,
+              "elevation_m": 1071.7896,
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные"
+            }
+          ],
+          "matched_y_pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "references": [
+            {
+              "y_px": 289.5,
+              "height_m": 1121.0626099158092,
+              "expected": "Пески, песчаники разнозернистые слабосвязанные",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 1,
+                "y_px": 289.6,
+                "elevation_m": 1121.0149,
+                "lithology": "Пески, песчаники разнозернистые слабосвязанные"
+              },
+              "joint": true
+            },
+            {
+              "y_px": 335.5,
+              "height_m": 1110.4038634237604,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            },
+            {
+              "y_px": 373.3,
+              "height_m": 1101.6451543498597,
+              "expected": "Пески, песчаники разнозернистые слабосвязанные",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            },
+            {
+              "y_px": 413.5,
+              "height_m": 1092.3303367633303,
+              "expected": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            },
+            {
+              "y_px": 486.0,
+              "height_m": 1075.5312254443404,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            },
+            {
+              "y_px": 493.6,
+              "height_m": 1073.77021515435,
+              "expected": "Пески, песчаники разнозернистые слабосвязанные",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 5,
+                "y_px": 486,
+                "elevation_m": 1073.7393,
+                "lithology": "Алевриты"
+              },
+              "joint": false
+            }
+          ]
+        }
+      ]
+    },
+    "17435_p12": {
+      "geometry_px": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "windows": [
+        {
+          "well": "7888",
+          "window_px": [
+            313.0,
+            352.0
+          ],
+          "predictions": [
+            {
+              "row": 1,
+              "y_px": 347.1,
+              "elevation_m": 1119.7116,
+              "lithology": "Алевриты"
+            }
+          ],
+          "matched_y_pairs": [
+            [
+              1,
+              0
+            ]
+          ],
+          "references": [
+            {
+              "y_px": 328.2,
+              "height_m": 1120.9326633165829,
+              "expected": null,
+              "stroke_and_rock": null,
+              "height_match": null,
+              "joint": null
+            },
+            {
+              "y_px": 347.6,
+              "height_m": 1114.537487437186,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": null,
+              "joint": false
+            }
+          ]
+        },
+        {
+          "well": "7889",
+          "window_px": [
+            360.0,
+            462.0
+          ],
+          "predictions": [],
+          "matched_y_pairs": [],
+          "references": [
+            {
+              "y_px": 424.4,
+              "height_m": 1089.4356363636364,
+              "expected": "Пески, песчаники разнозернистые слабосвязанные",
+              "stroke_and_rock": false,
+              "height_match": null,
+              "joint": false
+            },
+            {
+              "y_px": 457.5,
+              "height_m": 1078.6430303030304,
+              "expected": "Алевриты",
+              "stroke_and_rock": false,
+              "height_match": null,
+              "joint": false
+            }
+          ]
+        }
+      ]
+    },
+    "17905_p13": {
+      "geometry_px": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.7272727272727273,
+        "recall": 1.0,
+        "f1": 0.8421052631578947
+      },
+      "windows": [
+        {
+          "well": "7939",
+          "window_px": [
+            280.0,
+            775.0
+          ],
+          "predictions": [
+            {
+              "row": 1,
+              "y_px": 309.2,
+              "elevation_m": 1199.8753,
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+            },
+            {
+              "row": 2,
+              "y_px": 644.4,
+              "elevation_m": 1154.0939,
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+            },
+            {
+              "row": 3,
+              "y_px": 666.4,
+              "elevation_m": 1151.0892,
+              "lithology": "Пески, песчаники разнозернистые слабосвязанные"
+            },
+            {
+              "row": 4,
+              "y_px": 734.8,
+              "elevation_m": 1141.7472,
+              "lithology": "Алевриты"
+            },
+            {
+              "row": 5,
+              "y_px": 761.1,
+              "elevation_m": 1138.1551,
+              "lithology": "Пески алевритистые"
+            }
+          ],
+          "matched_y_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "references": [
+            {
+              "y_px": 644.5,
+              "height_m": 1154.1629707387483,
+              "expected": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 2,
+                "y_px": 644.4,
+                "elevation_m": 1154.0939,
+                "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+              },
+              "joint": true
+            },
+            {
+              "y_px": 666.5,
+              "height_m": 1151.1607400603596,
+              "expected": "Пески, песчаники разнозернистые слабосвязанные",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 3,
+                "y_px": 666.4,
+                "elevation_m": 1151.0892,
+                "lithology": "Пески, песчаники разнозернистые слабосвязанные"
+              },
+              "joint": true
+            },
+            {
+              "y_px": 734.6,
+              "height_m": 1141.8674714604383,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 4,
+                "y_px": 734.8,
+                "elevation_m": 1141.7472,
+                "lithology": "Алевриты"
+              },
+              "joint": true
+            },
+            {
+              "y_px": 761.4,
+              "height_m": 1138.2102086340376,
+              "expected": "Пески, песчаники разнозернистые слабосвязанные",
+              "stroke_and_rock": false,
+              "height_match": {
+                "row": 5,
+                "y_px": 761.1,
+                "elevation_m": 1138.1551,
+                "lithology": "Пески алевритистые"
+              },
+              "joint": false
+            }
+          ]
+        },
+        {
+          "well": "7939",
+          "window_px": [
+            876.0,
+            1001.0
+          ],
+          "predictions": [
+            {
+              "row": 7,
+              "y_px": 966.2,
+              "elevation_m": 1110.1427,
+              "lithology": "Гравелисто-галечные отложения"
+            }
+          ],
+          "matched_y_pairs": [
+            [
+              0,
+              0
+            ]
+          ],
+          "references": [
+            {
+              "y_px": 966.3,
+              "height_m": 1110.2485238157722,
+              "expected": null,
+              "stroke_and_rock": null,
+              "height_match": {
+                "row": 7,
+                "y_px": 966.2,
+                "elevation_m": 1110.1427,
+                "lithology": "Гравелисто-галечные отложения"
+              },
+              "joint": null
+            }
+          ]
+        },
+        {
+          "well": "7943",
+          "window_px": [
+            302.0,
+            778.0
+          ],
+          "predictions": [
+            {
+              "row": 1,
+              "y_px": 309.2,
+              "elevation_m": 1199.8808,
+              "lithology": "Алевриты"
+            },
+            {
+              "row": 2,
+              "y_px": 662.6,
+              "elevation_m": 1151.6472,
+              "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+            },
+            {
+              "row": 3,
+              "y_px": 665.5,
+              "elevation_m": 1151.2514,
+              "lithology": null
+            },
+            {
+              "row": 4,
+              "y_px": 767.3,
+              "elevation_m": 1137.3573,
+              "lithology": "Алевриты"
+            }
+          ],
+          "matched_y_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "references": [
+            {
+              "y_px": 662.6,
+              "height_m": 1151.7290427257976,
+              "expected": "Базальты массивные тонкозернистые и скрытокристаллические",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 2,
+                "y_px": 662.6,
+                "elevation_m": 1151.6472,
+                "lithology": "Базальты массивные тонкозернистые и скрытокристаллические"
+              },
+              "joint": true
+            },
+            {
+              "y_px": 767.5,
+              "height_m": 1137.403866955111,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 4,
+                "y_px": 767.3,
+                "elevation_m": 1137.3573,
+                "lithology": "Алевриты"
+              },
+              "joint": true
+            }
+          ]
+        },
+        {
+          "well": "7943",
+          "window_px": [
+            855.0,
+            943.0
+          ],
+          "predictions": [
+            {
+              "row": 7,
+              "y_px": 917.1,
+              "elevation_m": 1116.9119,
+              "lithology": "Гравелисто-галечные отложения"
+            }
+          ],
+          "matched_y_pairs": [
+            [
+              0,
+              0
+            ]
+          ],
+          "references": [
+            {
+              "y_px": 917.0,
+              "height_m": 1116.988101676582,
+              "expected": null,
+              "stroke_and_rock": null,
+              "height_match": {
+                "row": 7,
+                "y_px": 917.1,
+                "elevation_m": 1116.9119,
+                "lithology": "Гравелисто-галечные отложения"
+              },
+              "joint": null
+            }
+          ]
+        }
+      ]
+    },
+    "18108_p24": {
+      "geometry_px": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "windows": [
+        {
+          "well": "8423",
+          "window_px": [
+            335.0,
+            1165.0
+          ],
+          "predictions": [
+            {
+              "row": 1,
+              "y_px": 584.7,
+              "elevation_m": 1124.7009,
+              "lithology": "Пески разнозернистые, слабосвязанные"
+            },
+            {
+              "row": 2,
+              "y_px": 691,
+              "elevation_m": 1111.1636,
+              "lithology": "Алевриты"
+            },
+            {
+              "row": 3,
+              "y_px": 908.3,
+              "elevation_m": 1083.4906,
+              "lithology": "Галечно-песчаные отложения, слабосвязанные"
+            }
+          ],
+          "matched_y_pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "references": [
+            {
+              "y_px": 585.0,
+              "height_m": 1124.615124153499,
+              "expected": "Пески разнозернистые, слабосвязанные",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 1,
+                "y_px": 584.7,
+                "elevation_m": 1124.7009,
+                "lithology": "Пески разнозернистые, слабосвязанные"
+              },
+              "joint": true
+            },
+            {
+              "y_px": 691.0,
+              "height_m": 1111.0959367945825,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 2,
+                "y_px": 691,
+                "elevation_m": 1111.1636,
+                "lithology": "Алевриты"
+              },
+              "joint": true
+            },
+            {
+              "y_px": 908.0,
+              "height_m": 1083.4198645598194,
+              "expected": null,
+              "stroke_and_rock": null,
+              "height_match": {
+                "row": 3,
+                "y_px": 908.3,
+                "elevation_m": 1083.4906,
+                "lithology": "Галечно-песчаные отложения, слабосвязанные"
+              },
+              "joint": null
+            }
+          ]
+        },
+        {
+          "well": "8424",
+          "window_px": [
+            322.0,
+            1153.0
+          ],
+          "predictions": [
+            {
+              "row": 1,
+              "y_px": 592.6,
+              "elevation_m": 1123.5719,
+              "lithology": "Пески разнозернистые, слабосвязанные"
+            },
+            {
+              "row": 2,
+              "y_px": 672.6,
+              "elevation_m": 1113.3935,
+              "lithology": "Алевриты"
+            },
+            {
+              "row": 3,
+              "y_px": 865.3,
+              "elevation_m": 1088.8765,
+              "lithology": "Галечно-песчаные отложения, слабосвязанные"
+            },
+            {
+              "row": 4,
+              "y_px": 904.3,
+              "elevation_m": 1083.9146,
+              "lithology": "Галечники"
+            },
+            {
+              "row": 5,
+              "y_px": 1034.6,
+              "elevation_m": 1067.3367,
+              "lithology": "Галечно-песчаные отложения, слабосвязанные"
+            },
+            {
+              "row": 6,
+              "y_px": 1078,
+              "elevation_m": 1061.8149,
+              "lithology": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)"
+            }
+          ],
+          "matched_y_pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "references": [
+            {
+              "y_px": 593.0,
+              "height_m": 1123.530701754386,
+              "expected": "Пески разнозернистые, слабосвязанные",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 1,
+                "y_px": 592.6,
+                "elevation_m": 1123.5719,
+                "lithology": "Пески разнозернистые, слабосвязанные"
+              },
+              "joint": true
+            },
+            {
+              "y_px": 673.0,
+              "height_m": 1113.3552631578948,
+              "expected": "Алевриты",
+              "stroke_and_rock": true,
+              "height_match": {
+                "row": 2,
+                "y_px": 672.6,
+                "elevation_m": 1113.3935,
+                "lithology": "Алевриты"
+              },
+              "joint": true
+            },
+            {
+              "y_px": 865.0,
+              "height_m": 1088.9342105263158,
+              "expected": null,
+              "stroke_and_rock": null,
+              "height_match": {
+                "row": 3,
+                "y_px": 865.3,
+                "elevation_m": 1088.8765,
+                "lithology": "Галечно-песчаные отложения, слабосвязанные"
+              },
+              "joint": null
+            },
+            {
+              "y_px": 904.0,
+              "height_m": 1083.9736842105262,
+              "expected": null,
+              "stroke_and_rock": null,
+              "height_match": {
+                "row": 4,
+                "y_px": 904.3,
+                "elevation_m": 1083.9146,
+                "lithology": "Галечники"
+              },
+              "joint": null
+            },
+            {
+              "y_px": 1034.5,
+              "height_m": 1067.375,
+              "expected": null,
+              "stroke_and_rock": null,
+              "height_match": {
+                "row": 5,
+                "y_px": 1034.6,
+                "elevation_m": 1067.3367,
+                "lithology": "Галечно-песчаные отложения, слабосвязанные"
+              },
+              "joint": null
+            },
+            {
+              "y_px": 1078.0,
+              "height_m": 1061.842105263158,
+              "expected": null,
+              "stroke_and_rock": null,
+              "height_match": {
+                "row": 6,
+                "y_px": 1078,
+                "elevation_m": 1061.8149,
+                "lithology": "Дресвяно-щебнистые, глыбовые отложения (верхнего мела)"
+              },
+              "joint": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

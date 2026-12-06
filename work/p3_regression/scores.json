@@ -1,0 +1,530 @@
+{
+  "sample": {
+    "source": "Разрез_1.jpg",
+    "page": null,
+    "raster_size": [
+      4859,
+      2167
+    ],
+    "profile_bounds": [
+      null
+    ],
+    "reference_floor_file": "lithology_sample_visual.csv",
+    "expected_floors": 11,
+    "wells": [
+      {
+        "number": "7320",
+        "reference_y_px": 1234.0,
+        "reference_depth_m": 89.5,
+        "bottom_px": [
+          633,
+          1234
+        ],
+        "mouth_px": [
+          634,
+          529
+        ],
+        "depth_m": 89.5,
+        "collar_elevation_m": 1145.5,
+        "reference_collar_m": 1145.5,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1056.0
+      },
+      {
+        "number": "7351",
+        "reference_y_px": 1319.0,
+        "reference_depth_m": 104.4,
+        "bottom_px": [
+          1005,
+          1319
+        ],
+        "mouth_px": [
+          1030,
+          498
+        ],
+        "depth_m": 104.4,
+        "collar_elevation_m": 1149.5,
+        "reference_collar_m": 1149.5,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1045.1
+      },
+      {
+        "number": "7321",
+        "reference_y_px": 1253.0,
+        "reference_depth_m": 101.1,
+        "bottom_px": [
+          1515,
+          1253
+        ],
+        "mouth_px": [
+          1508,
+          459
+        ],
+        "depth_m": 101.1,
+        "collar_elevation_m": 1154.6,
+        "reference_collar_m": 1154.6,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1053.5
+      },
+      {
+        "number": "7350",
+        "reference_y_px": 1242.0,
+        "reference_depth_m": 103.7,
+        "bottom_px": [
+          1805,
+          1242
+        ],
+        "mouth_px": [
+          1805,
+          426
+        ],
+        "depth_m": 103.7,
+        "collar_elevation_m": 1158.7,
+        "reference_collar_m": 1158.7,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1055.0
+      },
+      {
+        "number": "7322",
+        "reference_y_px": 1188.0,
+        "reference_depth_m": 100.1,
+        "bottom_px": [
+          2302,
+          1188
+        ],
+        "mouth_px": [
+          2290,
+          400
+        ],
+        "depth_m": 100.1,
+        "collar_elevation_m": 1161.9,
+        "reference_collar_m": 1161.9,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1061.8
+      },
+      {
+        "number": "7323",
+        "reference_y_px": 1028.0,
+        "reference_depth_m": 85.6,
+        "bottom_px": [
+          3021,
+          1028
+        ],
+        "mouth_px": [
+          3021,
+          353
+        ],
+        "depth_m": 85.6,
+        "collar_elevation_m": 1167.8,
+        "reference_collar_m": 1167.8,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1082.2
+      }
+    ],
+    "floor_scores_from_printed_horizon": {
+      "matched_floors": 11,
+      "contacts_with_elevation": 11,
+      "matched_floor_and_rock": 11,
+      "fraction": 1.0
+    },
+    "floor_scores_from_printed_depth": {
+      "matched_floors": 11,
+      "contacts_with_elevation": 11,
+      "matched_floor_and_rock": 11,
+      "fraction": 1.0
+    }
+  },
+  "17905_p11": {
+    "source": "17905.pdf",
+    "page": 11,
+    "raster_size": [
+      3909,
+      2833
+    ],
+    "profile_bounds": [
+      [
+        35,
+        45,
+        3835,
+        1100
+      ]
+    ],
+    "reference_floor_file": "new_geology_well_contacts.csv",
+    "expected_floors": 4,
+    "wells": [
+      {
+        "number": "7941",
+        "reference_y_px": 844.0,
+        "reference_depth_m": 51.6,
+        "bottom_px": [
+          888,
+          845
+        ],
+        "mouth_px": [
+          891,
+          231
+        ],
+        "depth_m": 51.6,
+        "collar_elevation_m": 1190.0,
+        "reference_collar_m": 1190.0,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1138.4
+      },
+      {
+        "number": "7942",
+        "reference_y_px": 904.0,
+        "reference_depth_m": 58.1,
+        "bottom_px": [
+          3222,
+          903
+        ],
+        "mouth_px": [
+          3216,
+          218
+        ],
+        "depth_m": 58.1,
+        "collar_elevation_m": 1191.0,
+        "reference_collar_m": 1191.0,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1132.9
+      }
+    ],
+    "floor_scores_from_printed_horizon": {
+      "matched_floors": 4,
+      "contacts_with_elevation": 4,
+      "matched_floor_and_rock": 4,
+      "fraction": 1.0
+    },
+    "floor_scores_from_printed_depth": {
+      "matched_floors": 4,
+      "contacts_with_elevation": 4,
+      "matched_floor_and_rock": 4,
+      "fraction": 1.0
+    }
+  },
+  "17905_p12": {
+    "source": "17905.pdf",
+    "page": 12,
+    "raster_size": [
+      4500,
+      2152
+    ],
+    "profile_bounds": [
+      [
+        140,
+        175,
+        3420,
+        1230
+      ]
+    ],
+    "reference_floor_file": "lithology_17905_p12.csv",
+    "expected_floors": 6,
+    "wells": [
+      {
+        "number": "7940",
+        "reference_y_px": 1154.0,
+        "reference_depth_m": 124.3,
+        "bottom_px": [
+          441,
+          1155
+        ],
+        "mouth_px": [
+          442,
+          349
+        ],
+        "depth_m": 124.3,
+        "collar_elevation_m": 1188.0,
+        "reference_collar_m": 1188.0,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1063.7
+      },
+      {
+        "number": "7944",
+        "reference_y_px": 954.0,
+        "reference_depth_m": 100.3,
+        "bottom_px": [
+          2902,
+          955
+        ],
+        "mouth_px": [
+          2902,
+          304
+        ],
+        "depth_m": 100.3,
+        "collar_elevation_m": 1195.0,
+        "reference_collar_m": 1195.0,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1094.7
+      }
+    ],
+    "floor_scores_from_printed_horizon": {
+      "matched_floors": 6,
+      "contacts_with_elevation": 6,
+      "matched_floor_and_rock": 6,
+      "fraction": 1.0
+    },
+    "floor_scores_from_printed_depth": {
+      "matched_floors": 6,
+      "contacts_with_elevation": 6,
+      "matched_floor_and_rock": 6,
+      "fraction": 1.0
+    }
+  },
+  "17905_p14": {
+    "source": "17905.pdf",
+    "page": 14,
+    "raster_size": [
+      4500,
+      2499
+    ],
+    "profile_bounds": [
+      null
+    ],
+    "reference_floor_file": "lithology_17905_p14.csv",
+    "expected_floors": 9,
+    "wells": [
+      {
+        "number": "7929",
+        "reference_y_px": 1098.0,
+        "reference_depth_m": 162.0,
+        "bottom_px": [
+          438,
+          1098
+        ],
+        "mouth_px": [
+          438,
+          189
+        ],
+        "depth_m": 162.0,
+        "collar_elevation_m": 1277.0,
+        "reference_collar_m": 1277.0,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1115.0
+      },
+      {
+        "number": "7928",
+        "reference_y_px": 1193.0,
+        "reference_depth_m": 181.0,
+        "bottom_px": [
+          1535,
+          1193
+        ],
+        "mouth_px": [
+          1548,
+          178
+        ],
+        "depth_m": 181.0,
+        "collar_elevation_m": 1279.0,
+        "reference_collar_m": 1279.0,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1098.0
+      },
+      {
+        "number": "7930",
+        "reference_y_px": 1271.0,
+        "reference_depth_m": 192.9,
+        "bottom_px": [
+          2712,
+          1271
+        ],
+        "mouth_px": [
+          2707,
+          189
+        ],
+        "depth_m": 192.9,
+        "collar_elevation_m": 1277.0,
+        "reference_collar_m": 1277.0,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1084.1
+      },
+      {
+        "number": "7931",
+        "reference_y_px": 1281.0,
+        "reference_depth_m": 194.7,
+        "bottom_px": [
+          3228,
+          1282
+        ],
+        "mouth_px": [
+          3226,
+          189
+        ],
+        "depth_m": 194.7,
+        "collar_elevation_m": 1277.0,
+        "reference_collar_m": 1277.0,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1082.3
+      },
+      {
+        "number": "7932",
+        "reference_y_px": 1239.0,
+        "reference_depth_m": 186.0,
+        "bottom_px": [
+          3802,
+          1239
+        ],
+        "mouth_px": [
+          3789,
+          194
+        ],
+        "depth_m": 186.0,
+        "collar_elevation_m": 1276.0,
+        "reference_collar_m": 1276.0,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1090.0
+      }
+    ],
+    "floor_scores_from_printed_horizon": {
+      "matched_floors": 9,
+      "contacts_with_elevation": 9,
+      "matched_floor_and_rock": 8,
+      "fraction": 0.8888888888888888
+    },
+    "floor_scores_from_printed_depth": {
+      "matched_floors": 9,
+      "contacts_with_elevation": 9,
+      "matched_floor_and_rock": 8,
+      "fraction": 0.8888888888888888
+    }
+  },
+  "18118_p14": {
+    "source": "18118.pdf",
+    "page": 14,
+    "raster_size": [
+      4200,
+      2150
+    ],
+    "profile_bounds": [
+      [
+        35,
+        315,
+        3600,
+        1035
+      ]
+    ],
+    "reference_floor_file": "lithology_18118_p14.csv",
+    "expected_floors": 8,
+    "wells": [
+      {
+        "number": "8315",
+        "reference_y_px": 941.0,
+        "reference_depth_m": 60.6,
+        "bottom_px": [
+          528,
+          941
+        ],
+        "mouth_px": [
+          527,
+          490
+        ],
+        "depth_m": 60.6,
+        "collar_elevation_m": 1126.5,
+        "reference_collar_m": 1126.5,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1065.9
+      },
+      {
+        "number": "8314",
+        "reference_y_px": 749.0,
+        "reference_depth_m": 35.9,
+        "bottom_px": [
+          1272,
+          749
+        ],
+        "mouth_px": [
+          1272,
+          482
+        ],
+        "depth_m": 35.9,
+        "collar_elevation_m": 1127.6,
+        "reference_collar_m": 1127.6,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1091.7
+      },
+      {
+        "number": "8313",
+        "reference_y_px": 737.0,
+        "reference_depth_m": 39.7,
+        "bottom_px": [
+          2753,
+          738
+        ],
+        "mouth_px": [
+          2753,
+          442
+        ],
+        "depth_m": 39.7,
+        "collar_elevation_m": 1134.0,
+        "reference_collar_m": 1134.0,
+        "matching_numbers": 1,
+        "tick_within_2px": true,
+        "depth_matches": true,
+        "collar_matches": true,
+        "bottom_elevation_m": 1094.3
+      }
+    ],
+    "floor_scores_from_printed_horizon": {
+      "matched_floors": 5,
+      "contacts_with_elevation": 8,
+      "matched_floor_and_rock": 5,
+      "fraction": 0.625
+    },
+    "floor_scores_from_printed_depth": {
+      "matched_floors": 8,
+      "contacts_with_elevation": 8,
+      "matched_floor_and_rock": 7,
+      "fraction": 0.875
+    }
+  }
+}

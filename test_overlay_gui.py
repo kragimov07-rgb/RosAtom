@@ -46,13 +46,16 @@ class OverlayGuiTest(unittest.TestCase):
         app.legend.set(LEGENDS["appendix17"])
         app.show_legend()
         win, = [w for w in root.winfo_children() if isinstance(w,tk.Toplevel)]
-        tree, = [w for w in win.winfo_children() if w.winfo_class()=="Treeview"]
-        groups = {tree.item(i,"text"):i for i in tree.get_children()}
-        faults = [tree.item(i,"text") for i in tree.get_children(groups["Тектонические нарушения"])]
-        self.assertTrue(any("брекч" in name.lower() for name in faults))
-        colors = tree.get_children(groups["Геохимические типы осадков"])
-        self.assertTrue(all(tree.item(i,"image") for i in colors))
-        self.assertTrue(any("Первично-сероцветные" in tree.item(i,"text") for i in colors))
+        notebook, = [w for w in win.winfo_children() if w.winfo_class()=="TNotebook"]
+        groups = {notebook.tab(tab,"text"):tab for tab in notebook.tabs()}
+        for title, expected in (("Тектоника", "брекч"), ("Геохимия", "первично-сероцветные")):
+            notebook.select(groups[title])
+            win.update()
+            frame = notebook.nametowidget(notebook.select())
+            canvas, = [w for w in frame.winfo_children() if isinstance(w,tk.Canvas)]
+            labels = [canvas.itemcget(i,"text") for i in canvas.find_withtag("legend_name")]
+            self.assertTrue(any(expected in name.lower() for name in labels))
+            self.assertEqual(len(canvas.find_withtag("legend_sample")),len(labels))
         win.destroy()
         old = dict(kind="geochemical",name="Черновик",top_y_px=11,bottom_y_px=21,color_hex="#BBBBBB")
         def confirm():

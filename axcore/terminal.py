@@ -43,6 +43,84 @@ def _runs_past_tick(ink, row, center, left_end, right_end):
     return False
 
 
+def terminal_from_collar(image, mouth_px, approximate_bottom):
+    """Search along rays from a visible collar when log lines have a different end."""
+    mx, my = map(round, mouth_px)
+    span = round(approximate_bottom[1]-my)
+    h,w = image.shape[:2]
+    if not (0 <= mx < w and 0 <= my < h and span >= 25):
+        return None
+    low = min(h, my+max(150,round(2.4*span)))
+    limit = round((low-my)*.15)+35
+    left = max(0,mx-limit)
+    strip = image[my:low,left:min(w,mx+limit+1)]
+    gray = cv2.cvtColor(strip,cv2.COLOR_BGR2GRAY)
+    neutral = np.ptp(strip,axis=2)<=48
+    vertical = cv2.morphologyEx(gray,cv2.MORPH_BLACKHAT,np.ones((1,9),np.uint8))
+    vertical[~neutral] = 0
+    ink = np.uint8((gray<=190)&neutral)
+    # A geological contact can be much longer than the small end bar. Its
+    # own ends must both be close to the axis visible above the candidate.
+    caps = cv2.morphologyEx(ink,cv2.MORPH_OPEN,np.ones((1,7),np.uint8))
+    _,_,stats,_ = cv2.connectedComponentsWithStats(caps)
+    candidates = []
+    for x, y, width, height, area in stats[1:]:
+        if not (7<=width<=42 and height<=max(4,width/3) and y>=28 and y+16<len(gray)):
+            continue
+        x,y,width,height = map(int,(x,y,width,height))
+        u = round(x+(width-1)/2)
+        if abs(left+u-mx) > max(4,.15*y) or u-5<0 or u+5>=gray.shape[1]:
+            continue
+        # Use the darkest row of the mark; anti-aliased edges can add
+        # a grey pixel above and below the actual center.
+        bar = y+int(np.argmin(gray[y:y+height,x:x+width].mean(axis=1)))
+        slope = (u+left-mx)/bar
+        dy = np.arange(4,bar-2)
+        path = np.rint(mx-left+slope*dy).astype(int).clip(2,gray.shape[1]-3)
+        response = np.maximum.reduce([vertical[dy,path+d] for d in (-1,0,1)])
+        support = response>=17
+        # A long run through the header, text below the cap or a parallel
+        # curve cannot supply the shaft of an extended interval.
+        if min(part.mean() for part in np.array_split(support,6)) < .61 or support.mean() < .83:
+            continue
+        if min(support[-15:].mean(), np.mean(response[-15:])/65) < .68:
+            continue
+        if np.any(~support[-11:-1] & ~support[-10:]):
+            continue
+        if _runs_past_tick(ink,bar,u,x,x+width-1):
+            continue
+        # A fault or the printed depth can touch one side of the cap. Test
+        # for paper beneath the actual shaft, up to the start of the digits.
+        under = gray[y+height:y+height+6,u-1:u+2]
+        clear = (under>202).sum(axis=1)>=2
+        if not (clear[:-1]&clear[1:]).any():
+            continue
+        after = np.arange(y+height+2,min(len(gray),y+height+45))
+        xs = np.rint(mx-left+slope*after).astype(int).clip(1,gray.shape[1]-2)
+        follows = np.maximum.reduce([vertical[after,xs+d] for d in (-1,0,1)]) >= 17
+        if len(follows)>18 and min(part.mean() for part in np.array_split(follows,3)) > .72:
+            continue
+        # A short hatch crossing an off-centre ray can imitate a cap. Look
+        # for the shaft continuing beside that ray past any printed depth.
+        beyond = np.arange(bar+13, min(len(gray),bar+90))
+        if len(beyond) < 10:
+            continue
+        projected = np.rint(u+slope*(beyond-bar)).astype(int).clip(5,gray.shape[1]-6)
+        continuation_mask = vertical[beyond[:,None],projected[:,None]+np.arange(-4,5)] > 25
+        continuation = continuation_mask.mean(axis=0).max()
+        if continuation >= .80 or continuation_mask[:30].mean(axis=0).max() >= .87:
+            continue
+        score = (support.mean()+.35*np.minimum(response,90).mean()/90
+                 +.30*clear.mean()-.12*follows.mean()-.65*continuation)
+        candidates.append((score,u+left,bar+my))
+    if not candidates:
+        return None
+    score,x,y = max(candidates)
+    if any(abs(oy-y)>5 and score-other<.055 for other,_,oy in candidates):
+        return None
+    return x,y
+
+
 def terminal_tick(image, mouth_px, bottom_px):
     """Return the axis/tick intersection in BGR image coordinates, when visible."""
     mx, my = map(round, mouth_px)

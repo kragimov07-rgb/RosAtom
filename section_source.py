@@ -45,6 +45,7 @@ def source_path(project_file, project):
 
 
 def save_project(project, output):
+    from section_groundwater_profile import record_water_elevations
     output = Path(output).resolve()
     image = Path(project["image"]).resolve()
     if output.suffix.lower() != ".json" or output == image:
@@ -53,6 +54,7 @@ def save_project(project, output):
         source = os.path.relpath(image, output.parent)
     except ValueError:  # Буквы дисков различаются.
         source = str(image)
+    record_water_elevations(project)
     text = json.dumps(project | {"image": source}, ensure_ascii=False, indent=2, allow_nan=False)
     with NamedTemporaryFile(mode="w", dir=output.parent, suffix=".tmp", encoding="utf-8", delete=False) as stream:
         temp = Path(stream.name)
