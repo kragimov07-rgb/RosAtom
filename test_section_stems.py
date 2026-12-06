@@ -4,10 +4,28 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from section_cv import NumericReading, detect_profile, label_candidates, offsets_below_tick, read_offset_footer, recover_depth, trace_labeled_trunk
+from section_cv import NumericReading, detect_profile, label_candidates, offsets_below_tick, read_offset_footer, recover_depth, recover_water, trace_labeled_trunk
 
 
 class StemTest(unittest.TestCase):
+    def test_arrow_annotation_can_correct_a_wide_water_reading(self):
+        image = np.full((230,200,3),255,np.uint8)
+        cyan = (220,195,0)
+        cv2.putText(image, '14.0', (51,93), cv2.FONT_HERSHEY_SIMPLEX, .43, cyan, 1)
+        cv2.line(image,(51,96),(92,96),cyan,1)
+        cv2.line(image,(92,96),(92,113),cyan,1)
+        cv2.line(image,(83,113),(111,113),cyan,1)
+        original = dict(mouth_px=[111,40],bottom_px=[111,210],depth_m=35,water_depth_m=14.4)
+        well = dict(original,ocr_text={})
+        with patch('section_cv.read_decimal_line',return_value=NumericReading('14.0','OCR')):
+            recover_water(image,None,well)
+            self.assertEqual(well['water_depth_m'],14.)
+            self.assertIn('стрелкой', well['ocr_text']['water_depth_m'].method)
+            image[98:112,:,:] = 255
+            well = dict(original,ocr_text={})
+            recover_water(image,None,well)
+            self.assertEqual(well['water_depth_m'],14.4)
+
     def test_selected_profile_translates_surface_marker_with_well(self):
         image = np.full((300, 400, 3), 255, np.uint8)
         detected = dict(number="7", mouth_px=[55, 30], surface_marker_px=[55, 30],

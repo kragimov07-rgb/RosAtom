@@ -7,7 +7,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from axcore.wells import detect_trunks
+from axcore.wells import detect_trunks, terminal_tick
+from section_layout import without_tables
 from section_source import read_sheet as load_image
 
 
@@ -263,6 +264,56 @@ def read_decimal_line(engine, gray, minimum=.80):
     return None
 
 
+def water_at_arrow(engine, ink, cyan, bars, mouth, bottom, depth):
+    """Read the digits above a cyan leader that points to the shaft's water mark."""
+    mx, my = mouth
+    bx, by = bottom
+    if by <= my:
+        return None
+    for x, y, width, height in bars:
+        nearby = []
+        for foot_x, foot_y, foot_width, _ in bars:
+            gap = foot_y - y
+            shaft_x = mx + (bx-mx) * (foot_y-my) / (by-my)
+            if not (max(7, .23*width) <= gap <= min(70, 1.5*width)):
+                continue
+            if min(abs(shaft_x-foot_x), abs(shaft_x-foot_x-foot_width)) > 8:
+                continue
+            for edge in (x, x+width-1):
+                if foot_x <= edge <= foot_x+foot_width:
+                    leg = ink[y+height:foot_y,max(0,edge-3):edge+4]
+                    if leg.size and leg.any(axis=1).mean() >= .80:
+                        nearby.append(foot_y)
+        if not nearby:
+            continue
+        top, left = max(0,y-min(35,width)), max(0,x-5)
+        mask = ink[top:y,left:x+width+5]
+        if not mask.size:
+            continue
+        stats = cv2.connectedComponentsWithStats(mask)[2][1:]
+        # Bound the text by the digit strokes. This keeps the decimal
+        # separator between digits and excludes speckles outside the number.
+        digits = stats[(stats[:,4] >= 4) & (stats[:,3] >= 4)]
+        if len(digits) < 2:
+            continue
+        x1,y1 = digits[:,:2].min(axis=0)
+        x2,y2 = (digits[:,:2]+digits[:,2:4]).max(axis=0)
+        if not (5 <= y2-y1 <= 32 and 1.2*(y2-y1) <= x2-x1 <= 6*(y2-y1)
+                and len(mask)-y2 <= max(4,(y2-y1)*.35)):
+            continue
+        hard = 255-mask[y1:y2,x1:x2]
+        soft = 255-np.uint8(np.clip(2*cyan[top+y1:top+y2,left+x1:left+x2],0,255))
+        value = read_decimal_line(engine,hard,.55)
+        if value is None or value != read_decimal_line(engine,soft,.55):
+            continue
+        if depth is not None:
+            estimates = [(foot_y-my)*depth/(by-my) for foot_y in nearby]
+            if float(value)>depth or all(abs(float(value)-z)>max(3, .15*abs(z)) for z in estimates):
+                continue
+        return NumericReading(value.raw,"Голубая подпись над стрелкой уровня воды"), top+(y1+y2-1)/2
+    return None
+
+
 def recover_water(image, engine, well):
     x, y = well["mouth_px"]
     # Уровень подписан над горизонтальной чертой голубого указателя.
@@ -273,9 +324,18 @@ def recover_water(image, engine, well):
     ink = np.uint8((b-r > 22) & (g-r > 10)) * 255
     bars = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((1, 13), np.uint8))
     contours, _ = cv2.findContours(bars, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    for bx, by, width, height in sorted(map(cv2.boundingRect, contours), key=lambda box: box[1]):
-        if not (13 <= width < 100 and height <= 6):
-            continue
+    bars = sorted((box for box in map(cv2.boundingRect, contours) if 13<=box[2]<100 and box[3]<=6),
+                  key=lambda box:box[1])
+    bx, by = well["bottom_px"]
+    reading = water_at_arrow(engine, ink, b-r, bars, (x-left,y-top), (bx-left,by-top), well.get("depth_m"))
+    if reading:
+        value, label_y = reading
+        well.update(water_depth_m=float(value), water_label_y=top+label_y)
+        well.setdefault("ocr_text",{})["water_depth_m"] = value
+        return
+    if well.get("water_depth_m") is not None:
+        return
+    for bx, by, width, height in bars:
         x1, x2 = max(0, bx-4), min(ink.shape[1], bx+width+4)
         text_top = max(0, by-min(35, max(13, width//2)))
         above = ink[text_top:by, x1:x2]
@@ -507,6 +567,87 @@ def read_offset_footer(image, engine, well, scale):
     return True
 
 
+def _read_depth_through_hatching(engine, gray):
+    """Снять длинные наклонные штрихи и дважды прочитать десятичную строку под засечкой."""
+    h, w = gray.shape
+    strokes = cv2.HoughLinesP(np.uint8(gray < 150), 1, np.pi/180, max(15, h//2),
+                              minLineLength=round(.88*h), maxLineGap=3)
+    if strokes is None:
+        return None
+    mask = np.zeros_like(gray)
+    for x1,y1,x2,y2 in strokes.reshape(-1,4):
+        dy, dx = y2-y1, x2-x1
+        if not (.4*abs(dy) <= abs(dx) <= 2.4*abs(dy) and min(y1,y2) < .18*h and max(y1,y2) > .82*h):
+            continue
+        slope = dx/dy
+        cv2.line(mask, (round(x1-y1*slope),0), (round(x1+(h-1-y1)*slope),h-1), 255, max(1,min(3,round(.07*h))))
+    if not mask.any():
+        return None
+    clean = cv2.inpaint(gray, mask, 2, cv2.INPAINT_TELEA)
+    _,_,stats,_ = cv2.connectedComponentsWithStats(np.uint8(clean < 160))
+    glyphs = [(x,y,x+b,y+a) for x,y,b,a,area in stats[1:]
+              if max(6,.22*h) <= a <= .96*h and b <= a and area >= max(10,.16*b*a)
+              and abs(x+b/2-w/2) < .38*w]
+    if len(glyphs) < 2:
+        return None
+    left = min(g[0] for g in glyphs)
+    top = min(g[1] for g in glyphs)
+    right = max(g[2] for g in glyphs)
+    bottom = max(g[3] for g in glyphs)
+    size = bottom-top
+    # Отдельная точка на базовой линии обязательна: штриховка может разделить единую цифру.
+    if not any(left < x < right and max(a,b) <= .3*size and abs(y+a-bottom) <= max(3,.22*size)
+               for x,y,b,a,_ in stats[1:]):
+        return None
+    word = clean[max(0,top-2):bottom+2,max(0,left-2):right+2]
+    reads = []
+    for label, height in ((word,24), (np.uint8(word >= 170)*255,30)):
+        line = cv2.resize(label,(max(1,round(height*label.shape[1]/label.shape[0])),height),
+                          interpolation=cv2.INTER_CUBIC)
+        line = cv2.copyMakeBorder(line,3,3,4,4,cv2.BORDER_CONSTANT,value=255)
+        result,_ = engine.text_recognizer([cv2.cvtColor(line,cv2.COLOR_GRAY2BGR)])
+        if not result or result[0][1] < .68:
+            return None
+        value = NumericReading(result[0][0], "Двойное чтение подписи под засечкой на диагональной штриховке")
+        if not re.fullmatch(r"\d{1,4}\.\d{1,2}",value) or float(value) <= 0:
+            return None
+        reads.append(value)
+    return reads[0] if reads[0] == reads[1] else None
+
+
+def read_tick_depth(image, engine, tick, span):
+    """Прочитать ближайшую подпись непосредственно под подтверждённой засечкой."""
+    x, y = map(round, tick)
+    half = max(28, min(85, round(span * .095)))
+    below = max(25, min(66, round(half * .8)))
+    readings = recognize_numbers(engine, image, (x-half, y+2, x+half+1, y+below+1), "gray", min_scale=3)
+    centered = [r for r in readings if abs(r[1]-x) <= half*.65 and r[3] >= .78]
+    value = closest_depth(centered, y)[0]
+    patch = image[y+2:y+below+1,max(0,x-half):x+half+1]
+    if value is None and min(patch.shape[:2]) >= 12:
+        gray = patch.max(axis=2)
+        gray[np.ptp(patch,axis=2) > 32] = 255
+        # Сначала берём раздельно видимые цифры и десятичную точку около оси.
+        center = min(x, half)
+        reach = round(.68*half)
+        value = printed_depth_on_grid(engine, gray[:,max(0,center-reach):center+reach+1], None)
+        if value is None:
+            value = _read_depth_through_hatching(engine, gray)
+    return value
+
+
+def align_to_tick(image, engine, well, tick):
+    old_x, old_y = well["bottom_px"]
+    x, y = tick
+    if well["depth_m"] is None or abs(old_y-y)>6 or abs(old_x-x)>8:
+        # Подпись, прочитанную под другой линией, нельзя переносить к новой засечке.
+        value = read_tick_depth(image, engine, tick, y-well["mouth_px"][1])
+        well["depth_m"] = float(value) if value is not None else None
+        well["ocr_text"]["depth_m"] = value
+    well["bottom_px"] = list(tick)
+    well["bottom_tick_px"] = list(tick)
+
+
 def contact_candidates(image, line, score_threshold=0.18):
     """Intersect the trunk with continuous neutral strokes supported on both sides."""
     x1, y1, x2, y2 = line
@@ -714,16 +855,17 @@ def detect_profile(image, engine, bounds=None):
         raise ValueError("Границы профиля должны находиться внутри растра.")
     crop = image[top:bottom, left:right]
     wells = []
-    profile_image = Image.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB))
+    candidate_image = without_tables(crop)
+    profile_image = Image.fromarray(cv2.cvtColor(candidate_image, cv2.COLOR_BGR2RGB))
     trunks = detect_trunks(profile_image, min_length_frac=0.10)
     lines = [(t.x, t.top, t.x_at(t.bottom), t.bottom) for t in trunks]
-    lines.extend(inclined_candidates(crop))
+    lines.extend(inclined_candidates(candidate_image))
     checked = []
     for line in sorted(lines, key=lambda candidate: candidate[3] - candidate[1], reverse=True):
         if any(overlaps(line, previous) for previous in checked):
             continue
         checked.append(line)
-        well = well_labels(engine, crop, line)
+        well = well_labels(engine, candidate_image, line)
         if well is None:
             continue
         if any((well["number"] == other["number"] or well["elevation_m"] == other["elevation_m"])
@@ -732,9 +874,15 @@ def detect_profile(image, engine, bounds=None):
                for other in wells):
             continue
         wells.append(well)
-    recover_by_label(crop, engine, wells, lines)
+    recover_by_label(candidate_image, engine, wells, lines)
     for well in wells:
+        initial_bottom = well["bottom_px"]
         refine_symbols(crop,engine,well)
+        tick = terminal_tick(crop, well["mouth_px"], initial_bottom)
+        if tick is None and well["bottom_px"] != initial_bottom:
+            tick = terminal_tick(crop, well["mouth_px"], well["bottom_px"])
+        if tick is not None:
+            align_to_tick(crop, engine, well, tick)
     scales = [w["depth_m"]/(w["bottom_px"][1]-w["mouth_px"][1]) for w in wells if w["depth_m"]]
     scale = float(np.median(scales)) if scales else None
     supported_scale = scale is not None and sum(abs(s-scale) <= .05*scale for s in scales) >= 2
@@ -748,11 +896,15 @@ def detect_profile(image, engine, bounds=None):
         if well["depth_m"] is None:
             # На тёмных засечках светлый ореол может объединить штрих с соседней подписью.
             recover_depth(crop, engine, well, scale, ink_threshold=170, try_grid=supported_scale)
-        if well["water_depth_m"] is None:
-            recover_water(crop, engine, well)
+        tick = well.get("bottom_tick_px")
+        if tick is None:
+            tick = terminal_tick(crop, well["mouth_px"], well["bottom_px"])
+        if tick is not None and (list(tick) != well["bottom_px"] or "bottom_tick_px" not in well):
+            align_to_tick(crop, engine, well, tick)
+        recover_water(crop, engine, well)
         contacts=contact_candidates(crop,(*well["mouth_px"],*well["bottom_px"]))
         well["contact_candidates_px"] = [round(y + top, 1) for y in contacts]
-        for field in ("mouth_px", "bottom_px", "surface_marker_px"):
+        for field in ("mouth_px", "bottom_px", "surface_marker_px", "bottom_tick_px"):
             if field in well:
                 x, y = well[field]
                 well[field] = [x + left, y + top]

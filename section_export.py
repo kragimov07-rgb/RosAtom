@@ -5,10 +5,11 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from openpyxl import load_workbook
+from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-from section_calibration import HORIZON_SOURCE, own_vertical_scale, vertical_scale
+from section_calibration import absolute_elevation_at, own_vertical_scale, vertical_scale
 from openpyxl.worksheet.hyperlink import Hyperlink
 
 
@@ -79,7 +80,7 @@ def measure_well(well, profile_scale):
         if not previous_y < y <= bottom_y:
             raise ValueError(f"Скважина {number}: подошвы должны идти сверху вниз по стволу без повторов.")
         x = mouth_x + (bottom_x - mouth_x) * (y - mouth_y) / height
-        value = round(elevation - (y - mouth_y) * scale, 4) if elevation is not None and scale is not None else None
+        value = absolute_elevation_at(well, y, profile_scale)
         layers.append((value, contact.get("lithology") or None, x, y))
         previous_y = y
     return number, elevation, water, depth, water_depth, scale, layers
@@ -97,7 +98,7 @@ def ore_rows(well):
         yield category, upper, lower, interval.get("source")
 
 
-def measure_overlays(well, layers, elevation, scale):
+def measure_overlays(well, layers, scale):
     """Сохранить собственные границы признака и привязать его ко всем пересечённым слоям."""
     mouth_y, bottom_y = well["mouth_px"][1], well["bottom_px"][1]
     layer_names = [{kind: [] for kind in OVERLAY_TYPES} for _ in layers]
@@ -125,8 +126,7 @@ def measure_overlays(well, layers, elevation, scale):
         if not hosts or end > previous:
             hosts.append("Порода не определена")
         depths = [round((y-mouth_y)*scale, 4) if scale is not None else None for y in (top, end)]
-        heights = [round(elevation-(y-mouth_y)*scale, 4) if scale is not None and elevation is not None
-                   else None for y in (top, end)]
+        heights = [absolute_elevation_at(well, y, scale) for y in (top, end)]
         status = "Требуется сверка" if entry.get("review", True) else "Автоматическая интерпретация"
         if entry.get("manual") and not entry.get("review"):
             status = "Проверено пользователем"
@@ -191,6 +191,7 @@ def export_workbook(project, output, template=EXPORT_TEMPLATE, *, project_file=N
     has_hatch_evidence = False
     has_model_votes = False
     detail_links = []
+    bottom_notes = []
     row = 2
     for profile in project["profiles"]:
         scale = profile.get("vertical_m_per_px")
@@ -200,7 +201,7 @@ def export_workbook(project, output, template=EXPORT_TEMPLATE, *, project_file=N
         for well in profile["wells"]:
             number, elevation, water, depth, water_depth, used_scale, layers = measure_well(well, scale)
             overlays_checked |= "overlays" in well
-            entries, names = measure_overlays(well, layers, elevation, used_scale)
+            entries, names = measure_overlays(well, layers, used_scale)
             overlay_names.extend(names)
             if entries:
                 first = len(all_overlays)+2
@@ -234,24 +235,29 @@ def export_workbook(project, output, template=EXPORT_TEMPLATE, *, project_file=N
                        if value is None]
             scale_source = None
             scale_references = None
-            if scale is not None:
+            if well.get("geometry_reviewed"):
+                bottom_note = "Положение забоя указано пользователем."
+            elif well.get("bottom_tick_px") == well["bottom_px"]:
+                bottom_note = "Ствол прослежен до поперечной засечки забоя."
+            else:
+                bottom_note = "Положение забоя требует сверки с поперечной засечкой на чертеже."
+            if own_vertical_scale(well) is not None:
+                scale_source = "Глубина забоя / разность Y забоя и устья. " + bottom_note
+            elif scale is not None:
                 scale_source = "Заданный масштаб профиля"
-            elif (own_vertical_scale(well) is not None
-                  and (well.get("scale_calibration") or {}).get("source") != HORIZON_SOURCE):
-                scale_source = "Глубина и высота ствола"
             elif used_scale is not None:
                 calibration = well["scale_calibration"]
                 scale_source = calibration["source"]
                 if "reference_z_m" in calibration:
                     scale_source += f' ({calibration["reference_z_m"]:g} м, OCR «{calibration["reference_label"]}»)'
                 scale_references = ", ".join(map(str, calibration["reference_wells"]))
+            bottom_notes.append((row, bottom_note))
             audit.append((
                 row, profile_name, number, depth, water_depth, used_scale, len(layers),
                 "уточнить" if any(category is None for category, *_ in intervals) else None,
                 "см. лист «Оруднение»" if len(matching) > 1 else None,
                 *well["mouth_px"], *well["bottom_px"],
-                round(elevation - (well["bottom_px"][1] - well["mouth_px"][1]) * used_scale, 4)
-                if elevation is not None and used_scale is not None else None,
+                absolute_elevation_at(well, well["bottom_px"][1], scale),
                 well.get("interpretation"), ", ".join(missing) or None,
                 *[well.get("ocr_text", {}).get(key) for key in ("number","elevation_m","depth_m","water_depth_m")],
                 "проверены" if well.get("labels_reviewed") else None,
@@ -276,6 +282,11 @@ def export_workbook(project, output, template=EXPORT_TEMPLATE, *, project_file=N
                       for values, names in zip(all_layers, overlay_names, strict=True)]
         layer_headers += ("Тектонические нарушения", "Геохимические типы осадков")
     write_rows(workbook, "Слои", layer_headers, all_layers)
+    workbook["Слои"]["E1"].comment = Comment(
+        "Абсолютная отметка подошвы = отметка устья − (Y подошвы − Y устья) × масштаб, м/px. "
+        "Координаты устья, забоя и источник масштаба каждой скважины приведены на листе «Проверка».",
+        "Недра",
+    )
     if overlays_checked:
         layer_sheet = workbook["Слои"]
         for col in (len(layer_headers)-1, len(layer_headers)):
@@ -294,6 +305,13 @@ def export_workbook(project, output, template=EXPORT_TEMPLATE, *, project_file=N
         "Источник масштаба", "Опорные скважины",
     ), audit)
     review = workbook["Проверка"]
+    review["F1"].comment = Comment(
+        "По умолчанию используется глубина этой скважины. При отсутствии пригодной глубины "
+        "используется заданный масштаб профиля или проверенная высотная опора. Источник указан в строке.",
+        "Недра",
+    )
+    for well_row, note in bottom_notes:
+        review.cell(well_row, 13).comment = Comment(note, "Недра")
     first_link_column = review.max_column + 1
     link_headers = ("Слои после 18-го", "Все интервалы оруднения")
     if overlays_checked:

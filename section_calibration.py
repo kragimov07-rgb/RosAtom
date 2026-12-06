@@ -31,22 +31,33 @@ def _geometry(well):
 def own_vertical_scale(well):
     geometry = _geometry(well)
     depth = well.get("depth_m")
-    if geometry and _finite(depth) and depth > 0 and geometry[1] <= geometry[0] * 0.1:
+    if geometry and _finite(depth) and depth > 0 and _near_vertical(well, geometry):
         return depth / geometry[0]
     return None
 
 
+def _near_vertical(well, geometry):
+    verified = well.get("geometry_reviewed") or well.get("bottom_tick_px") == well["bottom_px"]
+    return geometry[1] <= geometry[0] * (0.15 if verified else 0.1)
+
+
 def vertical_scale(well, profile_scale=None):
-    """Вертикальные метры на пиксель. Масштаб, явно заданный геологом, имеет приоритет."""
-    if profile_scale is not None:
-        return profile_scale
-    calibration = well.get("scale_calibration") or {}
-    if calibration.get("source") == HORIZON_SOURCE:
-        return calibration["m_per_px"]
+    """Вертикальные м/px из глубины до забоя; масштаб профиля служит резервом."""
     own = own_vertical_scale(well)
     if own is not None:
         return own
-    return calibration.get("m_per_px")
+    if profile_scale is not None:
+        return profile_scale
+    return (well.get("scale_calibration") or {}).get("m_per_px")
+
+
+def absolute_elevation_at(well, y, profile_scale=None):
+    """Абсолютная отметка в метрах на высоте y исходного растра."""
+    elevation = well.get("elevation_m")
+    scale = vertical_scale(well, profile_scale)
+    if not (_finite(elevation) and _finite(scale) and scale > 0 and _finite(y) and _geometry(well)):
+        return None
+    return round(elevation - (y - well["mouth_px"][1]) * scale, 4)
 
 
 def _from_neighbors(wells):
@@ -59,9 +70,9 @@ def _from_neighbors(wells):
         geometry = _geometry(well)
         if not number or numbers[number] != 1 or not geometry or not _finite(depth) or depth <= 0:
             continue
-        height, offset = geometry
+        height = geometry[0]
         # Подписанная длина наклонного ствола может отличаться от вертикальной глубины.
-        if offset <= height * 0.1:
+        if _near_vertical(well, geometry):
             references.append((number, height, depth, well["mouth_px"][0]))
 
     if len(references) < 2:
@@ -144,7 +155,7 @@ def _read_label(gray, start, y, width, engine):
     return value, text, score, [int(left+x1), int(top+y1), int(left+x2), int(top+y2)]
 
 
-def _surface_row(gray, x, y, span):
+def _surface_row(gray, x, y, span, *, near_marker=False):
     # Подчёркивание номера и нарисованный треугольник устья короче линии поверхности с двух сторон.
     x, y = round(x), round(y)
     r = max(8, round(span * 0.055))
@@ -156,8 +167,19 @@ def _surface_row(gray, x, y, span):
     left = (rows[:, x-r:x-r//3] < 185).mean(axis=1)
     right = (rows[:, x+r//3:x+r] < 185).mean(axis=1)
     scores = np.minimum(left, right)
-    if scores.size == 0 or scores.max() < 0.65:
+    if not scores.size:
         return None
+    if scores.max() < 0.65:
+        # У наклонной поверхности короткие участки слева и справа могут
+        # лежать на соседних рядах. Интерполируем только возле знака устья.
+        if not near_marker:
+            return None
+        arms = [np.flatnonzero(side >= max(.75, side.max()-.12)) for side in (left,right)]
+        if any(not len(hits) or hits[-1]-hits[0] > 2 for hits in arms):
+            return None
+        a,b = (float(np.median(hits)) for hits in arms)
+        row = round(top + (a+b)/2)
+        return row if abs(a-b) <= 2 and abs(row-y) <= 4 else None
     hits = np.flatnonzero(scores >= max(0.65, scores.max()-0.12))
     if hits[-1] - hits[0] > max(3, round(r*0.1)):
         return None
@@ -222,7 +244,7 @@ def recover_surface_markers(wells, image):
     for well in wells:
         missing = [a for a in well.get("height_references",[])
                    if a.get("surface_y_px") is None and a["observed_mouth_px"]==well["mouth_px"]]
-        if not missing or well.get("labels_reviewed") or not _geometry(well):
+        if not missing or well.get("labels_reviewed") or well.get("geometry_reviewed") or not _geometry(well):
             continue
         if gray is None:
             gray = cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
@@ -309,8 +331,9 @@ def _find_horizons(image, engine, bounds, wells):
             if not geom or not _finite(well.get("elevation_m")):
                 continue
             mx, my = well["mouth_px"]
-            surface_y = _surface_row(gray, mx, my, geom[0])
-            if surface_y is None and well.get("surface_marker_px") == [mx,my]:
+            marker = well.get("surface_marker_px") == [mx,my]
+            surface_y = my if well.get("geometry_reviewed") else _surface_row(gray, mx, my, geom[0], near_marker=marker)
+            if surface_y is None and marker:
                 surface_y = my
             at_well = float((mx-x0)*slope + intercept + y0)
             # Подтверждённая OCR горизонталь может пересекать наклонную поверхность.
@@ -335,7 +358,7 @@ def _from_horizons(wells, refine_known):
         candidates = []
         for anchor in well.get("height_references", []):
             x, surface = anchor["observed_mouth_px"][0], anchor["surface_y_px"]
-            if surface is None:
+            if surface is None or (well.get("geometry_reviewed") and surface != well["mouth_px"][1]):
                 continue
             if well["mouth_px"] not in (anchor["observed_mouth_px"], [x, surface]):
                 continue
@@ -392,43 +415,53 @@ def _from_horizons(wells, refine_known):
 
 
 def _check_signed_depths(wells, image, engine, bounds):
-    from section_cv import contact_candidates, recover_depth
+    from section_cv import contact_candidates, read_tick_depth, recover_depth
 
     l,t,r,b = bounds or (0,0,image.shape[1],image.shape[0])
     crop = image[t:b,l:r]
     for well in wells:
         calibration = well.get("scale_calibration",{})
-        if calibration.get("source") != HORIZON_SOURCE or well.get("labels_reviewed"):
+        if (calibration.get("source") != HORIZON_SOURCE or well.get("labels_reviewed")
+                or well.get("geometry_reviewed")):
             continue
         scale = calibration["m_per_px"]
         geom = _geometry(well)
-        if not geom or geom[1] > .1*geom[0]:
+        if not geom or not _near_vertical(well, geom):
             continue
         depth = well.get("depth_m")
         if depth is not None and abs(depth-scale*geom[0]) <= max(2,.12*scale*geom[0]):
             continue
         # Повторно читаем подпись под физической засечкой. Число должно
         # согласоваться с независимо измеренной вертикальной шкалой.
-        draft = dict(well,depth_m=None,ocr_text=dict(well.get("ocr_text",{})))
+        ocr_text = well.setdefault("ocr_text", {})
+        draft = dict(well,depth_m=None,ocr_text=dict(ocr_text))
         for field in ("mouth_px","bottom_px"):
             x,y = well[field]
             draft[field] = [x-l,y-t]
-        for threshold in (216,170):
-            recover_depth(crop,engine,draft,scale,threshold,try_grid=True,crossing_grid=True)
-            if draft["depth_m"] is not None:
-                break
+        confirmed_tick = well.get("bottom_tick_px") == well["bottom_px"]
+        if confirmed_tick:
+            value = read_tick_depth(crop, engine, draft["bottom_px"], geom[0])
+            if value is not None:
+                draft["depth_m"] = float(value)
+                draft["ocr_text"]["depth_m"] = value
+        else:
+            for threshold in (216,170):
+                recover_depth(crop,engine,draft,scale,threshold,try_grid=True,crossing_grid=True)
+                if draft["depth_m"] is not None:
+                    break
         evidence = well.setdefault("ocr_evidence",{}).setdefault("depth_m",{})
         if draft["depth_m"] is None:
             if depth is not None:
-                evidence.update(rejected_raw=well["ocr_text"].get("depth_m"),reason="Не согласуется с подписанной шкалой")
-                well["depth_m"] = well["ocr_text"]["depth_m"] = None
+                evidence.update(rejected_raw=ocr_text.get("depth_m"),reason="Не согласуется с подписанной шкалой")
+                well["depth_m"] = ocr_text["depth_m"] = None
             continue
         value = draft["ocr_text"]["depth_m"]
         if depth is not None:
-            evidence["previous_raw"] = well["ocr_text"].get("depth_m")
-        evidence.update(raw_text=getattr(value,"raw",str(value)), normalized=str(value),
-                        method="Подпись под засечкой с проверкой по высотной горизонтали")
-        well["depth_m"], well["ocr_text"]["depth_m"] = float(value),str(value)
+            evidence["previous_raw"] = ocr_text.get("depth_m")
+        method = ("Локальное чтение под подтверждённой засечкой" if confirmed_tick else
+                  "Подпись под засечкой с проверкой по высотной горизонтали")
+        evidence.update(raw_text=getattr(value,"raw",str(value)), normalized=str(value), method=method)
+        well["depth_m"], ocr_text["depth_m"] = float(value),str(value)
         bx,by = draft["bottom_px"]
         well["bottom_px"] = [bx+l,by+t]
         well["prefer_signed_scale"] = True

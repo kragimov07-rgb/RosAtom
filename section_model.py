@@ -5,6 +5,7 @@ import tkinter as tk
 from dataclasses import dataclass, field
 from tkinter import simpledialog, ttk
 
+from section_calibration import absolute_elevation_at
 from section_export import measure_well
 
 
@@ -38,11 +39,10 @@ class Column:
 
 def collect_columns(profile, scale):
     columns = []
+    profile_scale = profile.get("vertical_m_per_px")
     for well in profile["wells"]:
-        num, head, water, _, _, vertical, layers = measure_well(well, profile.get("vertical_m_per_px"))
-        bottom = None
-        if head is not None and vertical is not None:
-            bottom = head - vertical * (well["bottom_px"][1]-well["mouth_px"][1])
+        num, head, water, _, _, _, layers = measure_well(well, profile_scale)
+        bottom = absolute_elevation_at(well, well["bottom_px"][1], profile_scale)
         plan = well.get("plan_px")
         xy = (plan[0]*scale,-plan[1]*scale) if plan is not None else None
         ore = []

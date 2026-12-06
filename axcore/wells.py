@@ -25,8 +25,9 @@ import numpy as np
 from PIL import Image
 
 from .imaging import colored_mask, ink_mask, luma, runs_with_gaps, to_array
+from .terminal import terminal_tick
 
-__all__ = ["Trunk", "detect_trunks"]
+__all__ = ["Trunk", "detect_trunks", "terminal_tick"]
 
 
 @dataclass

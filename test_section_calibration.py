@@ -1,10 +1,12 @@
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import cv2
 import numpy as np
 
-from section_calibration import HORIZON_SOURCE, _horizon_extent, _triangle_surface, apply_profile_calibration, parse_horizon_label, vertical_scale
+from section_calibration import (HORIZON_SOURCE, _check_signed_depths, _horizon_extent, _surface_row, _triangle_surface,
+                                 absolute_elevation_at, apply_profile_calibration, parse_horizon_label, vertical_scale)
 from section_export import measure_well
 from section_geology import without_horizon_candidates
 
@@ -18,6 +20,26 @@ def example(number, x, depth):
 
 
 class CalibrationTest(unittest.TestCase):
+    def test_depths_beneath_signed_terminal_bars_on_hatched_archival_scan(self):
+        from rapidocr_onnxruntime import RapidOCR
+        from section_cv import read_tick_depth
+        from section_source import read_sheet
+
+        page = read_sheet(Path(__file__).with_name("17905.pdf"), 11, 3909)
+        engine = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
+        for tick, span, expected in (([888,845],613,"51.6"), ([3219,904],686,"58.1")):
+            with self.subTest(tick=tick):
+                self.assertEqual(read_tick_depth(page, engine, tick, span), expected)
+
+    def test_interpolate_sloping_surface_only_at_supported_collar_marker(self):
+        image = np.full((150, 200), 255, np.uint8)
+        image[81,55:100] = 50
+        image[80,100:145] = 50
+        self.assertIsNone(_surface_row(image,100,78,600))
+        self.assertEqual(_surface_row(image,100,78,600,near_marker=True), 80)
+        image[80,100:145] = 255
+        self.assertIsNone(_surface_row(image,100,78,600,near_marker=True))
+
     def test_downward_collar_marker_needs_ground_on_both_sides(self):
         image = np.full((230,260),255,np.uint8)
         cv2.polylines(image,[np.int32([[124,88],[130,101],[136,88]])],True,70,1,cv2.LINE_AA)
@@ -83,6 +105,45 @@ class CalibrationTest(unittest.TestCase):
         well["bottom_px"][0] = 135
         self.assertIsNone(measure_well(well, None)[-1][0][0])
         self.assertEqual(measure_well(well, 0.1)[-1][0][0], 110)
+
+    def test_confirmed_slightly_inclined_stem_uses_vertical_pixel_span(self):
+        well = example("03", 20, 40)
+        well["bottom_px"] = [47, 220]
+        self.assertIsNone(vertical_scale(well))
+        well["bottom_tick_px"] = [47, 220]
+        self.assertEqual(vertical_scale(well, .3), .2)
+        self.assertEqual(absolute_elevation_at(well, 220, .3), 80)
+        well["bottom_px"] = well["bottom_tick_px"] = [85, 220]
+        self.assertIsNone(vertical_scale(well))
+
+    def test_signed_depth_tracks_edits_to_the_tick_in_old_projects(self):
+        well = example("03", 20, 40)
+        well.update(elevation_m=-5, bottom_px=[24, 220], prefer_signed_scale=True,
+                    scale_calibration={"source": HORIZON_SOURCE, "m_per_px": 0.24})
+        for profile in (None, 0.3):
+            self.assertEqual(vertical_scale(well, profile), 0.2)
+            self.assertEqual(absolute_elevation_at(well, 120, profile), -25)
+            self.assertEqual(absolute_elevation_at(well, 220, profile), -45)
+        well["bottom_px"][1] = 270
+        self.assertEqual(absolute_elevation_at(well, 120), -21)
+        self.assertEqual(absolute_elevation_at(well, 270), -45)
+        well["elevation_m"] = None
+        self.assertIsNone(absolute_elevation_at(well, 120))
+
+    def test_depth_reread_stays_at_the_confirmed_tick_in_profile_coordinates(self):
+        image = np.full((300, 240, 3), 255, np.uint8)
+        well = example("03", 120, 400)
+        well.update(bottom_tick_px=list(well["bottom_px"]), ocr_text={"depth_m": "400"},
+                    scale_calibration={"source": HORIZON_SOURCE, "m_per_px": 0.2})
+        with patch("section_cv.read_tick_depth", return_value="42.0") as read, \
+                patch("section_cv.recover_depth") as search:
+            _check_signed_depths([well], image, object(), [25, 10, 230, 280])
+            self.assertEqual(read.call_count, 1)
+            self.assertEqual(read.call_args.args[2:], ([95, 210], 200))
+            search.assert_not_called()
+        self.assertEqual(well["bottom_px"], [120, 220])
+        self.assertEqual(well["depth_m"], 42)
+        self.assertEqual(absolute_elevation_at(well, 220), 78)
 
     def test_height_label_requires_prefix_and_unit(self):
         self.assertEqual(parse_horizon_label("Гор. −20 м".replace("−", "-")), -20)

@@ -15,7 +15,8 @@ from rapidocr_onnxruntime import RapidOCR
 from axcore.pdf import open_archive
 from section_cv import detect_profile
 from section_beds import interval_ornament
-from section_calibration import apply_profile_calibration, vertical_scale
+from section_calibration import absolute_elevation_at, apply_profile_calibration, vertical_scale
+from section_layout import profile_regions
 from section_export import OVERLAY_TYPES, export_workbook
 from section_geology import (LEGENDS, ROCK_METHODS, automatic_rock, classify_floors, interpret_profile, match_hatch,
                              migrate_sample_project, reclassified_contacts, refresh_hatch_contacts, resolve_rock_method,
@@ -116,7 +117,7 @@ class Workbench:
             ("Область профиля", lambda: self.tool("region", "Выберите два противоположных угла профиля")),
             ("Распознать", self.recognize), ("Сохранить JSON", self.save),
             ("Выгрузить Excel", self.export), ("Модель 3D", self.model),
-            ("Весь лист", self.fit), ("Легенда", self.show_legend),
+            ("Весь лист", self.show_whole_sheet), ("Легенда", self.show_legend),
         ]:
             ttk.Button(bar, text=label, command=fn).pack(side="left", padx=2)
         body = ttk.Panedwindow(root, orient="horizontal")
@@ -134,7 +135,7 @@ class Workbench:
             ("Добавить скважину по двум точкам", lambda: self.tool("new", "Укажите устье, затем забой")),
             ("Исправить подписи", self.edit_labels),
             ("Уточнить устье и забой", lambda: self.tool("ends", "Укажите устье, затем забой")),
-            ("Вертикальный масштаб профиля", self.set_scale),
+            ("Резервный масштаб профиля", self.set_scale),
             ("Положение устья на плане", lambda: self.tool("plan", "Щёлкните устье этой скважины на плане")),
             ("Измерить масштаб плана", lambda: self.tool("ruler", "Щёлкните два деления масштабной линейки")),
             ("Удалить скважину", self.remove_well),
@@ -253,6 +254,11 @@ class Workbench:
         if image:
             self.load(image, project)
 
+    def show_whole_sheet(self):
+        self.bounds = self.anchor = None
+        self.mode = ""
+        self.fit()
+
     def fit(self):
         if self.rgb:
             self.zoom = min(self.canvas.winfo_width()/self.rgb.width, self.canvas.winfo_height()/self.rgb.height)
@@ -291,7 +297,10 @@ class Workbench:
                 x,y = well["mouth_px"]
                 u,v = well["bottom_px"]
                 active = well is self.well
-                canvas.create_line(x*z+ox,y*z+oy,u*z+ox,v*z+oy,fill="#d07620" if active else "#008580",width=3)
+                color = "#d07620" if active else "#008580"
+                canvas.create_line(x*z+ox,y*z+oy,u*z+ox,v*z+oy,fill=color,width=3)
+                if well.get("geometry_reviewed") or well.get("bottom_tick_px")==well["bottom_px"]:
+                    canvas.create_line(u*z+ox-5,v*z+oy,u*z+ox+5,v*z+oy,fill=color,width=2)
                 if active:
                     sel = self.entries.curselection()
                     def on_trunk(cy):
@@ -369,8 +378,12 @@ class Workbench:
                 def value(key):
                     number = self.well.get(key)
                     return "?" if number is None else f"{number:g} м"
+                scale = vertical_scale(self.well, self.profile.get("vertical_m_per_px"))
+                scale_label = f" · {scale:.5g} м/пикс." if scale is not None else ""
+                checked = self.well.get("geometry_reviewed") or self.well.get("bottom_tick_px")==self.well["bottom_px"]
+                tip = "" if checked else " · положение забоя требует сверки"
                 self.status.set(f"Скв. {self.well['number']} · устье {value('elevation_m')} · забой {value('depth_m')} от устья"
-                                f" · до воды {value('water_depth_m')} · фиолетовая риска — кандидат подошвы")
+                                f" · до воды {value('water_depth_m')}{scale_label}{tip}")
             self.list_entries()
             self.draw()
 
@@ -378,16 +391,24 @@ class Workbench:
         self.entries.delete(0,"end")
         if self.well:
             refresh_hatch_contacts(self.image, self.well, self.well.get("contacts", []))
+            scale = self.profile.get("vertical_m_per_px") if self.profile else None
             for c in self.well.get("contacts",[]):
-                self.entries.insert("end", f"{c['y']:g} px   {c.get('lithology') or 'Порода требует сверки'}")
+                height = absolute_elevation_at(self.well, c["y"], scale)
+                position = f"{height:.2f} м абс." if height is not None else f"{c['y']:g} px · нет абс. отметки"
+                self.entries.insert("end", f"{position}   {c.get('lithology') or 'Порода требует сверки'}")
             for o in self.well.get("ore_intervals",[]):
                 category = o.get("category") or "категория требует проверки"
                 self.entries.insert("end", f"Руда   {o['top_depth_m']:g}–{o['bottom_depth_m']:g} м   {category}")
             for entry in self.well.get("overlays",[]):
                 top, bottom = entry["top_y_px"],entry["bottom_y_px"]
-                extent = f"{top:g}" if top==bottom else f"{top:g}–{bottom:g}"
+                upper = absolute_elevation_at(self.well, top, scale)
+                lower = absolute_elevation_at(self.well, bottom, scale)
+                if upper is None or lower is None:
+                    extent = (f"{top:g}" if top==bottom else f"{top:g}–{bottom:g}") + " px"
+                else:
+                    extent = (f"{upper:.2f}" if top==bottom else f"{upper:.2f}–{lower:.2f}") + " м абс."
                 group = "Тектоника" if entry["kind"]=="tectonic" else "Геохимия"
-                self.entries.insert("end",f"{group}   {extent} px   {entry['name']}")
+                self.entries.insert("end",f"{group}   {extent}   {entry['name']}")
 
     def selected_record(self):
         selected = self.entries.curselection()
@@ -657,7 +678,11 @@ class Workbench:
                         self.project["profiles"].append(self.profile)
                     self.well = dict(number=number,elevation_m=None,depth_m=None,water_depth_m=None,contacts=[],ore_intervals=[])
                     self.profile["wells"].append(self.well)
-                self.well.update(mouth_px=[a,b],bottom_px=[x,y])
+                self.well.update(mouth_px=[a,b],bottom_px=[x,y],geometry_reviewed=True)
+                self.well.pop("bottom_tick_px", None)
+                self.well.pop("surface_marker_px", None)
+                self.well.pop("height_references", None)
+                self.well.pop("prefer_signed_scale", None)
                 if self.mode=="ends" and self.selected_legend():
                     self.well["overlays"] = overlays_for_well(self.image,self.well,self.selected_legend())
                     self.well["overlay_legend"] = self.selected_legend()
@@ -756,11 +781,12 @@ class Workbench:
     def set_scale(self):
         if self.profile is None or self.busy:
             return
-        scale=simpledialog.askfloat("Масштаб","Вертикальный масштаб, м/px",
+        scale=simpledialog.askfloat("Масштаб","Метров на пиксель для скважин без собственного масштаба",
                                     initialvalue=self.profile.get("vertical_m_per_px"),minvalue=0.000001)
         if scale is not None:
             self.profile["vertical_m_per_px"]=scale
             self.dirty=True
+            self.list_entries()
             self.draw()
 
     def add_ore(self):
@@ -886,23 +912,32 @@ class Workbench:
         if self.image is None or self.busy:
             return
         bounds=self.bounds
-        previous=next((p for p in self.project["profiles"] if p.get("bounds_px")==bounds),None)
-        if previous and not messagebox.askyesno("Повторное распознавание","Заменить разметку выбранной области результатом OCR?"):
-            return
+        existing = self.project["profiles"]
+        previous = next((p for p in existing if p.get("bounds_px")==bounds), None)
+        if (bounds is None and existing) or previous:
+            question = ("Заново распознать весь лист и заменить разметку всех его профилей?"
+                        if bounds is None else "Заменить разметку выбранной области результатом OCR?")
+            if not messagebox.askyesno("Повторное распознавание", question):
+                return
         self.set_busy(True)
         key = self.selected_legend()
         rock_method = self.selected_rock_method()
-        scale = (previous or {}).get("vertical_m_per_px")
         self.status.set("Идёт локальное распознавание…")
         def worker():
             try:
                 if self.engine is None:
                     self.engine=RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
-                wells=detect_profile(self.image,self.engine,bounds)
-                apply_profile_calibration(wells, self.image, self.engine, bounds, read_horizons=key in SOURCES)
-                if key is not None:
-                    interpret_profile(self.image,wells,self.engine,bounds,key,scale,rock_method)
-                self.results.put(wells)
+                profiles = []
+                areas = [bounds] if bounds is not None else profile_regions(self.image)
+                for index, area in enumerate(areas, 1):
+                    prior = next((p for p in existing if p.get("bounds_px")==area), {})
+                    wells = detect_profile(self.image, self.engine, area)
+                    apply_profile_calibration(wells, self.image, self.engine, area, read_horizons=key in SOURCES)
+                    if key is not None:
+                        interpret_profile(self.image, wells, self.engine, area, key, prior.get("vertical_m_per_px"), rock_method)
+                    number = index if bounds is None else len(existing)+1
+                    profiles.append({"name":f"Профиль {number}", **prior, "bounds_px":area, "wells":wells})
+                self.results.put(profiles)
             except Exception as exc:
                 self.results.put(exc)
         threading.Thread(target=worker,daemon=True).start()
@@ -915,23 +950,25 @@ class Workbench:
             if isinstance(result,Exception):
                 self.status.set(str(result))
                 return
-            if previous is None:
-                previous_profile={"name":f"Профиль {len(self.project['profiles'])+1}","bounds_px":bounds}
-                self.project["profiles"].append(previous_profile)
+            if bounds is None:
+                self.project["profiles"] = result
+            elif previous is None:
+                existing.extend(result)
             else:
-                previous_profile=previous
-            previous_profile["wells"]=result
+                existing[existing.index(previous)] = result[0]
             if key is not None:
                 self.project["legend"]=key
                 self.project["rock_method"]=rock_method
-            self.profile,self.well=previous_profile,result[0] if result else None
+            self.profile = next((p for p in result if p["wells"]),result[0])
+            self.well = next(iter(self.profile["wells"]), None)
+            found = [w for p in result for w in p["wells"]]
             self.dirty=True
-            self.rock_status.set(f"{ROCK_METHODS[rock_method]} · {sum(len(w.get('contacts',[])) for w in result)} слоёв"
+            self.rock_status.set(f"{ROCK_METHODS[rock_method]} · {sum(len(w.get('contacts',[])) for w in found)} слоёв"
                                  if key else "Для определения пород выберите легенду")
             self.refresh()
             self.draw()
             message = "Сверьте подписи и контакты." if key else "Для определения пород выберите легенду разреза."
-            self.status.set(f"Найдено скважин {len(result)}. {message}")
+            self.status.set(f"Профилей {len(result)}, найдено скважин {len(found)}. {message}")
         self.root.after(150,finish)
 
     def save(self):

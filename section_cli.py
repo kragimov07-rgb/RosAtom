@@ -11,6 +11,7 @@ def detect(args):
 
     from section_cv import detect_profile, write_overlay
     from section_calibration import apply_profile_calibration
+    from section_layout import profile_regions
     from section_geology import current_legend
     from section_legend_model import SOURCES, identify_archive
     from section_source import PDF_MAX_DIM, open_archive, read_sheet, save_project
@@ -39,7 +40,7 @@ def detect(args):
     legend = identify_archive(args.image, archive) if args.legend == "auto" else current_legend(args.legend)
     ocr = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
     profiles = []
-    for index, bounds in enumerate(args.profile or [None], 1):
+    for index, bounds in enumerate(args.profile or profile_regions(image), 1):
         wells = detect_profile(image, ocr, bounds)
         apply_profile_calibration(wells, image, ocr, bounds, read_horizons=legend in SOURCES)
         if legend and legend!="none":

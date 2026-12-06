@@ -17,6 +17,7 @@ class ExportTest(unittest.TestCase):
             "profiles": [
                 {
                     "name": "Профиль A",
+                    "vertical_m_per_px": 0.3,
                     "wells": [{
                         "number": "7350",
                         "elevation_m": 1158.7,
@@ -24,6 +25,7 @@ class ExportTest(unittest.TestCase):
                         "depth_m": 103.7,
                         "mouth_px": [30, 50],
                         "bottom_px": [30, 1087],
+                        "scale_calibration": {"m_per_px": 0.2, "source": "По отметке устья и подписанной горизонтали"},
                         "contacts": [{"y": 50 + 10 * i, "lithology": "Алевриты"} for i in range(1, 21)],
                         "ore_intervals": [
                             {"category": category, "top_depth_m": i + 1, "bottom_depth_m": i + 1.5}
@@ -56,6 +58,11 @@ class ExportTest(unittest.TestCase):
             main, layers, ore, audit = workbook.worksheets
             self.assertEqual(main["C2"].value, 1140.7)
             self.assertEqual(main["AL2"].value, 1140.7)
+            self.assertEqual(audit["F2"].value, 0.1)
+            self.assertEqual(audit["N2"].value, 1055)
+            self.assertIn("Глубина забоя", audit["V2"].value)
+            self.assertIn("требует сверки", audit["V2"].value)
+            self.assertIn("требует сверки", audit["M2"].comment.text)
             self.assertIsNone(main["AN2"].value)
             self.assertIn("AN1:AO1", main.merged_cells)
             self.assertEqual(main["A3"].value, "007")
